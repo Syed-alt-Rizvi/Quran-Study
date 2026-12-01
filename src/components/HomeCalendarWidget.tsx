@@ -50,35 +50,35 @@ export default function HomeCalendarWidget({ onOpenCalendar, onSelectMafatihItem
           onOpenCalendar();
         }
       }}
-      className="mb-3 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-xs cursor-pointer select-none group"
+      className="mb-3 p-3.5 sm:p-4 rounded-2xl liquid-glass-card glass-sapphire-fusion border border-sky-400/40 dark:border-sky-500/20 hover:border-sky-400/70 transition-all shadow-xs cursor-pointer select-none group"
       title={isUrdu ? 'مکمل شیعہ تقویم دیکھیں' : 'View Full Shia Islamic Calendar'}
     >
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-xl bg-sky-500/15 text-sky-700 dark:text-sky-300 flex items-center justify-center shrink-0">
             <Moon size={15} />
           </div>
           <div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-800 dark:text-slate-200">
+            <span className="text-[11px] sm:text-xs font-black text-slate-950 dark:text-white">
               {isUrdu ? 'اسلامی شیعہ تقویم' : 'Shia Islamic Calendar'}
             </span>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500 ml-2">
+            <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 ml-2">
               {gregorianFormatted}
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform">
-          <span className="text-[11px] font-semibold">{hijriDisplay}</span>
+        <div className="flex items-center gap-1 text-sky-800 dark:text-sky-300 group-hover:translate-x-0.5 transition-transform">
+          <span className="text-[11px] font-black">{hijriDisplay}</span>
           <ChevronRight size={14} className={isUrdu ? 'rotate-180' : ''} />
         </div>
       </div>
 
       {topEvent ? (
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+        <div className="pt-2 border-t border-sky-500/20 dark:border-sky-500/15 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
             <Moon size={13} className="text-amber-500 shrink-0" />
-            <p className="text-xs font-medium text-slate-700 dark:text-slate-300 truncate">
+            <p className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
               {isUrdu ? (topEvent.arabicName || topEvent.name) : topEvent.name}
             </p>
           </div>
@@ -92,16 +92,16 @@ export default function HomeCalendarWidget({ onOpenCalendar, onSelectMafatihItem
                 if (firstDua?.mafatihId) onSelectMafatihItem(firstDua.mafatihId);
                 else onOpenCalendar();
               }}
-              className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline shrink-0"
+              className="text-[10px] font-black text-emerald-800 dark:text-emerald-300 hover:underline shrink-0"
             >
               {isUrdu ? 'مستحب دعا' : 'Recommended Dua'}
             </button>
           )}
         </div>
       ) : (
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
+        <div className="pt-2 border-t border-sky-500/20 dark:border-sky-500/15 flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
           <span>{isUrdu ? 'ماہانہ شیعہ مناسبات اور ایامِ متبرکہ' : 'Monthly Holy Occasions & Daily Ziyaraat'}</span>
-          <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+          <span className="text-sky-800 dark:text-sky-300 font-black">
             {isUrdu ? 'تقویم کھولیں' : 'Open Calendar'}
           </span>
         </div>

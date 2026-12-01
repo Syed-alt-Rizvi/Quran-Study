@@ -157,12 +157,12 @@ const AyahCard = memo(function AyahCard({ ayah, surah, isLast }: { key?: string 
         <div className="flex justify-between items-center mb-2">
           <div className="flex items-center gap-3">
             <span 
-              className={`w-8 h-8 flex items-center justify-center rounded-xl text-xs font-bold transition-colors border shadow-2xs ${
+              className={`w-8 h-8 flex items-center justify-center rounded-xl text-xs font-black transition-colors border shadow-2xs ${
                 isActivePlaying
                   ? 'bg-emerald-600 text-white border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.5)]'
                   : isLastRead
                     ? 'glass-slab-tab text-emerald-800 dark:text-emerald-300 border-emerald-400/50 ring-1 ring-emerald-500/30'
-                    : 'glass-slab-tab text-slate-700 dark:text-slate-300 border-white/40 dark:border-white/15'
+                    : 'glass-slab-tab text-slate-800 dark:text-slate-200 border-white/40 dark:border-white/15'
               }`}
             >
               {ayah.numberInSurah}
@@ -183,7 +183,7 @@ const AyahCard = memo(function AyahCard({ ayah, surah, isLast }: { key?: string 
               <BookmarkCheck size={20} className="text-emerald-500" />
             )}
             {isLastRead && (
-              <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Last Read</span>
+              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400">Last Read</span>
             )}
           </div>
           <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
@@ -218,7 +218,7 @@ const AyahCard = memo(function AyahCard({ ayah, surah, isLast }: { key?: string 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="absolute top-0 right-1/2 translate-x-1/2 -mt-12 bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg shadow-lg z-10"
+              className="absolute top-0 right-1/2 translate-x-1/2 -mt-12 bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg shadow-lg z-10 font-bold"
             >
               Bookmarked!
             </motion.div>
@@ -228,7 +228,7 @@ const AyahCard = memo(function AyahCard({ ayah, surah, isLast }: { key?: string 
         <p 
           dir="rtl"
           lang="ar"
-          className="ayah-arabic-text font-arabic text-right leading-[2.5] select-none mb-3 font-normal text-slate-900 dark:text-slate-100"
+          className="ayah-arabic-text font-arabic text-right leading-[2.5] select-none mb-3 font-bold text-slate-950 dark:text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
           style={{ 
             fontSize: `${fontSize}px`, 
             fontFamily: getArabicFontFamily(arabicFont),
@@ -245,10 +245,10 @@ const AyahCard = memo(function AyahCard({ ayah, surah, isLast }: { key?: string 
             {showTranslation && (
               <button 
                 onClick={() => setActiveTab(activeTab === 'translation' ? 'none' : 'translation')}
-                className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                   activeTab === 'translation'
-                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs font-bold'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs font-black'
+                    : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                 }`}
               >
                 {appLanguage === 'ur' ? 'ترجمہ' : 'Translation'}
@@ -256,10 +256,10 @@ const AyahCard = memo(function AyahCard({ ayah, surah, isLast }: { key?: string 
             )}
             <button 
               onClick={() => setActiveTab(activeTab === 'tafseer' ? 'none' : 'tafseer')}
-              className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+              className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 activeTab === 'tafseer'
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs font-bold'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs font-black'
+                  : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
               }`}
             >
               {appLanguage === 'ur' ? 'تفسیر' : 'Tafseer'}
@@ -644,12 +644,12 @@ export default function SurahView({ surahId, targetAyah, onBack }: SurahViewProp
                 <ArrowLeft size={20} />
               </button>
               <div className="min-w-0 flex-1">
-                <h1 className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-snug truncate">
+                <h1 className="font-black text-base sm:text-lg text-slate-950 dark:text-white leading-snug truncate">
                   {appLanguage === 'ur' && SURAH_URDU_MAP[surah.number]
                     ? `${SURAH_URDU_MAP[surah.number].urduName} (${SURAH_URDU_MAP[surah.number].urduMeaning})`
                     : surah.englishName}
                 </h1>
-                <p className="text-[10px] sm:text-[11px] text-emerald-600 dark:text-emerald-400 font-arabic leading-tight truncate mt-0.5">
+                <p className="text-[11px] sm:text-xs text-emerald-700 dark:text-emerald-400 font-arabic font-bold leading-tight truncate mt-0.5">
                   {surah.name} • {surah.numberOfAyahs} {appLanguage === 'ur' ? 'آیات' : 'Ayahs'}
                 </p>
               </div>
@@ -779,11 +779,11 @@ export default function SurahView({ surahId, targetAyah, onBack }: SurahViewProp
           {/* Left Column: Quran Ayah Text Cards */}
           <div className={`flex-1 min-w-0 w-full ${viewMode === 'player' ? 'hidden lg:block' : 'block'}`}>
             {surah.number !== 1 && surah.number !== 9 && (
-              <div className="text-center mb-4 sm:mb-6 py-4 sm:py-6 px-4 liquid-glass-card glass-emerald-fusion border border-emerald-400/40 dark:border-emerald-500/20 rounded-2xl sm:rounded-3xl shadow-xs">
+              <div className="text-center mb-4 sm:mb-6 py-4 sm:py-6 px-4 liquid-glass-card glass-emerald-fusion border border-emerald-400/50 dark:border-emerald-500/30 rounded-2xl sm:rounded-3xl shadow-sm">
                 <h2 
                   dir="rtl"
                   lang="ar"
-                  className="font-arabic text-emerald-950 dark:text-emerald-100 font-normal leading-[2.2]" 
+                  className="font-arabic text-emerald-950 dark:text-emerald-100 font-bold leading-[2.2] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]" 
                   style={{ 
                     fontSize: `${Math.max(Math.round(fontSize * 1.1), 32)}px`,
                     fontFamily: getArabicFontFamily(arabicFont)

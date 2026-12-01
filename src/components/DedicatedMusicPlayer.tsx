@@ -483,15 +483,15 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
 
       {/* Item Title & Attribution */}
       <div className="w-full text-center mt-3 relative z-10">
-        <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
+        <h2 className="text-base sm:text-lg font-black text-slate-950 dark:text-white truncate">
           {displayTitle}
         </h2>
         {arTitle && (
-          <p dir="rtl" className="font-arabic text-sm text-emerald-600 dark:text-emerald-400 mt-0.5 truncate drop-shadow-2xs">
+          <p dir="rtl" className="font-arabic text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-300 mt-0.5 truncate drop-shadow-xs">
             {arTitle}
           </p>
         )}
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+        <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5 truncate">
           {displayCategory} • {isUrdu ? 'تالیف: شیخ عباس قمی (رح)' : 'Sheikh Abbas Qummi (r.a)'}
         </p>
       </div>

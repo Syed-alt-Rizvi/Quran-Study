@@ -34,35 +34,35 @@ interface CategoryTab {
 
 const CATEGORIES: CategoryTab[] = [
   { id: 'all', labelEn: 'All', labelUr: 'تمام', labelAr: 'الكل' },
-  { id: 'ziyarat', labelEn: 'Ziyaraat', labelUr: 'زیارات', labelAr: 'زيارات' },
-  { id: 'dua', labelEn: 'Duas', labelUr: 'ادعیہ', labelAr: 'أدعية' },
-  { id: 'munajat', labelEn: 'Munajaat', labelUr: 'مناجات', labelAr: 'مناجاة' },
-  { id: 'aamaal', labelEn: 'Aamaal', labelUr: 'اعمال', labelAr: 'أعمال' },
-  { id: 'namaz', labelEn: 'Taqibaat', labelUr: 'تعقیبات', labelAr: 'تعقيبات' },
-  { id: 'sahifa', labelEn: 'Sahifa', labelUr: 'صحیفۂ سجادیہ', labelAr: 'الصحائف' },
-  { id: 'baqiyaat', labelEn: 'Baqiyaat', labelUr: 'باقیات الصالحات', labelAr: 'باقيات' },
+  { id: 'ziyarat', labelEn: 'Salutations (Ziyarat)', labelUr: 'زیارات', labelAr: 'زيارات' },
+  { id: 'dua', labelEn: 'Duas & Prayers', labelUr: 'ادعیہ', labelAr: 'أدعية' },
+  { id: 'munajat', labelEn: '15 Whispers (Munajat)', labelUr: 'مناجات', labelAr: 'مناجاة' },
+  { id: 'aamaal', labelEn: 'Sacred Devotions (A\'mal)', labelUr: 'اعمال', labelAr: 'أعمال' },
+  { id: 'namaz', labelEn: 'Daily Prayers & Duas', labelUr: 'تعقیبات', labelAr: 'تعقيبات' },
+  { id: 'sahifa', labelEn: 'Psalms of Islam (Sahifa)', labelUr: 'صحیفۂ سجادیہ', labelAr: 'الصحائف' },
+  { id: 'baqiyaat', labelEn: 'Remedies & Protection', labelUr: 'باقیات الصالحات', labelAr: 'باقيات' },
 ];
 
 const FEATURED_ITEMS = [
-  { id: 'maf_dua40', titleEn: 'Dua Kumayl', titleUr: 'دعائے کمیل', titleAr: 'دعاء كميل بن زياد', cat: 'Duas' },
-  { id: 'maf_ziy86', titleEn: 'Ziyarat Ashura', titleUr: 'زیارتِ عاشورہ', titleAr: 'زيارة عاشوراء المشرفة', cat: 'Ziyaraat' },
-  { id: 'maf_dua51', titleEn: 'Dua Tawassul', titleUr: 'دعائے توسل', titleAr: 'دعاء التوسل بالأئمة الأطهار', cat: 'Duas' },
-  { id: 'h_kisa', titleEn: 'Hadith al-Kisa', titleUr: 'حدیثِ کساء', titleAr: 'حديث الكساء اليماني الشريف', cat: 'Supplications' },
-  { id: 'maf_ziy126a', titleEn: 'Dua Nudbah', titleUr: 'دعائے ندبہ', titleAr: 'دعاء الندبة لصاحب الزمان', cat: 'Duas' },
-  { id: 'maf_dua46b', titleEn: 'Dua e Faraj', titleUr: 'دعائے فرج', titleAr: 'دعاء الفرج (عظم البلاء)', cat: 'Duas' },
-  { id: 'maf_ziy128', titleEn: 'Dua al-Ahd', titleUr: 'دعائے عہـد', titleAr: 'دعاء العهد مع الإمام المهدي', cat: 'Duas' },
-  { id: 'maf_ziy73a', titleEn: 'Ziyarat Waritha', titleUr: 'زیارتِ وارثہ', titleAr: 'زيارة وارث لشهيد كربلاء', cat: 'Ziyaraat' },
-  { id: 'maf_ziy92', titleEn: 'Ziyarat Arbaeen', titleUr: 'زیارتِ اربعین', titleAr: 'زيارة الأربعين المشرفة', cat: 'Ziyaraat' },
-  { id: 'maf_ziy124', titleEn: 'Ziyarat Ale Yasin', titleUr: 'زیارتِ آلِ یاسین', titleAr: 'زيارة آل ياسين لصاحب الزمان', cat: 'Ziyaraat' },
-  { id: 'maf_ziy134a', titleEn: 'Ziyarat Ameenullah', titleUr: 'زیارتِ امین اللہ', titleAr: 'زيارة أمين الله لأمير المؤمنين', cat: 'Ziyaraat' },
-  { id: 'maf_ziy132', titleEn: 'Ziyarat Jami\'ah Kabirah', titleUr: 'زیارتِ جامعۂ کبیرہ', titleAr: 'الزيارة الجامعة الكبيرة', cat: 'Ziyaraat' },
-  { id: 'nahiya', titleEn: 'Ziyarat Nahiya', titleUr: 'زیارتِ ناحیہ', titleAr: 'زيارة الناحية المقدسة', cat: 'Ziyaraat' },
-  { id: 'maf_ziy140a', titleEn: 'Ziyarat Lady Masumah', titleUr: 'زیارتِ حضرت معصومہ (س)', titleAr: 'زيارة السيدة فاطمة المعصومة عليها السلام', cat: 'Ziyaraat' },
-  { id: 'maf_dua39', titleEn: 'Dua Sabah', titleUr: 'دعائے صباح', titleAr: 'دعاء الصباح لمولى الموحدين', cat: 'Duas' },
-  { id: 'maf_dua43', titleEn: 'Dua Mashlool', titleUr: 'دعائے مشلول', titleAr: 'دعاء المشلول المروي عن أمير المؤمنين', cat: 'Duas' },
-  { id: 'maf_dua45', titleEn: 'Dua Mujeer', titleUr: 'دعائے مجیر', titleAr: 'دعاء المجير المروي عن جبرئيل', cat: 'Duas' },
-  { id: 'maf_aamal30', titleEn: 'Dua Iftitah', titleUr: 'دعائے افتتاح', titleAr: 'دعاء الافتتاح في ليالي شهر رمضان', cat: 'Duas' },
-  { id: 'maf_dua47', titleEn: 'Jawshan Kabeer', titleUr: 'دعائے جوشنِ کبیر', titleAr: 'دعاء الجوشن الكبير المبارك', cat: 'Duas' },
+  { id: 'maf_dua40', titleEn: 'Dua Kumayl (Thursday Night)', titleUr: 'دعائے کمیل', titleAr: 'دعاء كميل بن زياد', cat: 'Duas' },
+  { id: 'maf_ziy86', titleEn: 'Ziyarat Ashura (Imam Husayn)', titleUr: 'زیارتِ عاشورہ', titleAr: 'زيارة عاشوراء المشرفة', cat: 'Ziyaraat' },
+  { id: 'maf_dua51', titleEn: 'Dua Tawassul (Intercession)', titleUr: 'دعائے توسل', titleAr: 'دعاء التوسل بالأئمة الأطهار', cat: 'Duas' },
+  { id: 'h_kisa', titleEn: 'Hadith al-Kisa (The Cloak)', titleUr: 'حدیثِ کساء', titleAr: 'حديث الكساء اليماني الشريف', cat: 'Supplications' },
+  { id: 'maf_ziy126a', titleEn: 'Dua Nudbah (Friday Morning)', titleUr: 'دعائے ندبہ', titleAr: 'دعاء الندبة لصاحب الزمان', cat: 'Duas' },
+  { id: 'maf_dua46b', titleEn: 'Dua al-Faraj (Relief & Reappearance)', titleUr: 'دعائے فرج', titleAr: 'دعاء الفرج (عظم البلاء)', cat: 'Duas' },
+  { id: 'maf_ziy128', titleEn: 'Dua al-Ahd (Pledge of Allegiance)', titleUr: 'دعائے عہـد', titleAr: 'دعاء العهد مع الإمام المهدي', cat: 'Duas' },
+  { id: 'maf_ziy73a', titleEn: 'Ziyarat Waritha (The Heir)', titleUr: 'زیارتِ وارثہ', titleAr: 'زيارة وارث لشهيد كربلاء', cat: 'Ziyaraat' },
+  { id: 'maf_ziy92', titleEn: 'Ziyarat Arbaeen (40th Day)', titleUr: 'زیارتِ اربعین', titleAr: 'زيارة الأربعين المشرفة', cat: 'Ziyaraat' },
+  { id: 'maf_ziy124', titleEn: 'Ziyarat Ale Yasin (Imam Mahdi)', titleUr: 'زیارتِ آلِ یاسین', titleAr: 'زيارة آل ياسين لصاحب الزمان', cat: 'Ziyaraat' },
+  { id: 'maf_ziy134a', titleEn: 'Ziyarat Ameenullah (Imam Ali)', titleUr: 'زیارتِ امین اللہ', titleAr: 'زيارة أمين الله لأمير المؤمنين', cat: 'Ziyaraat' },
+  { id: 'maf_ziy132', titleEn: 'Ziyarat Jami\'ah Kabirah (Grand Salutation)', titleUr: 'زیارتِ جامعۂ کبیرہ', titleAr: 'الزيارة الجامعة الكبيرة', cat: 'Ziyaraat' },
+  { id: 'nahiya', titleEn: 'Ziyarat Nahiya (Sacred Lamentation)', titleUr: 'زیارتِ ناحیہ', titleAr: 'زيارة الناحية المقدسة', cat: 'Ziyaraat' },
+  { id: 'maf_ziy140a', titleEn: 'Ziyarat Lady Masumah (Qum)', titleUr: 'زیارتِ حضرت معصومہ (س)', titleAr: 'زيارة السيدة فاطمة المعصومة عليها السلام', cat: 'Ziyaraat' },
+  { id: 'maf_dua39', titleEn: 'Dua Sabah (Morning Prayer)', titleUr: 'دعائے صباح', titleAr: 'دعاء الصباح لمولى الموحدين', cat: 'Duas' },
+  { id: 'maf_dua43', titleEn: 'Dua Mashlool (The Paralyzed)', titleUr: 'دعائے مشلول', titleAr: 'دعاء المشلول المروي عن أمير المؤمنين', cat: 'Duas' },
+  { id: 'maf_dua45', titleEn: 'Dua Mujeer (The Sanctuary)', titleUr: 'دعائے مجیر', titleAr: 'دعاء المجير المروي عن جبرئيل', cat: 'Duas' },
+  { id: 'maf_aamal30', titleEn: 'Dua Iftitah (Ramadan Nights)', titleUr: 'دعائے افتتاح', titleAr: 'دعاء الافتتاح في ليالي شهر رمضان', cat: 'Duas' },
+  { id: 'maf_dua47', titleEn: 'Jawshan Kabeer (1,000 Names)', titleUr: 'دعائے جوشنِ کبیر', titleAr: 'دعاء الجوشن الكبير المبارك', cat: 'Duas' },
 ];
 
 export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
@@ -267,7 +267,7 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
               <div
                 key={`fav-${fav.id}`}
                 onClick={() => handleSelectItem(fav.id)}
-                className="shrink-0 flex items-center gap-2.5 px-3 py-2 rounded-2xl liquid-glass-card border border-white/60 dark:border-white/12 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 transition-all group cursor-pointer shadow-xs hover:shadow-md hover:scale-[1.02]"
+                className="shrink-0 flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl liquid-glass-card border border-white/70 dark:border-white/12 hover:border-emerald-500/70 dark:hover:border-amber-400/50 transition-all group cursor-pointer shadow-xs hover:shadow-md hover:scale-[1.02]"
               >
                 <button
                   type="button"
@@ -280,26 +280,26 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
                       handleSelectItem(fav.id);
                     }
                   }}
-                  className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold transition-all cursor-pointer shrink-0 shadow-2xs ${
                     isFavPlaying
                       ? 'bg-gradient-to-tr from-emerald-600 to-teal-500 text-white shadow-[0_0_14px_rgba(16,185,129,0.5)]'
-                      : 'glass-slab-tab text-slate-700 dark:text-slate-300 group-hover:bg-emerald-600 group-hover:text-white border border-emerald-400/30'
+                      : 'bg-emerald-500/15 dark:bg-emerald-400/15 text-emerald-800 dark:text-emerald-300 group-hover:bg-emerald-600 group-hover:text-white dark:group-hover:bg-amber-400 dark:group-hover:text-slate-950 border border-emerald-500/30'
                   }`}
                   title={isFavPlaying ? (isUrdu ? 'روکیں' : 'Pause') : (isUrdu ? 'سنیں' : 'Listen')}
                 >
                   {isBuffering && currentTrack?.id === fav.id ? (
                     <div className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
                   ) : isFavPlaying ? (
-                    <Pause size={13} fill="currentColor" />
+                    <Pause size={14} fill="currentColor" />
                   ) : (
-                    <Play size={13} fill="currentColor" className={isUrdu ? 'mr-0.5' : 'ml-0.5'} />
+                    <Play size={14} fill="currentColor" className={isUrdu ? 'mr-0.5' : 'ml-0.5'} />
                   )}
                 </button>
                 <div className={isUrdu ? 'text-right' : 'text-left'}>
-                  <span className="text-xs font-bold text-slate-900 dark:text-slate-100 block group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors whitespace-nowrap">
+                  <span className="text-xs sm:text-sm font-black text-slate-950 dark:text-white block group-hover:text-emerald-700 dark:group-hover:text-amber-300 transition-colors whitespace-nowrap">
                     {primaryTitle}
                   </span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-arabic block leading-none mt-0.5">
+                  <span className="text-[11px] font-arabic font-extrabold text-amber-600 dark:text-amber-300 block leading-tight mt-0.5">
                     {fav.titleAr}
                   </span>
                 </div>
@@ -311,24 +311,28 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
 
       {/* Search Input for Mafatih (Matching Quran Search styling) */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-        <div className="relative flex-1">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-            <Search size={16} />
+        <div className="relative flex-1 group">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-700 dark:text-emerald-400">
+            <Search size={18} strokeWidth={2.4} />
           </div>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('mafatih_search_placeholder', appLanguage)}
-            className="w-full pl-9 pr-9 py-2 sm:py-2.5 rounded-2xl liquid-glass border border-white/40 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all text-xs sm:text-sm truncate placeholder-slate-400"
+            placeholder={
+              isUrdu 
+                ? 'دعاء، زیارت یا مقصد تلاش کریں (مثلاً کمیل، شفا، استغفار، شبِ جمعہ)...' 
+                : 'Search by title, English name, or purpose (e.g. Kumayl, healing, forgiveness, night prayer)...'
+            }
+            className="w-full pl-10 pr-10 py-3 sm:py-3.5 rounded-2xl liquid-glass border-2 border-white/60 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 focus:border-emerald-600 dark:focus:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-500/20 transition-all font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-semibold shadow-xs"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
               title={isUrdu ? 'صاف کریں' : 'Clear search'}
             >
-              <X size={15} />
+              <X size={16} strokeWidth={2.4} />
             </button>
           )}
         </div>
@@ -338,14 +342,14 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
             hapticImpact(ImpactStyle.Light);
             setOnlyAudio((prev) => !prev);
           }}
-          className={`flex items-center justify-center gap-2 px-3.5 py-2 sm:py-2.5 rounded-2xl text-xs font-semibold transition-all shrink-0 cursor-pointer border ${
+          className={`flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 rounded-2xl text-xs sm:text-sm font-black transition-all shrink-0 cursor-pointer border-2 ${
             onlyAudio
-              ? 'glass-slab-tab-active font-bold border-emerald-500/50 shadow-sm'
-              : 'glass-slab-tab text-slate-600 dark:text-slate-300 border-white/40 dark:border-white/10'
+              ? 'glass-slab-tab-active font-black border-emerald-500/50 shadow-sm'
+              : 'glass-slab-tab text-slate-700 dark:text-slate-200 border-white/60 dark:border-white/10'
           }`}
           title={isUrdu ? 'صرف آڈیو والی دعائیں دکھائیں' : 'Show recitations with audio recordings'}
         >
-          <Headphones size={15} className={onlyAudio ? 'text-emerald-800 dark:text-emerald-200' : 'text-slate-500'} />
+          <Headphones size={16} strokeWidth={2.4} className={onlyAudio ? 'text-white' : 'text-emerald-600 dark:text-emerald-400'} />
           <span>{t('with_audio', appLanguage)}</span>
         </button>
       </div>
@@ -364,14 +368,14 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
                 hapticImpact(ImpactStyle.Light);
                 setSelectedCategory(tab.id);
               }}
-              className={`shrink-0 px-3 py-1.5 sm:py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 border ${
+              className={`shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-black tracking-wide rounded-xl transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 border-2 ${
                 isSelected
-                  ? 'glass-slab-tab-active font-bold border-emerald-500/50 shadow-sm'
-                  : 'glass-slab-tab text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border-white/40 dark:border-white/10'
+                  ? 'glass-slab-tab-active font-black border-emerald-600 shadow-sm'
+                  : 'glass-slab-tab text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white border-white/60 dark:border-white/10'
               }`}
             >
               <span>{displayLabel}</span>
-              <span className={`text-[10px] font-mono tabular-nums ${isSelected ? 'text-emerald-900 dark:text-emerald-200 font-bold' : 'text-slate-400 dark:text-slate-500'}`}>
+              <span className={`text-[10px] font-mono tabular-nums ${isSelected ? 'text-amber-200 font-black' : 'text-slate-400 dark:text-slate-500 font-bold'}`}>
                 ({isUrdu ? toUrduNumerals(count) : count})
               </span>
             </button>
@@ -380,7 +384,7 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
       </div>
 
       {searchQuery && (
-        <div className="flex justify-between items-center px-1 text-xs text-slate-500">
+        <div className="flex justify-between items-center px-1 text-xs font-bold text-slate-600 dark:text-slate-400">
           <span>
             {isUrdu 
               ? `${toUrduNumerals(filteredItems.length)} نتائج برائے "${searchQuery}"`
@@ -388,7 +392,7 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
           </span>
           <button
             onClick={() => setSearchQuery('')}
-            className="text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
+            className="text-emerald-600 dark:text-emerald-400 font-black hover:underline cursor-pointer"
           >
             {t('clear_search', appLanguage)}
           </button>
@@ -399,16 +403,16 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
       {loading ? (
         <div className="space-y-2.5">
           {[...Array(9)].map((_, i) => (
-            <div key={`skeleton-${i}`} className="h-16 bg-slate-200 dark:bg-slate-800 rounded-2xl animate-pulse" />
+            <div key={`skeleton-${i}`} className="h-16 bg-slate-200/80 dark:bg-slate-800/80 rounded-2xl animate-pulse" />
           ))}
         </div>
       ) : filteredItems.length === 0 ? (
         <div className="text-center py-12 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/60 dark:border-slate-800 space-y-3">
           <BookOpen className="w-8 h-8 text-slate-400 mx-auto" />
-          <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+          <h3 className="text-sm font-extrabold text-slate-900 dark:text-slate-100">
             {t('no_supplications_found', appLanguage)}
           </h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+          <p className="text-xs font-semibold text-slate-500 max-w-sm mx-auto leading-relaxed">
             {t('no_supplications_hint', appLanguage)}
           </p>
           <button
@@ -418,13 +422,13 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
               setSearchQuery('');
               setOnlyAudio(false);
             }}
-            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer shadow-xs"
+            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-xs"
           >
             {t('reset_filters', appLanguage)}
           </button>
         </div>
       ) : (
-        <div className="responsive-surah-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5">
+        <div className="responsive-surah-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3">
           {filteredItems.slice(0, visibleLimit).map((item, itemIdx) => {
             const isItemPlaying = isPlaying && (currentTrack?.id === item.id || (!!item.audioUrl && currentTrack?.audioUrl === item.audioUrl));
             const primaryTitle = isUrdu ? getMafatihUrduTitle(item.id, item.title) : getMafatihEnglishTitle(item.id, item.title);
@@ -436,12 +440,12 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
               <div
                 key={`maf-${item.id}-${itemIdx}`}
                 onClick={() => handleSelectItem(item.id)}
-                className="surah-card-render w-full text-left group flex flex-col justify-between p-3.5 sm:p-4 rounded-2xl liquid-glass-card border border-white/50 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/50 hover:shadow-md transition-all duration-150 cursor-pointer"
+                className="surah-card-render w-full text-left group flex flex-col justify-between p-3.5 sm:p-4 rounded-2xl liquid-glass-card border border-white/60 dark:border-white/10 hover:border-emerald-500/80 dark:hover:border-amber-400/60 hover:shadow-[0_10px_28px_-6px_rgba(16,185,129,0.22)] dark:hover:shadow-[0_10px_28px_-6px_rgba(245,158,11,0.2)] transition-all duration-150 active:scale-[0.99] cursor-pointer"
               >
-                {/* Top Row: Left Number Index & Audio Button, Right Arabic Calligraphy */}
-                <div className="flex items-center justify-between w-full gap-2">
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-xs sm:text-sm font-mono font-bold tracking-wider text-emerald-800/80 dark:text-emerald-400/80 group-hover:text-emerald-600 dark:group-hover:text-emerald-300 select-none transition-colors">
+                {/* Top Row: Left Jewel Badge & Audio Button, Right Arabic Calligraphy */}
+                <div className="flex items-center justify-between w-full gap-2.5">
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 via-teal-500/15 to-emerald-600/20 border-2 border-emerald-500/40 text-emerald-800 dark:text-emerald-300 group-hover:from-emerald-600 group-hover:to-teal-500 group-hover:text-white dark:group-hover:from-amber-400 dark:group-hover:to-amber-500 dark:group-hover:text-slate-950 flex items-center justify-center font-mono font-black text-xs sm:text-sm tracking-wider transition-all select-none shrink-0 shadow-2xs">
                       {String(itemIdx + 1).padStart(2, '0')}
                     </span>
 
@@ -452,19 +456,19 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
                           e.stopPropagation();
                           toggleAudio(item.audioUrl, item.id, item.title, item.mainCategory);
                         }}
-                        className={`p-1 rounded-full transition-colors cursor-pointer ${
+                        className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
                           isItemPlaying 
-                            ? 'text-emerald-600 dark:text-emerald-400 hover:bg-emerald-200 dark:hover:bg-emerald-800' 
-                            : 'text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800'
+                            ? 'bg-emerald-600 text-white shadow-[0_0_12px_rgba(16,185,129,0.5)]' 
+                            : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white'
                         }`}
                         title={isItemPlaying ? (isUrdu ? 'روکیں' : 'Pause Audio') : (isUrdu ? 'آڈیو سنیں' : 'Play Audio')}
                       >
                         {isBuffering && (currentTrack?.id === item.id || currentTrack?.audioUrl === item.audioUrl) ? (
                           <div className="w-3.5 h-3.5 rounded-full border-2 border-current border-t-transparent animate-spin" />
                         ) : isItemPlaying ? (
-                          <Pause size={15} fill="currentColor" />
+                          <Pause size={13} fill="currentColor" />
                         ) : (
-                          <Play size={15} fill="currentColor" />
+                          <Play size={13} fill="currentColor" />
                         )}
                       </button>
                     )}
@@ -474,7 +478,7 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
                     <span 
                       dir="rtl"
                       lang="ar"
-                      className="ayah-arabic-text font-arabic text-lg sm:text-xl font-normal text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors block leading-tight truncate"
+                      className="ayah-arabic-text font-arabic font-extrabold text-xl sm:text-2xl text-slate-950 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-amber-300 transition-colors block leading-tight truncate tracking-wide"
                       style={{ fontFamily: getArabicFontFamily(arabicFont) }}
                     >
                       {arTitle}
@@ -482,20 +486,27 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
                   </div>
                 </div>
 
-                {/* Bottom Row: Title on the left, verse count & category on the right */}
-                <div className="w-full mt-2 pt-2 border-t border-slate-200/50 dark:border-slate-700/50 flex items-baseline justify-between gap-1.5">
-                  <h3 className="font-bold text-slate-800 dark:text-slate-200 text-xs sm:text-sm truncate group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
-                    {primaryTitle}
-                  </h3>
-                  <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
-                    {item.versesCount > 0 && (
-                      <>
-                        <span>{versesCountFormatted}</span>
-                        <span className="text-slate-400/80">·</span>
-                      </>
-                    )}
-                    <span className="truncate max-w-[100px]">{categoryLabel}</span>
+                {/* Bottom Row: Title on the left, verse count & category on the right, plus purpose note */}
+                <div className="w-full mt-2.5 pt-2 border-t border-slate-200/70 dark:border-white/10 flex flex-col gap-1">
+                  <div className="flex items-baseline justify-between gap-1.5">
+                    <h3 className="font-black text-slate-950 dark:text-slate-100 text-xs sm:text-sm truncate group-hover:text-emerald-700 dark:group-hover:text-amber-300 transition-colors">
+                      {primaryTitle}
+                    </h3>
+                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-slate-600 dark:text-slate-400 shrink-0">
+                      {item.versesCount > 0 && (
+                        <>
+                          <span>{versesCountFormatted}</span>
+                          <span className="text-amber-500 dark:text-amber-400">·</span>
+                        </>
+                      )}
+                      <span className="truncate max-w-[120px] uppercase tracking-wider font-extrabold text-emerald-700 dark:text-emerald-300">{categoryLabel}</span>
+                    </div>
                   </div>
+                  {item.snippet && (
+                    <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium line-clamp-1 italic">
+                      {item.snippet}
+                    </p>
+                  )}
                 </div>
               </div>
             );

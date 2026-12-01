@@ -125,11 +125,11 @@ export default function HomeQuranAudioWidget({ onSelectSurah }: HomeQuranAudioWi
         <div className="flex items-center gap-2.5 min-w-0">
           <Headphones size={17} strokeWidth={1.6} className={`shrink-0 text-emerald-600 dark:text-emerald-400 ${isCurrentSurahPlaying ? 'animate-pulse text-emerald-500' : ''}`} />
 
-          <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium truncate">
-            <span className="font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold truncate">
+            <span className="font-black text-slate-950 dark:text-white tracking-tight">
               {isUrdu && urduSurahName ? `سورۃ ${urduSurahName}` : currentSurahMeta.englishName}
             </span>
-            <span className="text-[11px] text-emerald-700 dark:text-emerald-300 font-normal">
+            <span className="text-[11px] text-emerald-800 dark:text-emerald-300 font-bold">
               {isCurrentSurahPlaying && currentAyah 
                 ? (isUrdu 
                     ? `(آیت ${currentAyah.numberInSurah}/${currentSurahMeta.numberOfAyahs})`

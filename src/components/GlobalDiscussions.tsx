@@ -497,14 +497,14 @@ export default function GlobalDiscussions() {
 
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border-[0.5px] border-slate-200/60 dark:border-slate-800 shadow-xs">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="font-semibold text-lg flex items-center gap-2 text-slate-800 dark:text-slate-200">
-            <MessageCircle size={20} className="text-emerald-600" />
+          <h3 className="font-black text-xl flex items-center gap-2.5 text-slate-950 dark:text-white">
+            <MessageCircle size={22} className="text-emerald-600 dark:text-emerald-400" />
             Start a Reflection
           </h3>
           {currentUser ? (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500 dark:text-slate-400">
-                Posting as <strong className="text-emerald-600 dark:text-emerald-400">{currentUser.displayName}</strong>
+              <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
+                Posting as <strong className="text-emerald-700 dark:text-emerald-300 font-black">{currentUser.displayName}</strong>
               </span>
               <button
                 onClick={() => {
@@ -512,7 +512,7 @@ export default function GlobalDiscussions() {
                   setCurrentUser(null);
                   hapticSelection();
                 }}
-                className="text-xs text-slate-400 hover:text-rose-500 ml-2"
+                className="text-xs font-bold text-slate-400 hover:text-rose-500 ml-2 cursor-pointer"
               >
                 Sign Out
               </button>
@@ -522,15 +522,15 @@ export default function GlobalDiscussions() {
         
         {!currentUser ? (
           <div className="py-6 flex flex-col items-center justify-center text-center">
-            <MessageCircle size={32} className="text-emerald-200 dark:text-emerald-900/50 mb-3" />
-            <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 max-w-sm">
+            <MessageCircle size={36} className="text-emerald-500/40 dark:text-emerald-400/40 mb-3" />
+            <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4 max-w-sm">
               Choose a display name and agree to the Community Guidelines to post reflections, questions, and notes.
             </p>
             <button
               onClick={handleSignIn}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-full text-sm font-medium flex items-center gap-2 transition-colors shadow-xs"
+              className="bg-emerald-600 hover:bg-emerald-500 text-white px-7 py-3 rounded-2xl text-sm font-black flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer"
             >
-              <LogIn size={16} />
+              <LogIn size={18} strokeWidth={2.4} />
               <span>Join Discussion</span>
             </button>
           </div>
@@ -538,70 +538,70 @@ export default function GlobalDiscussions() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Name</label>
+                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
                 <input 
                   type="text" 
                   placeholder="Your name" 
                   value={author}
                   onChange={e => setAuthor(e.target.value)}
-                  className="w-full p-3 rounded-xl border-[0.5px] border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-hidden focus:border-emerald-500"
+                  className="w-full p-3 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 shadow-2xs"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Email (Optional)</label>
+                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Email (Optional)</label>
                 <input 
                   type="email" 
                   placeholder="your@email.com" 
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  className="w-full p-3 rounded-xl border-[0.5px] border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-hidden focus:border-emerald-500"
+                  className="w-full p-3 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 shadow-2xs"
                 />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Surah Number (Optional Citation)</label>
+                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Surah Number (Optional Citation)</label>
                 <input 
                   type="number" 
                   placeholder="e.g. 2" 
                   value={citationSurah}
                   onChange={e => setCitationSurah(e.target.value)}
-                  className="w-full p-3 rounded-xl border-[0.5px] border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-hidden focus:border-emerald-500"
+                  className="w-full p-3 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 shadow-2xs"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-500 mb-1">Ayah Number (Optional Citation)</label>
+                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Ayah Number (Optional Citation)</label>
                 <input 
                   type="number" 
                   placeholder="e.g. 255" 
                   value={citationAyah}
                   onChange={e => setCitationAyah(e.target.value)}
-                  className="w-full p-3 rounded-xl border-[0.5px] border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-hidden focus:border-emerald-500"
+                  className="w-full p-3 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 shadow-2xs"
                 />
               </div>
             </div>
             {replyTo && (
-              <div className="flex items-center justify-between text-xs font-medium text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 p-3 rounded-xl border-[0.5px] border-emerald-100 dark:border-emerald-900/50">
+              <div className="flex items-center justify-between text-xs font-black text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 p-3 rounded-2xl border-2 border-emerald-500/30">
                 <span>Replying to a discussion</span>
-                <button type="button" onClick={() => setReplyTo(null)} className="hover:underline">Cancel reply</button>
+                <button type="button" onClick={() => setReplyTo(null)} className="hover:underline font-bold">Cancel reply</button>
               </div>
             )}
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1">Discussion / Question</label>
-              <div className="flex gap-2">
+              <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Discussion / Question</label>
+              <div className="flex gap-2.5">
                 <textarea
                   ref={textareaRef}
                   value={content}
                   onChange={e => setContent(e.target.value)}
                   placeholder="Share your thoughts, reflections, or questions..."
-                  className="flex-1 p-3 rounded-xl border-[0.5px] border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-hidden focus:border-emerald-500 resize-y min-h-[100px] text-sm custom-scrollbar"
+                  className="flex-1 p-3.5 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 focus:outline-none focus:border-emerald-600 resize-y min-h-[100px] text-sm font-semibold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 shadow-2xs"
                 />
                 <button 
                   type="submit"
                   disabled={!content.trim()}
-                  className="px-6 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl flex items-center justify-center transition-colors active:scale-95 shadow-xs"
+                  className="px-6 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white rounded-2xl flex items-center justify-center transition-all active:scale-95 shadow-md cursor-pointer"
                 >
-                  <Send size={20} />
+                  <Send size={20} strokeWidth={2.4} />
                 </button>
               </div>
             </div>
@@ -610,42 +610,42 @@ export default function GlobalDiscussions() {
       </div>
 
       <div className="space-y-6 mt-8">
-        <h3 className="font-semibold text-lg flex items-center gap-2 text-slate-800 dark:text-slate-200">
+        <h3 className="font-black text-xl flex items-center gap-2.5 text-slate-950 dark:text-white">
           Community Discussions
         </h3>
         
         {loading ? (
-          <p className="text-slate-500 text-center py-8">Loading discussions...</p>
+          <p className="text-slate-500 font-bold text-center py-8">Loading discussions...</p>
         ) : topLevelDiscussions.length === 0 ? (
-          <p className="text-slate-500 text-center py-8">No discussions yet. Be the first to start one!</p>
+          <p className="text-slate-500 font-bold text-center py-8">No discussions yet. Be the first to start one!</p>
         ) : (
           topLevelDiscussions.map((row, rowIdx) => {
             const threadReplies = replies.filter(r => r.discussion.replyToId === row.discussion.id).reverse();
             return (
-              <div key={`thread-${row.discussion.id || rowIdx}-${rowIdx}`} className="bg-white dark:bg-slate-900 rounded-2xl p-6 border-[0.5px] border-slate-200/60 dark:border-slate-800 shadow-xs">
+              <div key={`thread-${row.discussion.id || rowIdx}-${rowIdx}`} className="liquid-glass-card rounded-3xl p-5 sm:p-6 border border-white/60 dark:border-white/10 hover:border-emerald-500/50 dark:hover:border-emerald-500/30 shadow-md transition-all">
                 
                 {row.ayahRef && (
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-400 text-xs font-medium mb-4">
-                    <BookOpen size={14} />
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-500/30 dark:border-emerald-400/20 text-emerald-800 dark:text-emerald-300 text-xs font-black mb-3.5 shadow-2xs">
+                    <BookOpen size={14} strokeWidth={2.4} />
                     <span>Qur'an {row.ayahRef.surahNumber}:{row.ayahRef.ayahNumber}</span>
                   </div>
                 )}
                 
-                <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center justify-between mb-3.5">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
-                      <User size={18} />
+                    <div className="w-10 h-10 rounded-2xl bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300 font-black shadow-2xs">
+                      <User size={18} strokeWidth={2.4} />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold block text-slate-900 dark:text-slate-100">{row.discussion.author}</span>
+                        <span className="font-black block text-slate-950 dark:text-white text-sm sm:text-base">{row.discussion.author}</span>
                         {row.discussion.isOfficialAnswer && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-300 dark:border-emerald-700 flex items-center gap-1">
-                            <CheckCircle2 size={11} /> Official Answer
+                          <span className="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-black shadow-xs flex items-center gap-1">
+                            <CheckCircle2 size={12} strokeWidth={2.6} /> Official Answer
                           </span>
                         )}
                       </div>
-                      <span className="text-xs text-slate-500">{new Date(row.discussion.createdAt).toLocaleString()}</span>
+                      <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{new Date(row.discussion.createdAt).toLocaleString()}</span>
                     </div>
                   </div>
 

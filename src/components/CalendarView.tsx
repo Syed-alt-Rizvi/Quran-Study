@@ -50,26 +50,26 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
   return (
     <button
       onClick={() => onSelect(day)}
-      className={`min-h-[72px] sm:min-h-[88px] p-1.5 sm:p-2 flex flex-col justify-between text-left transition-colors relative group gpu-layer ${
+      className={`min-h-[74px] sm:min-h-[92px] p-1.5 sm:p-2 flex flex-col justify-between text-left transition-all relative group gpu-layer border border-white/40 dark:border-white/10 ${
         isCurrentMonth
-          ? 'bg-white/40 dark:bg-slate-900/40 hover:bg-emerald-500/15 dark:hover:bg-emerald-500/20 backdrop-blur-xs'
-          : 'bg-white/10 dark:bg-slate-950/20 text-slate-400 dark:text-slate-600'
-      } ${isToday ? 'ring-2 ring-inset ring-emerald-500 dark:ring-emerald-400 bg-emerald-500/20 dark:bg-emerald-950/40' : ''}`}
+          ? 'bg-white/50 dark:bg-slate-900/60 hover:bg-emerald-500/20 dark:hover:bg-emerald-500/25 hover:border-emerald-500/60'
+          : 'bg-white/15 dark:bg-slate-950/30 text-slate-400 dark:text-slate-600'
+      } ${isToday ? 'ring-2 ring-inset ring-emerald-500 dark:ring-emerald-400 bg-emerald-500/25 dark:bg-emerald-950/60 shadow-sm' : ''}`}
     >
       {/* Top Bar: Gregorian Day & Today Dot */}
       <div className="flex items-center justify-between w-full">
-        <span className={`text-xs sm:text-sm font-semibold ${
+        <span className={`text-xs sm:text-sm font-black ${
           isToday
-            ? 'w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center font-bold shadow-2xs'
+            ? 'w-7 h-7 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-black shadow-md'
             : isCurrentMonth
-            ? 'text-slate-900 dark:text-slate-100'
+            ? 'text-slate-950 dark:text-white'
             : 'text-slate-400 dark:text-slate-600'
         }`}>
           {day.gregorianDay}
         </span>
 
         {/* Hijri Day Indicator in Arabic numerals / styled */}
-        <span className="text-[10px] sm:text-[11px] font-arabic font-medium text-emerald-700/80 dark:text-emerald-400/80">
+        <span className="text-xs sm:text-sm font-arabic font-black text-amber-700 dark:text-amber-400">
           {day.hijri.day}
         </span>
       </div>
@@ -80,10 +80,10 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
           <div className="w-full">
             {/* Compact view on mobile: Color dots */}
             <div className="flex items-center gap-1 sm:hidden">
-              {hasEid && <span className="w-2 h-2 rounded-full bg-amber-500 shadow-2xs" />}
-              {hasWiladat && <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-2xs" />}
-              {hasUrs && <span className="w-2 h-2 rounded-full bg-purple-600 shadow-2xs" />}
-              {hasFasting && !hasEid && <span className="w-2 h-2 rounded-full bg-sky-500 shadow-2xs" />}
+              {hasEid && <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-xs" />}
+              {hasWiladat && <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-xs" />}
+              {hasUrs && <span className="w-2.5 h-2.5 rounded-full bg-purple-600 shadow-xs" />}
+              {hasFasting && !hasEid && <span className="w-2.5 h-2.5 rounded-full bg-sky-500 shadow-xs" />}
             </div>
 
             {/* Expanded view on tablet / desktop: Mini pills */}
@@ -91,21 +91,21 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
               {day.events.slice(0, 2).map((ev, evIdx) => (
                 <div
                   key={`ev-pill-${ev.id}-${evIdx}`}
-                  className={`text-[9px] font-bold px-1 py-0.5 rounded truncate leading-tight ${
+                  className={`text-[9.5px] font-black px-1.5 py-0.5 rounded-md truncate leading-tight shadow-2xs ${
                     ev.type === 'eid'
-                      ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 border border-amber-300/40'
+                      ? 'bg-amber-500 text-slate-950 border border-amber-400'
                       : ev.type === 'celebration'
-                      ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-300 border border-emerald-300/40'
+                      ? 'bg-emerald-600 text-white border border-emerald-500'
                       : ev.type === 'urs' || ev.type === 'commemoration'
-                      ? 'bg-purple-100 dark:bg-purple-950/60 text-purple-900 dark:text-purple-300 border border-purple-300/40'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300'
+                      ? 'bg-purple-700 text-white border border-purple-600'
+                      : 'bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white'
                   }`}
                 >
                   {ev.name}
                 </div>
               ))}
               {day.events.length > 2 && (
-                <span className="text-[9px] text-slate-400 font-medium">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-extrabold">
                   +{day.events.length - 2} more
                 </span>
               )}
@@ -115,9 +115,9 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
       </div>
 
       {/* Bottom: Subtitle / Hijri month name on 1st of month */}
-      <div className="text-[9px] text-slate-400 truncate w-full">
+      <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold truncate w-full">
         {day.hijri.day === 1 ? (
-          <span className="font-bold text-emerald-600 dark:text-emerald-400">
+          <span className="font-black text-emerald-700 dark:text-emerald-300">
             1 {day.hijri.monthNameEn.split(' ')[0]}
           </span>
         ) : null}
@@ -426,20 +426,20 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
       </section>
 
       {/* View Switcher, Filter & Search Controls */}
-      <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 liquid-glass rounded-2xl p-3 border border-white/40 dark:border-white/10 shadow-xs">
-        <div className="flex items-center gap-1.5 liquid-glass p-1.5 rounded-2xl shrink-0 border border-white/40 dark:border-white/10 shadow-inner">
+      <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 liquid-glass rounded-2xl p-3 border border-white/60 dark:border-white/10 shadow-xs">
+        <div className="flex items-center gap-1.5 liquid-glass p-1.5 rounded-2xl shrink-0 border-2 border-white/60 dark:border-white/10 shadow-inner">
           <button
             onClick={() => {
               hapticImpact(ImpactStyle.Light);
               setViewMode('month');
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               viewMode === 'month'
-                ? 'glass-slab-tab-active font-bold'
-                : 'glass-slab-tab text-slate-600 dark:text-slate-400'
+                ? 'glass-slab-tab-active font-black shadow-sm'
+                : 'glass-slab-tab font-extrabold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
             }`}
           >
-            <CalendarDays size={14} />
+            <CalendarDays size={15} strokeWidth={2.4} />
             <span>Month Grid</span>
           </button>
 
@@ -448,33 +448,35 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               hapticImpact(ImpactStyle.Light);
               setViewMode('list');
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all cursor-pointer ${
               viewMode === 'list'
-                ? 'glass-slab-tab-active font-bold'
-                : 'glass-slab-tab text-slate-600 dark:text-slate-400'
+                ? 'glass-slab-tab-active font-black shadow-sm'
+                : 'glass-slab-tab font-extrabold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
             }`}
           >
-            <ListFilter size={14} />
+            <ListFilter size={15} strokeWidth={2.4} />
             <span>Chronicle / Events</span>
           </button>
         </div>
 
         <div className="flex items-center gap-2 flex-1 max-w-md">
-          <div className="relative flex-1">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <div className="relative flex-1 group">
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-700 dark:text-emerald-400">
+              <Search size={16} strokeWidth={2.4} />
+            </div>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Shia events, Duas, Amaal..."
-              className="w-full pl-9 pr-8 py-1.5 text-xs rounded-xl liquid-glass border border-white/40 dark:border-white/10 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="w-full pl-10 pr-9 py-2.5 sm:py-3 rounded-2xl liquid-glass border-2 border-white/60 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 focus:border-emerald-600 dark:focus:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-500/20 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-semibold shadow-xs"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
               >
-                <X size={13} />
+                <X size={15} strokeWidth={2.4} />
               </button>
             )}
           </div>

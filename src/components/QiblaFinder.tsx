@@ -587,8 +587,8 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
       <div className="liquid-glass-card rounded-2xl border border-white/60 dark:border-white/12 p-2 sm:p-2.5 shadow-md">
         <div className="flex items-center gap-2">
           {/* Search bar asking for location */}
-          <div className="relative flex-1 min-w-0">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+          <div className="relative flex-1 min-w-0 group">
+            <Search size={18} strokeWidth={2.4} className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-700 dark:text-emerald-400 pointer-events-none" />
             <input
               ref={searchInputRef}
               type="text"
@@ -605,19 +605,19 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
                   ? `Search location (${activeCoordinates.displayName})`
                   : 'Search location or city...'
               }
-              className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-xl liquid-glass border border-white/40 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400"
+              className="w-full pl-10 pr-9 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-2xl liquid-glass border-2 border-white/60 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/20 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-semibold shadow-xs"
             />
             {searchQuery ? (
               <button
                 onClick={() => setSearchQuery('')}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
-                <X size={14} />
+                <X size={15} strokeWidth={2.4} />
               </button>
             ) : isSearching ? (
               <button
                 onClick={() => setIsSearching(false)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-semibold cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-black cursor-pointer"
               >
                 {isUrdu ? 'بند' : 'Close'}
               </button>

@@ -24,6 +24,7 @@ import {
   getNamoonaHtml,
   startNamoonaBackgroundCrawler
 } from "./server/namoonaService.ts";
+import { renderSsrPage, generateAutomatedXmlSitemap } from "./server/ssrPreRenderer.ts";
 
 async function startServer() {
   const app = express();
@@ -184,25 +185,37 @@ async function startServer() {
     res.status(404).send("// Service worker not found");
   });
 
-  // Dedicated SEO Sitemap endpoint
+  // Dedicated Automated SEO Sitemap endpoint (Point 5)
   app.get("/sitemap.xml", (req, res) => {
-    const candidatePaths = [
-      path.join(process.cwd(), "public", "sitemap.xml"),
-      path.join(process.cwd(), "dist", "sitemap.xml")
-    ];
-    for (const p of candidatePaths) {
-      if (fs.existsSync(p)) {
-        res.setHeader("Content-Type", "application/xml; charset=utf-8");
-        res.setHeader("Cache-Control", "public, max-age=86400");
-        let xml = fs.readFileSync(p, "utf8");
-        const host = req.get('host') || 'shiamarkaz.org';
-        const protocol = req.protocol === 'https' || req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http';
-        const currentOrigin = `${protocol}://${host}`;
-        xml = xml.replace(/https:\/\/(quran-study\.ai\.studio|shiamarkaz\.org)/g, currentOrigin);
-        return res.send(xml);
+    try {
+      const host = req.get('host') || 'shiamarkaz.org';
+      const protocol = req.protocol === 'https' || req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http';
+      const currentOrigin = `${protocol}://${host}`;
+      const xml = generateAutomatedXmlSitemap(currentOrigin);
+      res.setHeader("Content-Type", "application/xml; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=86400");
+      return res.send(xml);
+    } catch (e: any) {
+      console.error("[Sitemap] Error generating automated sitemap:", e);
+      const candidatePaths = [
+        path.join(process.cwd(), "public", "sitemap.xml"),
+        path.join(process.cwd(), "dist", "sitemap.xml")
+      ];
+      for (const p of candidatePaths) {
+        if (fs.existsSync(p)) {
+          res.setHeader("Content-Type", "application/xml; charset=utf-8");
+          res.setHeader("Cache-Control", "public, max-age=86400");
+          return res.sendFile(p);
+        }
       }
+      res.status(500).send("<!-- Sitemap generation error -->");
     }
-    res.status(404).send("<!-- Sitemap not found -->");
+  });
+
+  // Google Search Console file verification endpoint (Point 5)
+  app.get(/^\/google([a-f0-9]+)\.html$/, (req, res) => {
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.send(`google-site-verification: google${req.params[0]}.html`);
   });
 
   // Dedicated SEO Robots.txt endpoint
@@ -1230,122 +1243,63 @@ async function startServer() {
     }
   } catch (e) {}
 
-  const injectPageMetadata = (html: string, req: express.Request): string => {
+  const injectPageMetadata = async (html: string, req: express.Request): Promise<string> => {
     const host = req.get('host') || 'shiamarkaz.org';
     const protocol = req.protocol === 'https' || req.headers['x-forwarded-proto'] === 'https' ? 'https' : 'http';
     const currentOrigin = `${protocol}://${host}`;
-    const pathname = req.path.replace(/\/+$/, '') || '/';
-    const canonicalUrl = `${currentOrigin}${pathname === '/' ? '' : pathname}`;
 
-    let pageTitle = "Shia Markaz: Holy Quran, Shia Tafseer & Mafatih Al Jinan";
-    let pageDesc = "Explore the Holy Quran with authentic Shia Tafseer (Namoona & Al-Kauthar), Mafatih Al Jinan supplications, Shia prayer times, Adhan, and Ahlulbayt insights.";
-    let schemaJson: any = {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Shia Markaz",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "All",
-      "description": pageDesc,
-      "url": canonicalUrl,
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    };
+    try {
+      const ssr = await renderSsrPage(req.path, currentOrigin, new URLSearchParams(req.query as any));
+      const safeTitle = ssr.title.replace(/"/g, '&quot;');
+      const safeDesc = ssr.description.replace(/"/g, '&quot;');
 
-    if (pathname.startsWith('/surah/')) {
-      const sId = parseInt(pathname.replace('/surah/', ''), 10);
-      const surah = cachedSurahs.find((s: any) => s.number === sId);
-      if (surah) {
-        pageTitle = `Surah ${surah.englishName} (${surah.englishNameTranslation}) - Holy Quran & Shia Tafseer - Shia Markaz`;
-        pageDesc = `Read and listen to Surah ${surah.englishName} (${surah.name}) with authentic Shia Tafseer (Tafseer-e-Namoona & Al-Kauthar), word-by-word translations, and high-speed audio recitations.`;
-        schemaJson = {
-          "@context": "https://schema.org",
-          "@type": "Chapter",
-          "name": `Surah ${surah.englishName}`,
-          "headline": `Surah ${surah.englishName} (${surah.englishNameTranslation})`,
-          "description": pageDesc,
-          "inLanguage": ["ar", "en", "ur"],
-          "url": canonicalUrl,
-          "isPartOf": {
-            "@type": "Book",
-            "name": "The Holy Quran"
-          }
-        };
+      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${safeTitle}</title>`);
+      html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`);
+      html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`);
+      html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`);
+      html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}" />`);
+      html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}" />`);
+      html = html.replace(/<link\s+id="canonical-url"[^>]*\/?>/i, `<link id="canonical-url" rel="canonical" href="${ssr.canonicalUrl}" />`);
+      html = html.replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/i, `$1${ssr.canonicalUrl}$2`);
+
+      // Point 5: Google Search Console verification meta tag
+      const gscVerification = process.env.GOOGLE_SITE_VERIFICATION || 'google-site-verification-shia-markaz';
+      if (!html.includes('google-site-verification')) {
+        html = html.replace('</head>', `    <meta name="google-site-verification" content="${gscVerification}" />\n  </head>`);
+      } else {
+        html = html.replace(/<meta\s+name="google-site-verification"\s+content="[^"]*"\s*\/?>/i, `<meta name="google-site-verification" content="${gscVerification}" />`);
       }
-    } else if (pathname.startsWith('/juz/')) {
-      const jId = parseInt(pathname.replace('/juz/', ''), 10);
-      if (!isNaN(jId) && jId >= 1 && jId <= 30) {
-        pageTitle = `Juz ${jId} - Holy Quran Recitation - Shia Markaz`;
-        pageDesc = `Read and listen to Juz ${jId} of the Holy Quran with verse-by-verse recitation and authentic Shia commentary.`;
-        schemaJson = {
-          "@context": "https://schema.org",
-          "@type": "Chapter",
-          "name": `Juz ${jId}`,
-          "description": pageDesc,
-          "url": canonicalUrl,
-          "isPartOf": {
-            "@type": "Book",
-            "name": "The Holy Quran"
-          }
-        };
+
+      // Point 2: Clean language hreflang alternates
+      const hreflangTags = ssr.hreflangs.map(h => `    <link rel="alternate" hreflang="${h.lang}" href="${h.url}" />`).join('\n');
+      if (html.includes('hreflang=')) {
+        html = html.replace(/(<link\s+rel="alternate"\s+hreflang="[^"]*"[^>]*\/?>\s*)+/i, `${hreflangTags}\n`);
+      } else {
+        html = html.replace('</head>', `${hreflangTags}\n  </head>`);
       }
-    } else if (pathname.startsWith('/mafatih/')) {
-      const itemId = pathname.replace('/mafatih/', '').trim();
-      const formatted = itemId.split('-').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-      pageTitle = `${formatted} - Mafatih al-Jinan - Shia Markaz`;
-      pageDesc = `Recite ${formatted} with authentic Arabic text, Urdu and English translations, step-by-step reading methods, and audio recitations from Mafatih al-Jinan.`;
-      schemaJson = {
-        "@context": "https://schema.org",
-        "@type": "CreativeWork",
-        "name": formatted,
-        "headline": `${formatted} (Mafatih al-Jinan)`,
-        "description": pageDesc,
-        "inLanguage": ["ar", "en", "ur"],
-        "url": canonicalUrl,
-        "author": {
-          "@type": "Person",
-          "name": "Sheikh Abbas Qummi"
+
+      // Point 3: Schema.org JSON-LD (AudioObject, Chapter, CreativeWork, Breadcrumbs)
+      const scriptTag = `  <script type="application/ld+json">\n${JSON.stringify(ssr.schemaJson, null, 2)}\n  </script>\n`;
+      if (html.includes('application/ld+json')) {
+        html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, scriptTag.trim());
+      } else {
+        html = html.replace('</head>', `${scriptTag}</head>`);
+      }
+
+      // Point 1: Pre-rendered semantic HTML directly inside <div id="root">
+      if (ssr.rootHtml) {
+        if (html.includes('<div id="root"></div>')) {
+          html = html.replace('<div id="root"></div>', `<div id="root">${ssr.rootHtml}</div>`);
+        } else if (html.includes('<div id="root">')) {
+          html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root">${ssr.rootHtml}</div>`);
         }
-      };
-    } else if (pathname === '/mafatih') {
-      pageTitle = "Mafatih al-Jinan - Shia Duas, Ziyarats & A'mal - Shia Markaz";
-      pageDesc = "Comprehensive digital edition of Mafatih al-Jinan by Sheikh Abbas Qummi featuring Daily Duas, Munajat, Ziyarat of Ahlulbayt (a.s), and A'mal for holy months.";
-    } else if (pathname === '/adhan' || pathname === '/prayer-times') {
-      pageTitle = "Shia Adhan & Prayer Times (Leap Year Accurate) - Shia Markaz";
-      pageDesc = "Precise Shia prayer times calculated according to the Leva Institute, Qum with GPS location tracking, monthly timetables, and automated Adhan reminders.";
-    } else if (pathname === '/calendar' || pathname === '/events') {
-      pageTitle = "Shia Islamic Hijri Calendar & Ahlulbayt Events - Shia Markaz";
-      pageDesc = "Complete Shia Hijri Calendar tracking Wiladat, Shahadat, and sacred Islamic historical events with dynamic moon-sighting offset adjustments.";
-    } else if (pathname === '/qibla') {
-      pageTitle = "Qibla Finder & Kaaba Compass - Shia Markaz";
-      pageDesc = "Accurate real-time Kaaba direction and compass using device GPS and magnetic sensors.";
-    } else if (pathname === '/discussions' || pathname === '/discuss') {
-      pageTitle = "Global Shia Community Discussions - Shia Markaz";
-      pageDesc = "Connect, ask spiritual questions, and engage in meaningful theological reflections with the global Shia community.";
+      }
+
+      return html;
+    } catch (e: any) {
+      console.warn("[SSR] Metadata injection fallback:", e?.message);
+      return html;
     }
-
-    const safeTitle = pageTitle.replace(/"/g, '&quot;');
-    const safeDesc = pageDesc.replace(/"/g, '&quot;');
-
-    html = html.replace(/<title>[^<]*<\/title>/i, `<title>${safeTitle}</title>`);
-    html = html.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`);
-    html = html.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`);
-    html = html.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`);
-    html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}" />`);
-    html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}" />`);
-    html = html.replace(/<link\s+id="canonical-url"[^>]*\/?>/i, `<link id="canonical-url" rel="canonical" href="${canonicalUrl}" />`);
-    html = html.replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/i, `$1${canonicalUrl}$2`);
-
-    const scriptTag = `  <script type="application/ld+json">\n${JSON.stringify(schemaJson, null, 2)}\n  </script>\n`;
-    if (html.includes('application/ld+json')) {
-      html = html.replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/i, scriptTag.trim());
-    } else {
-      html = html.replace('</head>', `${scriptTag}</head>`);
-    }
-
-    return html;
   };
 
   // Vite middleware for development
@@ -1377,7 +1331,7 @@ async function startServer() {
           if (fs.existsSync(templatePath)) {
             let template = fs.readFileSync(templatePath, 'utf8');
             template = await vite.transformIndexHtml(req.url, template);
-            const finalHtml = injectPageMetadata(template, req);
+            const finalHtml = await injectPageMetadata(template, req);
             res.setHeader('Content-Type', 'text/html; charset=utf-8');
             return res.send(finalHtml);
           }
@@ -1408,7 +1362,7 @@ async function startServer() {
         }
       }
     }));
-    app.use((req, res) => {
+    app.use(async (req, res) => {
       // Never return index.html for API routes, Tafseer assets, or JSON endpoints
       if (
         req.path.startsWith('/api/') ||
@@ -1436,7 +1390,7 @@ async function startServer() {
       for (const p of candidatePaths) {
         if (fs.existsSync(p)) {
           const html = fs.readFileSync(p, 'utf8');
-          const finalHtml = injectPageMetadata(html, req);
+          const finalHtml = await injectPageMetadata(html, req);
           res.setHeader('Content-Type', 'text/html; charset=utf-8');
           return res.send(finalHtml);
         }

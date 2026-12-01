@@ -185,7 +185,7 @@ const MafatihVerseRow = memo(function MafatihVerseRow({
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
           <span 
-            className="w-8 h-8 flex items-center justify-center rounded-xl text-xs font-bold transition-colors border shadow-2xs glass-slab-tab text-slate-700 dark:text-slate-300 border-white/40 dark:border-white/15"
+            className="w-8 h-8 flex items-center justify-center rounded-xl text-xs font-black transition-colors border shadow-2xs glass-slab-tab text-slate-800 dark:text-slate-200 border-white/40 dark:border-white/15"
           >
             {isUrdu ? toUrduNumerals(verse.index) : verse.index}
           </span>
@@ -229,7 +229,7 @@ const MafatihVerseRow = memo(function MafatihVerseRow({
         <p
           dir="rtl"
           lang="ar"
-          className="ayah-arabic-text font-arabic text-right leading-[2.5] select-text mb-3 font-normal text-slate-900 dark:text-slate-100"
+          className="ayah-arabic-text font-arabic text-right leading-[2.5] select-text mb-3 font-bold text-slate-950 dark:text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
           style={{ 
             fontSize: `${mafatihFontSize}px`, 
             fontFamily: getArabicFontFamily(arabicFont),
@@ -247,10 +247,10 @@ const MafatihVerseRow = memo(function MafatihVerseRow({
           <button 
             type="button"
             onClick={() => setShowCardTranslation((prev) => !prev)}
-            className={`px-3 py-1 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+            className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
               showCardTranslation
-                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs font-bold'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs font-black'
+                : 'text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
             }`}
           >
             {isUrdu ? 'ترجمہ' : 'Translation'}
@@ -773,10 +773,10 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
                 <ArrowLeft size={20} className={isUrdu ? 'rotate-180' : ''} />
               </button>
               <div className="min-w-0 flex-1">
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 truncate leading-snug">
+                <h2 className="text-base sm:text-lg font-black text-slate-950 dark:text-white truncate leading-snug">
                   {primaryTitle}
                 </h2>
-                <p className="text-[11px] text-emerald-700 dark:text-emerald-400 truncate leading-tight mt-0.5">
+                <p className="text-[11px] sm:text-xs font-bold text-emerald-700 dark:text-emerald-400 truncate leading-tight mt-0.5">
                   {categoryLabel}
                 </p>
               </div>
@@ -1049,28 +1049,30 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* Left Column: Supplication Text Cards */}
           <div className={`flex-1 min-w-0 w-full ${viewMode === 'player' ? 'hidden lg:block' : 'block'} space-y-4`}>
-            {/* Recitation Header Card */}
-            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-emerald-900 via-teal-950 to-slate-900 p-5 sm:p-6 text-white shadow-sm border border-emerald-800/50 min-w-0 w-full">
+            {/* Recitation Header Card - Radiant Islamic Jewel Fusion */}
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl liquid-glass-card glass-emerald-fusion border-2 border-emerald-400/50 dark:border-emerald-400/30 p-5 sm:p-6 text-slate-950 dark:text-white shadow-[0_16px_40px_-8px_rgba(5,150,105,0.25)] min-w-0 w-full">
+              <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-12 -left-12 w-40 h-40 rounded-full bg-amber-400/15 blur-3xl pointer-events-none" />
               <div className="relative z-10 space-y-2.5 min-w-0">
-                <div className="flex items-center justify-between gap-3 text-xs tracking-wider uppercase font-medium text-emerald-300/90">
+                <div className="flex items-center justify-between gap-3 text-xs tracking-wider uppercase font-extrabold text-emerald-800 dark:text-emerald-300">
                   <div className="flex items-center gap-2">
-                    <span className="text-amber-400 font-semibold">{categoryLabel}</span>
+                    <span className="text-amber-600 dark:text-amber-400 font-black">{categoryLabel}</span>
                     <span className="text-emerald-500/60 select-none">·</span>
-                    <span className="text-emerald-200/70 lowercase font-serif italic text-xs tracking-normal">
+                    <span className="text-emerald-800/80 dark:text-emerald-200/80 lowercase font-serif italic text-xs tracking-normal">
                       {isUrdu ? 'مفاتیح الجنان' : 'Mafatih al-Jinan'}
                     </span>
                   </div>
-                  <span className="font-mono text-emerald-300/80 tracking-normal normal-case tabular-nums text-xs">
+                  <span className="font-mono text-emerald-800 dark:text-emerald-300 tracking-normal normal-case tabular-nums text-xs font-bold">
                     {isUrdu ? `${toUrduNumerals(item.verses?.length || 0)} سطریں` : `${item.verses?.length || 0} Lines`}
                   </span>
                 </div>
 
                 <div className="min-w-0 flex flex-col md:flex-row md:items-baseline md:justify-between gap-2.5">
                   <div className="min-w-0">
-                    <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white leading-snug break-words">
+                    <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-slate-950 dark:text-white leading-snug break-words">
                       {primaryTitle}
                     </h1>
-                    <p className="text-xs text-emerald-200/80 mt-1">
+                    <p className="text-xs font-semibold text-emerald-800/90 dark:text-emerald-200/90 mt-1">
                       {isUrdu 
                         ? 'مفاتیح الجنان • تالیف: ثقۃ الاسلام محدث شیخ عباس قمی (رح)' 
                         : 'Mafatih al-Jinan • Compiled by Sheikh Abbas Qummi (r.a)'}
@@ -1080,7 +1082,7 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
                     <div 
                       dir="rtl" 
                       lang="ar"
-                      className="font-arabic text-2xl sm:text-3xl text-emerald-200 font-medium select-text drop-shadow-xs shrink-0 self-start md:self-auto"
+                      className="font-arabic text-2xl sm:text-3xl text-emerald-800 dark:text-emerald-200 font-extrabold select-text drop-shadow-xs shrink-0 self-start md:self-auto"
                       style={{ fontFamily: getArabicFontFamily(arabicFont) }}
                     >
                       {arTitle}
@@ -1092,20 +1094,20 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
 
             {/* Virtues & Context (if present) */}
             {cleanedVirtuesIntro && (
-              <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 space-y-2.5 min-w-0 overflow-hidden">
+              <div className="p-4 sm:p-5 rounded-2xl liquid-glass-card border border-amber-400/40 dark:border-amber-400/25 space-y-2.5 min-w-0 overflow-hidden bg-gradient-to-r from-amber-500/[0.04] via-emerald-500/[0.03] to-transparent shadow-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-400">
+                  <span className="text-xs font-black text-amber-800 dark:text-amber-300">
                     {t('virtues_etiquette', appLanguage)}
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsIntroExpanded(!isIntroExpanded)}
-                    className="text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 cursor-pointer"
+                    className="text-xs font-bold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 cursor-pointer"
                   >
                     {isIntroExpanded ? (isUrdu ? 'مختصر کریں' : 'Show Less') : (isUrdu ? 'مکمل پڑھیں' : 'Read More')}
                   </button>
                 </div>
-                <p className={`text-xs leading-relaxed text-slate-600 dark:text-slate-400 whitespace-pre-line break-words min-w-0 max-w-full ${
+                <p className={`text-xs leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line break-words min-w-0 max-w-full font-medium ${
                   isIntroExpanded ? '' : 'line-clamp-2'
                 }`}>
                   {cleanedVirtuesIntro}
@@ -1114,10 +1116,10 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
             )}
 
             {/* Bismillah Banner */}
-            <div className="text-center py-6 sm:py-8 px-4 rounded-2xl border border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 transition-colors">
+            <div className="text-center py-6 sm:py-8 px-4 rounded-2xl sm:rounded-3xl liquid-glass-card glass-emerald-fusion border border-emerald-400/50 dark:border-emerald-500/30 transition-colors shadow-sm">
               <h2 
                 dir="rtl"
-                className="font-arabic text-slate-900 dark:text-slate-100 font-normal leading-[1.8] select-text"
+                className="font-arabic text-emerald-950 dark:text-emerald-100 font-bold leading-[2.2] select-text drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]"
                 style={{ 
                   fontSize: `${Math.max(Math.round(mafatihFontSize * 1.05), 28)}px`,
                   fontFamily: getArabicFontFamily(arabicFont)

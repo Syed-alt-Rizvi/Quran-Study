@@ -301,25 +301,25 @@ export default function AdhanMapScreen({ onBack }: AdhanMapScreenProps) {
 
         {/* Central Reverent Upcoming Prayer Card */}
         {nextPrayer && (
-          <div className="rounded-3xl liquid-glass-card glass-amber-fusion text-slate-900 dark:text-white p-5 border border-amber-400/40 dark:border-amber-500/20 shadow-md relative overflow-hidden">
-            <div className="flex items-start justify-between">
+          <div className="rounded-3xl liquid-glass-card glass-amber-fusion text-slate-900 dark:text-white p-5 sm:p-6 border border-amber-500/50 dark:border-amber-400/35 shadow-lg relative overflow-hidden">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="text-xs text-amber-700 dark:text-amber-300 font-bold tracking-wide uppercase">
+                <span className="text-xs text-amber-700 dark:text-amber-300 font-black tracking-wider uppercase">
                   {nextPrayer.isAdhanTime ? 'Next Adhan' : 'Upcoming Prayer'}
                 </span>
-                <div className="flex items-baseline gap-2.5 mt-0.5">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <div className="flex items-baseline gap-2.5 mt-1">
+                  <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-950 dark:text-white">
                     {nextPrayer.nameEn}
                   </h2>
-                  <span className="text-base text-amber-800 dark:text-amber-200 font-arabic font-normal" dir="rtl">
+                  <span className="text-lg sm:text-xl text-amber-700 dark:text-amber-300 font-arabic font-extrabold" dir="rtl">
                     {nextPrayer.nameAr}
                   </span>
                 </div>
-                <div className="flex items-baseline gap-2 mt-1">
-                  <span className="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-300">
+                <div className="flex items-baseline gap-2 mt-1.5">
+                  <span className="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-300">
                     {nextPrayer.time12}
                   </span>
-                  <span className="text-xs text-slate-600 dark:text-slate-400">
+                  <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">
                     · in {nextPrayer.formattedCountdown}
                   </span>
                 </div>
@@ -336,21 +336,21 @@ export default function AdhanMapScreen({ onBack }: AdhanMapScreenProps) {
                     shiaAdhanPlayer.playAdhan(nextPrayer.nameEn, adhanSettings.repeatCount || 1, adhanSettings.adhanVoice);
                   }
                 }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shadow-xs ${
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 cursor-pointer shadow-sm ${
                   playerStatus.isPlaying
-                    ? 'bg-amber-500 text-slate-950 border border-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.5)]'
-                    : 'liquid-glass border border-white/40 dark:border-white/15 text-slate-800 dark:text-slate-100 hover:bg-white/40'
+                    ? 'bg-amber-500 text-slate-950 border border-amber-400 shadow-[0_0_14px_rgba(245,158,11,0.6)]'
+                    : 'liquid-glass border border-white/60 dark:border-white/15 text-slate-900 dark:text-slate-100 hover:bg-white/40'
                 }`}
                 title={playerStatus.isPlaying ? 'Stop' : 'Play Adhan'}
               >
                 {playerStatus.isPlaying ? (
                   <>
-                    <Pause size={13} className="fill-current" />
+                    <Pause size={14} className="fill-current" />
                     <span>Stop Adhan</span>
                   </>
                 ) : (
                   <>
-                    <Play size={13} className="fill-current" />
+                    <Play size={14} className="fill-current" />
                     <span>Play Adhan</span>
                   </>
                 )}
@@ -360,12 +360,12 @@ export default function AdhanMapScreen({ onBack }: AdhanMapScreenProps) {
         )}
 
         {/* Today's Prayer Schedule: Clean, Minimalist Table */}
-        <div className="liquid-glass rounded-2xl border border-white/40 dark:border-white/10 overflow-hidden shadow-xs">
-          <div className="px-4 py-3 border-b border-white/30 dark:border-white/10 flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+        <div className="liquid-glass rounded-2xl border border-white/60 dark:border-white/10 overflow-hidden shadow-xs">
+          <div className="px-4 py-3.5 border-b border-white/30 dark:border-white/10 flex items-center justify-between">
+            <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">
               Today's Schedule
             </span>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
               {now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
             </span>
           </div>
@@ -381,25 +381,25 @@ export default function AdhanMapScreen({ onBack }: AdhanMapScreenProps) {
               return (
                 <div
                   key={key}
-                  className={`px-4 py-2.5 flex items-center justify-between transition-colors ${
+                  className={`px-4 py-3 flex items-center justify-between transition-colors ${
                     isNext
-                      ? 'bg-amber-500/15 dark:bg-amber-500/20'
+                      ? 'bg-gradient-to-r from-amber-500/25 via-emerald-500/20 to-transparent border-l-4 border-amber-500'
                       : ''
                   }`}
                 >
-                  <div className="flex items-center gap-2">
-                    <span className={`text-sm ${isNext ? 'font-bold text-amber-700 dark:text-amber-300' : 'text-slate-800 dark:text-slate-200'}`}>
+                  <div className="flex items-center gap-2.5">
+                    <span className={`text-sm sm:text-base ${isNext ? 'font-black text-amber-800 dark:text-amber-200' : 'font-extrabold text-slate-900 dark:text-slate-100'}`}>
                       {info.en}
                     </span>
                     {isAdhan && (
-                      <span className="text-[10px] text-amber-600 dark:text-amber-400 font-bold liquid-glass px-1.5 py-0.5 rounded-md border border-amber-400/30">
+                      <span className="text-[10px] sm:text-xs font-black text-amber-950 dark:text-amber-200 bg-amber-500/25 px-2 py-0.5 rounded-lg border border-amber-500/40 shadow-2xs">
                         Adhan
                       </span>
                     )}
                   </div>
 
                   <div className="flex items-baseline gap-2">
-                    <span className={`text-sm ${isNext ? 'font-bold text-amber-700 dark:text-amber-300' : 'font-medium text-slate-800 dark:text-slate-200'}`}>
+                    <span className={`font-mono text-sm sm:text-base ${isNext ? 'font-black text-amber-800 dark:text-amber-200' : 'font-extrabold text-slate-900 dark:text-slate-100'}`}>
                       {time12}
                     </span>
                   </div>

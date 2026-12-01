@@ -63,21 +63,21 @@ export default function HomeAdhanWidget({ onOpenMapAndPrayers }: HomeAdhanWidget
           <Clock size={17} strokeWidth={1.6} className="text-amber-600 dark:text-amber-400 shrink-0" />
         )}
 
-        <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium truncate">
-          <span className="font-bold text-slate-900 dark:text-slate-100 tracking-tight">{nextPrayer.nameEn}</span>
-          <span className="text-amber-600 dark:text-amber-400 font-extrabold">{nextPrayer.time12}</span>
-          <span className="text-[11px] text-slate-600 dark:text-slate-400 font-normal">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold truncate">
+          <span className="font-black text-slate-950 dark:text-white tracking-tight">{nextPrayer.nameEn}</span>
+          <span className="text-amber-700 dark:text-amber-400 font-black">{nextPrayer.time12}</span>
+          <span className="text-[11px] text-slate-700 dark:text-slate-300 font-bold">
             ({nextPrayer.formattedCountdown})
           </span>
         </div>
       </div>
 
       {/* Right: City name + Chevron */}
-      <div className="flex items-center gap-1.5 shrink-0 text-slate-700 dark:text-slate-300">
-        <span className="text-[11px] sm:text-xs font-medium truncate max-w-[110px] sm:max-w-[160px] hidden xs:inline">
+      <div className="flex items-center gap-1.5 shrink-0 text-slate-800 dark:text-slate-200">
+        <span className="text-[11px] sm:text-xs font-bold truncate max-w-[110px] sm:max-w-[160px] hidden xs:inline">
           {userLocation.name}
         </span>
-        <ChevronRight size={15} strokeWidth={1.6} className="text-amber-500 shrink-0" />
+        <ChevronRight size={15} strokeWidth={2} className="text-amber-500 shrink-0" />
       </div>
     </div>
   );
