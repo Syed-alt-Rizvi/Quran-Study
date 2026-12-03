@@ -377,7 +377,7 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
                         >
                           {/* Top Row: Jewel Number Badge + Arabic Name */}
                           <div className="flex items-center justify-between w-full gap-2.5">
-                            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/12 dark:bg-emerald-400/12 border border-emerald-500/25 dark:border-emerald-400/20 flex items-center justify-center font-mono font-black text-xs sm:text-sm tracking-wider text-emerald-800 dark:text-emerald-300 group-hover:bg-emerald-600 group-hover:text-white dark:group-hover:bg-amber-400 dark:group-hover:text-slate-950 transition-all select-none shrink-0 shadow-2xs">
+                            <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white font-mono font-black text-xs sm:text-sm border-2 border-emerald-400 dark:border-emerald-300 shadow-[0_2px_8px_rgba(5,150,105,0.4)] dark:shadow-[0_0_12px_rgba(16,185,129,0.5)] group-hover:from-amber-400 group-hover:to-amber-500 group-hover:border-amber-300 group-hover:text-slate-950 flex items-center justify-center tracking-wider transition-all select-none shrink-0">
                               {String(surah.number).padStart(2, '0')}
                             </span>
                             <div className="text-right flex-1 min-w-0">
@@ -445,7 +445,7 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
                       >
                         {/* Top Row: Jewel Number Badge + Arabic Name */}
                         <div className="flex items-center justify-between w-full gap-2.5">
-                          <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-500/12 dark:bg-emerald-400/12 border border-emerald-500/25 dark:border-emerald-400/20 flex items-center justify-center font-mono font-black text-xs sm:text-sm tracking-wider text-emerald-800 dark:text-emerald-300 group-hover:bg-emerald-600 group-hover:text-white dark:group-hover:bg-amber-400 dark:group-hover:text-slate-950 transition-all select-none shrink-0 shadow-2xs">
+                          <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white font-mono font-black text-xs sm:text-sm border-2 border-emerald-400 dark:border-emerald-300 shadow-[0_2px_8px_rgba(5,150,105,0.4)] dark:shadow-[0_0_12px_rgba(16,185,129,0.5)] group-hover:from-amber-400 group-hover:to-amber-500 group-hover:border-amber-300 group-hover:text-slate-950 flex items-center justify-center tracking-wider transition-all select-none shrink-0">
                             {String(juz.number).padStart(2, '0')}
                           </span>
                           <span 

@@ -156,12 +156,12 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
         <div className="flex justify-between items-center mb-2">
           <div className="flex items-center gap-3">
             <span 
-              className={`w-8 h-8 flex items-center justify-center rounded-xl text-xs font-black transition-colors border shadow-2xs ${
+              className={`w-8 h-8 flex items-center justify-center rounded-xl text-xs font-black font-mono transition-all border-2 shadow-2xs ${
                 isActivePlaying
-                  ? 'bg-emerald-600 text-white border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.5)]'
+                  ? 'bg-gradient-to-tr from-emerald-500 to-amber-400 text-slate-950 border-amber-300 shadow-[0_0_14px_rgba(245,158,11,0.6)]'
                   : isLastRead
-                    ? 'glass-slab-tab text-emerald-800 dark:text-emerald-300 border-emerald-400/50 ring-1 ring-emerald-500/30'
-                    : 'glass-slab-tab text-slate-800 dark:text-slate-200 border-white/40 dark:border-white/15'
+                    ? 'bg-gradient-to-br from-emerald-600 to-teal-700 text-white border-amber-400 shadow-[0_0_12px_rgba(16,185,129,0.5)] ring-2 ring-amber-400/30'
+                    : 'bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white border-emerald-400 dark:border-emerald-300 shadow-[0_2px_8px_rgba(5,150,105,0.4)] dark:shadow-[0_0_12px_rgba(16,185,129,0.5)]'
               }`}
             >
               {ayah.numberInSurah}

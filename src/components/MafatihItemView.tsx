@@ -185,7 +185,7 @@ const MafatihVerseRow = memo(function MafatihVerseRow({
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-3">
           <span 
-            className="w-8 h-8 flex items-center justify-center rounded-xl text-xs font-black transition-colors border shadow-2xs glass-slab-tab text-slate-800 dark:text-slate-200 border-white/40 dark:border-white/15"
+            className="w-8 h-8 flex items-center justify-center rounded-xl font-mono font-black text-xs transition-colors shadow-[0_2px_8px_rgba(5,150,105,0.4)] bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white border-2 border-emerald-400 dark:border-emerald-300"
           >
             {isUrdu ? toUrduNumerals(verse.index) : verse.index}
           </span>

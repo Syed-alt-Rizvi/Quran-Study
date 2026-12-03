@@ -34,35 +34,35 @@ interface CategoryTab {
 
 const CATEGORIES: CategoryTab[] = [
   { id: 'all', labelEn: 'All', labelUr: 'تمام', labelAr: 'الكل' },
-  { id: 'ziyarat', labelEn: 'Salutations (Ziyarat)', labelUr: 'زیارات', labelAr: 'زيارات' },
-  { id: 'dua', labelEn: 'Duas & Prayers', labelUr: 'ادعیہ', labelAr: 'أدعية' },
-  { id: 'munajat', labelEn: '15 Whispers (Munajat)', labelUr: 'مناجات', labelAr: 'مناجاة' },
-  { id: 'aamaal', labelEn: 'Sacred Devotions (A\'mal)', labelUr: 'اعمال', labelAr: 'أعمال' },
-  { id: 'namaz', labelEn: 'Daily Prayers & Duas', labelUr: 'تعقیبات', labelAr: 'تعقيبات' },
-  { id: 'sahifa', labelEn: 'Psalms of Islam (Sahifa)', labelUr: 'صحیفۂ سجادیہ', labelAr: 'الصحائف' },
-  { id: 'baqiyaat', labelEn: 'Remedies & Protection', labelUr: 'باقیات الصالحات', labelAr: 'باقيات' },
+  { id: 'ziyarat', labelEn: 'Ziyaraat', labelUr: 'زیارات', labelAr: 'زيارات' },
+  { id: 'dua', labelEn: 'Duas', labelUr: 'ادعیہ', labelAr: 'أدعية' },
+  { id: 'munajat', labelEn: '15 Whispers', labelUr: 'مناجات', labelAr: 'مناجاة' },
+  { id: 'namaz', labelEn: 'Daily Prayers', labelUr: 'تعقیبات', labelAr: 'تعقيبات' },
+  { id: 'aamaal', labelEn: 'A\'mal', labelUr: 'اعمال', labelAr: 'أعمال' },
+  { id: 'sahifa', labelEn: 'Sahifa Sajjadiyyah', labelUr: 'صحیفۂ سجادیہ', labelAr: 'الصحائف' },
+  { id: 'baqiyaat', labelEn: 'Protection & Remedies', labelUr: 'باقیات الصالحات', labelAr: 'باقيات' },
 ];
 
 const FEATURED_ITEMS = [
-  { id: 'maf_dua40', titleEn: 'Dua Kumayl (Thursday Night)', titleUr: 'دعائے کمیل', titleAr: 'دعاء كميل بن زياد', cat: 'Duas' },
-  { id: 'maf_ziy86', titleEn: 'Ziyarat Ashura (Imam Husayn)', titleUr: 'زیارتِ عاشورہ', titleAr: 'زيارة عاشوراء المشرفة', cat: 'Ziyaraat' },
-  { id: 'maf_dua51', titleEn: 'Dua Tawassul (Intercession)', titleUr: 'دعائے توسل', titleAr: 'دعاء التوسل بالأئمة الأطهار', cat: 'Duas' },
-  { id: 'h_kisa', titleEn: 'Hadith al-Kisa (The Cloak)', titleUr: 'حدیثِ کساء', titleAr: 'حديث الكساء اليماني الشريف', cat: 'Supplications' },
-  { id: 'maf_ziy126a', titleEn: 'Dua Nudbah (Friday Morning)', titleUr: 'دعائے ندبہ', titleAr: 'دعاء الندبة لصاحب الزمان', cat: 'Duas' },
-  { id: 'maf_dua46b', titleEn: 'Dua al-Faraj (Relief & Reappearance)', titleUr: 'دعائے فرج', titleAr: 'دعاء الفرج (عظم البلاء)', cat: 'Duas' },
-  { id: 'maf_ziy128', titleEn: 'Dua al-Ahd (Pledge of Allegiance)', titleUr: 'دعائے عہـد', titleAr: 'دعاء العهد مع الإمام المهدي', cat: 'Duas' },
-  { id: 'maf_ziy73a', titleEn: 'Ziyarat Waritha (The Heir)', titleUr: 'زیارتِ وارثہ', titleAr: 'زيارة وارث لشهيد كربلاء', cat: 'Ziyaraat' },
-  { id: 'maf_ziy92', titleEn: 'Ziyarat Arbaeen (40th Day)', titleUr: 'زیارتِ اربعین', titleAr: 'زيارة الأربعين المشرفة', cat: 'Ziyaraat' },
-  { id: 'maf_ziy124', titleEn: 'Ziyarat Ale Yasin (Imam Mahdi)', titleUr: 'زیارتِ آلِ یاسین', titleAr: 'زيارة آل ياسين لصاحب الزمان', cat: 'Ziyaraat' },
-  { id: 'maf_ziy134a', titleEn: 'Ziyarat Ameenullah (Imam Ali)', titleUr: 'زیارتِ امین اللہ', titleAr: 'زيارة أمين الله لأمير المؤمنين', cat: 'Ziyaraat' },
-  { id: 'maf_ziy132', titleEn: 'Ziyarat Jami\'ah Kabirah (Grand Salutation)', titleUr: 'زیارتِ جامعۂ کبیرہ', titleAr: 'الزيارة الجامعة الكبيرة', cat: 'Ziyaraat' },
-  { id: 'nahiya', titleEn: 'Ziyarat Nahiya (Sacred Lamentation)', titleUr: 'زیارتِ ناحیہ', titleAr: 'زيارة الناحية المقدسة', cat: 'Ziyaraat' },
-  { id: 'maf_ziy140a', titleEn: 'Ziyarat Lady Masumah (Qum)', titleUr: 'زیارتِ حضرت معصومہ (س)', titleAr: 'زيارة السيدة فاطمة المعصومة عليها السلام', cat: 'Ziyaraat' },
-  { id: 'maf_dua39', titleEn: 'Dua Sabah (Morning Prayer)', titleUr: 'دعائے صباح', titleAr: 'دعاء الصباح لمولى الموحدين', cat: 'Duas' },
-  { id: 'maf_dua43', titleEn: 'Dua Mashlool (The Paralyzed)', titleUr: 'دعائے مشلول', titleAr: 'دعاء المشلول المروي عن أمير المؤمنين', cat: 'Duas' },
-  { id: 'maf_dua45', titleEn: 'Dua Mujeer (The Sanctuary)', titleUr: 'دعائے مجیر', titleAr: 'دعاء المجير المروي عن جبرئيل', cat: 'Duas' },
-  { id: 'maf_aamal30', titleEn: 'Dua Iftitah (Ramadan Nights)', titleUr: 'دعائے افتتاح', titleAr: 'دعاء الافتتاح في ليالي شهر رمضان', cat: 'Duas' },
-  { id: 'maf_dua47', titleEn: 'Jawshan Kabeer (1,000 Names)', titleUr: 'دعائے جوشنِ کبیر', titleAr: 'دعاء الجوشن الكبير المبارك', cat: 'Duas' },
+  { id: 'maf_dua40', titleEn: 'Dua Kumayl', titleUr: 'دعائے کمیل', titleAr: 'دعاء كميل بن زياد', cat: 'Duas' },
+  { id: 'maf_ziy86', titleEn: 'Ziyarat Ashura', titleUr: 'زیارتِ عاشورہ', titleAr: 'زيارة عاشوراء المشرفة', cat: 'Ziyaraat' },
+  { id: 'maf_dua51', titleEn: 'Dua Tawassul', titleUr: 'دعائے توسل', titleAr: 'دعاء التوسل بالأئمة الأطهار', cat: 'Duas' },
+  { id: 'h_kisa', titleEn: 'Hadith al-Kisa', titleUr: 'حدیثِ کساء', titleAr: 'حديث الكساء اليماني الشريف', cat: 'Supplications' },
+  { id: 'maf_ziy126a', titleEn: 'Dua Nudbah', titleUr: 'دعائے ندبہ', titleAr: 'دعاء الندبة لصاحب الزمان', cat: 'Duas' },
+  { id: 'maf_dua46b', titleEn: 'Dua Faraj', titleUr: 'دعائے فرج', titleAr: 'دعاء الفرج (عظم البلاء)', cat: 'Duas' },
+  { id: 'maf_ziy128', titleEn: 'Dua Ahd', titleUr: 'دعائے عہـد', titleAr: 'دعاء العهد مع الإمام المهدي', cat: 'Duas' },
+  { id: 'maf_ziy73a', titleEn: 'Ziyarat Waritha', titleUr: 'زیارتِ وارثہ', titleAr: 'زيارة وارث لشهيد كربلاء', cat: 'Ziyaraat' },
+  { id: 'maf_ziy92', titleEn: 'Ziyarat Arbaeen', titleUr: 'زیارتِ اربعین', titleAr: 'زيارة الأربعين المشرفة', cat: 'Ziyaraat' },
+  { id: 'maf_ziy124', titleEn: 'Ziyarat Ale Yasin', titleUr: 'زیارتِ آلِ یاسین', titleAr: 'زيارة آل ياسين لصاحب الزمان', cat: 'Ziyaraat' },
+  { id: 'maf_ziy134a', titleEn: 'Ziyarat Ameenullah', titleUr: 'زیارتِ امین اللہ', titleAr: 'زيارة أمين الله لأمير المؤمنين', cat: 'Ziyaraat' },
+  { id: 'maf_ziy132', titleEn: 'Ziyarat Jamiah Kabirah', titleUr: 'زیارتِ جامعۂ کبیرہ', titleAr: 'الزيارة الجامعة الكبيرة', cat: 'Ziyaraat' },
+  { id: 'nahiya', titleEn: 'Ziyarat Nahiya', titleUr: 'زیارتِ ناحیہ', titleAr: 'زيارة الناحية المقدسة', cat: 'Ziyaraat' },
+  { id: 'maf_ziy140a', titleEn: 'Ziyarat Lady Masumah', titleUr: 'زیارتِ حضرت معصومہ (س)', titleAr: 'زيارة السيدة فاطمة المعصومة عليها السلام', cat: 'Ziyaraat' },
+  { id: 'maf_dua39', titleEn: 'Dua Sabah', titleUr: 'دعائے صباح', titleAr: 'دعاء الصباح لمولى الموحدين', cat: 'Duas' },
+  { id: 'maf_dua43', titleEn: 'Dua Mashlool', titleUr: 'دعائے مشلول', titleAr: 'دعاء المشلول المروي عن أمير المؤمنين', cat: 'Duas' },
+  { id: 'maf_dua45', titleEn: 'Dua Mujeer', titleUr: 'دعائے مجیر', titleAr: 'دعاء المجير المروي عن جبرئيل', cat: 'Duas' },
+  { id: 'maf_aamal30', titleEn: 'Dua Iftitah', titleUr: 'دعائے افتتاح', titleAr: 'دعاء الافتتاح في ليالي شهر رمضان', cat: 'Duas' },
+  { id: 'maf_dua47', titleEn: 'Jawshan Kabeer', titleUr: 'دعائے جوشنِ کبیر', titleAr: 'دعاء الجوشن الكبير المبارك', cat: 'Duas' },
 ];
 
 export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
@@ -226,20 +226,20 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
   return (
     <div className="space-y-4 sm:space-y-5 w-full max-w-full overflow-x-hidden min-w-0" dir={isUrdu ? 'rtl' : 'ltr'}>
       {/* Sanctuary Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl liquid-glass-card glass-emerald-fusion p-4 sm:p-5 text-slate-900 dark:text-white shadow-[0_12px_32px_-4px_rgba(5,150,105,0.18)] dark:shadow-[0_16px_40px_-6px_rgba(0,0,0,0.6)] border border-emerald-400/50 dark:border-emerald-400/25 min-w-0 w-full max-w-full">
+      <div className="relative overflow-hidden rounded-3xl p-4 sm:p-5 text-white bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-950 dark:from-emerald-950 dark:via-teal-950 dark:to-slate-950 border-2 border-emerald-400/50 dark:border-emerald-400/35 shadow-[0_12px_32px_-4px_rgba(5,150,105,0.30)] dark:shadow-[0_0_36px_rgba(16,185,129,0.25)] min-w-0 w-full max-w-full">
         <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-emerald-400/25 blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-teal-400/20 blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-12 -left-12 w-32 h-32 rounded-full bg-amber-400/20 blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex items-center justify-between gap-3 min-w-0">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2 mb-1 flex-wrap text-[11px] text-emerald-800 dark:text-emerald-300 font-medium">
-              <span>{isUrdu ? 'کتابِ دعا و زیارت' : 'Sacred Supplications & Ziyaraat'}</span>
+            <div className="flex items-center gap-2 mb-1 flex-wrap text-[11px] text-amber-300 font-bold tracking-wide">
+              <span>{isUrdu ? 'کتابِ دعا و زیارت' : 'Sacred Supplications, Ziyaraat & Daily Prayers'}</span>
               <span aria-hidden="true" className="opacity-60">·</span>
-              <span className="font-arabic font-bold text-sm">مَفَاتِيحُ الْجِنَانِ</span>
+              <span className="font-arabic font-extrabold text-amber-200 text-sm">مَفَاتِيحُ الْجِنَانِ</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-wide text-slate-900 dark:text-white flex items-center gap-2 truncate">
-              <span>{isUrdu ? 'مفاتیح الجنان' : 'Mafatih Al Jinan'}</span>
-              <span className="text-xs font-normal not-italic text-emerald-800/80 dark:text-emerald-200/80 hidden sm:inline font-sans">
+            <h2 className="text-xl sm:text-2xl font-black tracking-wide text-white flex items-center gap-2 truncate">
+              <span>{isUrdu ? 'مفاتیح الجنان' : 'Mafatih Al-Jinan'}</span>
+              <span className="text-xs font-normal not-italic text-emerald-200/90 hidden sm:inline font-sans">
                 — {isUrdu ? 'محدث شیخ عباس قمی (رح)' : 'Sheikh Abbas Qummi (r.a)'}
               </span>
             </h2>
@@ -445,7 +445,7 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
                 {/* Top Row: Left Jewel Badge & Audio Button, Right Arabic Calligraphy */}
                 <div className="flex items-center justify-between w-full gap-2.5">
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 via-teal-500/15 to-emerald-600/20 border-2 border-emerald-500/40 text-emerald-800 dark:text-emerald-300 group-hover:from-emerald-600 group-hover:to-teal-500 group-hover:text-white dark:group-hover:from-amber-400 dark:group-hover:to-amber-500 dark:group-hover:text-slate-950 flex items-center justify-center font-mono font-black text-xs sm:text-sm tracking-wider transition-all select-none shrink-0 shadow-2xs">
+                    <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-600 via-teal-600 to-emerald-700 text-white font-mono font-black text-xs sm:text-sm border-2 border-emerald-400 dark:border-emerald-300 shadow-[0_2px_8px_rgba(5,150,105,0.4)] dark:shadow-[0_0_12px_rgba(16,185,129,0.5)] group-hover:from-amber-400 group-hover:to-amber-500 group-hover:border-amber-300 group-hover:text-slate-950 flex items-center justify-center tracking-wider transition-all select-none shrink-0">
                       {String(itemIdx + 1).padStart(2, '0')}
                     </span>
 
@@ -486,27 +486,20 @@ export const MafatihView: React.FC<MafatihViewProps> = ({ onSelectItem }) => {
                   </div>
                 </div>
 
-                {/* Bottom Row: Title on the left, verse count & category on the right, plus purpose note */}
-                <div className="w-full mt-2.5 pt-2 border-t border-slate-200/70 dark:border-white/10 flex flex-col gap-1">
-                  <div className="flex items-baseline justify-between gap-1.5">
-                    <h3 className="font-black text-slate-950 dark:text-slate-100 text-xs sm:text-sm truncate group-hover:text-emerald-700 dark:group-hover:text-amber-300 transition-colors">
-                      {primaryTitle}
-                    </h3>
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-slate-600 dark:text-slate-400 shrink-0">
-                      {item.versesCount > 0 && (
-                        <>
-                          <span>{versesCountFormatted}</span>
-                          <span className="text-amber-500 dark:text-amber-400">·</span>
-                        </>
-                      )}
-                      <span className="truncate max-w-[120px] uppercase tracking-wider font-extrabold text-emerald-700 dark:text-emerald-300">{categoryLabel}</span>
-                    </div>
+                {/* Bottom Row: Clean, uncluttered title on left, line count & category on right */}
+                <div className="w-full mt-2.5 pt-2 border-t border-emerald-500/15 dark:border-white/10 flex items-baseline justify-between gap-1.5">
+                  <h3 className="font-black text-slate-950 dark:text-slate-100 text-xs sm:text-sm truncate group-hover:text-emerald-700 dark:group-hover:text-amber-300 transition-colors">
+                    {primaryTitle}
+                  </h3>
+                  <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-bold text-slate-600 dark:text-slate-400 shrink-0">
+                    {item.versesCount > 0 && (
+                      <>
+                        <span>{versesCountFormatted}</span>
+                        <span className="text-amber-500 dark:text-amber-400">·</span>
+                      </>
+                    )}
+                    <span className="truncate max-w-[120px] uppercase tracking-wider font-extrabold text-emerald-700 dark:text-emerald-300">{categoryLabel}</span>
                   </div>
-                  {item.snippet && (
-                    <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-medium line-clamp-1 italic">
-                      {item.snippet}
-                    </p>
-                  )}
                 </div>
               </div>
             );

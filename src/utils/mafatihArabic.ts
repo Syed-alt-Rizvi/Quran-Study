@@ -619,123 +619,123 @@ export function getMafatihArabicTitle(id: string, rawTitle?: string, mainCategor
 // -------------------------------------------------------------
 
 export const KNOWN_MAFATIH_ENGLISH_TITLES: Record<string, string> = {
-  // Core Devotions & Supplications
-  maf_dua40: 'Dua Kumayl (Thursday Night Supplication)',
-  'dua-kumayl': 'Dua Kumayl (Thursday Night Supplication)',
-  kumayl: 'Dua Kumayl (Thursday Night Supplication)',
-  kumail: 'Dua Kumayl (Thursday Night Supplication)',
+  // Core Devotions & Supplications (Simple, clutter-free, iconic)
+  maf_dua40: 'Dua Kumayl',
+  'dua-kumayl': 'Dua Kumayl',
+  kumayl: 'Dua Kumayl',
+  kumail: 'Dua Kumayl',
 
-  maf_ziy86: 'Ziyarat Ashura (Salutations to Imam Hussain)',
-  'ziyarat-ashura': 'Ziyarat Ashura (Salutations to Imam Hussain)',
-  ashura: 'Ziyarat Ashura (Salutations to Imam Hussain)',
+  maf_ziy86: 'Ziyarat Ashura',
+  'ziyarat-ashura': 'Ziyarat Ashura',
+  ashura: 'Ziyarat Ashura',
 
-  maf_dua51: 'Dua Tawassul (Seeking Divine Intercession)',
-  'dua-tawassul': 'Dua Tawassul (Seeking Divine Intercession)',
-  tawassul: 'Dua Tawassul (Seeking Divine Intercession)',
+  maf_dua51: 'Dua Tawassul',
+  'dua-tawassul': 'Dua Tawassul',
+  tawassul: 'Dua Tawassul',
 
-  h_kisa: 'Hadith al-Kisa (Tradition of the Blessed Cloak)',
-  'hadith-kisa': 'Hadith al-Kisa (Tradition of the Blessed Cloak)',
-  'h-kisa': 'Hadith al-Kisa (Tradition of the Blessed Cloak)',
-  kisa: 'Hadith al-Kisa (Tradition of the Blessed Cloak)',
+  h_kisa: 'Hadith al-Kisa',
+  'hadith-kisa': 'Hadith al-Kisa',
+  'h-kisa': 'Hadith al-Kisa',
+  kisa: 'Hadith al-Kisa',
 
-  maf_ziy126a: 'Dua Nudbah (Friday Morning Supplication for Imam Mahdi)',
-  'dua-nudbah': 'Dua Nudbah (Friday Morning Supplication for Imam Mahdi)',
-  nudbah: 'Dua Nudbah (Friday Morning Supplication for Imam Mahdi)',
-  nudba: 'Dua Nudbah (Friday Morning Supplication for Imam Mahdi)',
+  maf_ziy126a: 'Dua Nudbah',
+  'dua-nudbah': 'Dua Nudbah',
+  nudbah: 'Dua Nudbah',
+  nudba: 'Dua Nudbah',
 
-  maf_dua46b: 'Dua Faraj (Prayer for the Return of Imam Mahdi)',
-  'dua-faraj': 'Dua Faraj (Prayer for the Return of Imam Mahdi)',
-  faraj: 'Dua Faraj (Prayer for the Return of Imam Mahdi)',
+  maf_dua46b: 'Dua Faraj',
+  'dua-faraj': 'Dua Faraj',
+  faraj: 'Dua Faraj',
 
-  maf_ziy128: 'Dua Ahad (Daily Morning Pledge to Imam Mahdi)',
-  'dua-al-ahd': 'Dua Ahad (Daily Morning Pledge to Imam Mahdi)',
-  'dua-ahd': 'Dua Ahad (Daily Morning Pledge to Imam Mahdi)',
-  ahad: 'Dua Ahad (Daily Morning Pledge to Imam Mahdi)',
+  maf_ziy128: 'Dua Ahd',
+  'dua-al-ahd': 'Dua Ahd',
+  'dua-ahd': 'Dua Ahd',
+  ahad: 'Dua Ahd',
 
-  maf_ziy73a: 'Ziyarat Warith (The Inheritor of Divine Messengers)',
-  'ziyarat-waritha': 'Ziyarat Warith (The Inheritor of Divine Messengers)',
-  waritha: 'Ziyarat Warith (The Inheritor of Divine Messengers)',
+  maf_ziy73a: 'Ziyarat Waritha',
+  'ziyarat-waritha': 'Ziyarat Waritha',
+  waritha: 'Ziyarat Waritha',
 
-  maf_ziy92: "Ziyarat Arba'een (Salutations on the 40th Day of Karbala)",
-  'ziyarat-arbaeen': "Ziyarat Arba'een (Salutations on the 40th Day of Karbala)",
-  arbaeen: "Ziyarat Arba'een (Salutations on the 40th Day of Karbala)",
+  maf_ziy92: 'Ziyarat Arbaeen',
+  'ziyarat-arbaeen': 'Ziyarat Arbaeen',
+  arbaeen: 'Ziyarat Arbaeen',
 
-  maf_ziy124: 'Ziyarat Ale Yasin (Salutations to Imam al-Mahdi)',
-  'ziyarat-ale-yasin': 'Ziyarat Ale Yasin (Salutations to Imam al-Mahdi)',
+  maf_ziy124: 'Ziyarat Ale Yasin',
+  'ziyarat-ale-yasin': 'Ziyarat Ale Yasin',
 
-  maf_ziy134a: 'Ziyarat Ameenullah (Trustee of Allah - Imam Ali)',
-  'ziyarat-ameenullah': 'Ziyarat Ameenullah (Trustee of Allah - Imam Ali)',
+  maf_ziy134a: 'Ziyarat Ameenullah',
+  'ziyarat-ameenullah': 'Ziyarat Ameenullah',
 
-  maf_ziy132: 'Ziyarat Jami’ah Kabirah (Grand Universal Salutation)',
-  'ziyarat-jamiah-kabirah': 'Ziyarat Jami’ah Kabirah (Grand Universal Salutation)',
+  maf_ziy132: 'Ziyarat Jamiah Kabirah',
+  'ziyarat-jamiah-kabirah': 'Ziyarat Jamiah Kabirah',
 
-  maf_ziy131: 'Ziyarat Jami’ah Saghirah (Short Universal Salutation)',
-  nahiya: 'Ziyarat al-Nahiyah (Imam Mahdi’s Lament for Karbala)',
-  'ziyarat-nahiya': 'Ziyarat al-Nahiyah (Imam Mahdi’s Lament for Karbala)',
+  maf_ziy131: 'Ziyarat Jamiah Saghirah',
+  nahiya: 'Ziyarat Nahiya',
+  'ziyarat-nahiya': 'Ziyarat Nahiya',
 
-  maf_ziy140a: 'Ziyarat of Lady Fatimah al-Ma’sumah (in Qom)',
-  maf_ziy140: 'Virtues of Visiting Lady Fatimah al-Ma’sumah',
+  maf_ziy140a: 'Ziyarat Lady Masumah',
+  maf_ziy140: 'Virtues of Ziyarat Lady Masumah',
 
-  maf_dua39: 'Dua Sabah (Imam Ali’s Morning Supplication)',
-  'dua-sabah': 'Dua Sabah (Imam Ali’s Morning Supplication)',
-  sabah: 'Dua Sabah (Imam Ali’s Morning Supplication)',
+  maf_dua39: 'Dua Sabah',
+  'dua-sabah': 'Dua Sabah',
+  sabah: 'Dua Sabah',
 
-  maf_dua43: 'Dua Mashlool (Prayer for Healing & Forgiveness)',
-  'dua-mashlool': 'Dua Mashlool (Prayer for Healing & Forgiveness)',
-  mashlool: 'Dua Mashlool (Prayer for Healing & Forgiveness)',
+  maf_dua43: 'Dua Mashlool',
+  'dua-mashlool': 'Dua Mashlool',
+  mashlool: 'Dua Mashlool',
 
-  maf_dua45: 'Dua Mujir (Refuge from the Fire - Mid-Ramadan)',
-  'dua-mujeer': 'Dua Mujir (Refuge from the Fire - Mid-Ramadan)',
-  mujir: 'Dua Mujir (Refuge from the Fire - Mid-Ramadan)',
+  maf_dua45: 'Dua Mujeer',
+  'dua-mujeer': 'Dua Mujeer',
+  mujir: 'Dua Mujeer',
 
-  maf_aamal30: 'Dua Iftitah (Ramadan Night Opening Supplication)',
-  'dua-iftitah': 'Dua Iftitah (Ramadan Night Opening Supplication)',
-  iftitah: 'Dua Iftitah (Ramadan Night Opening Supplication)',
+  maf_aamal30: 'Dua Iftitah',
+  'dua-iftitah': 'Dua Iftitah',
+  iftitah: 'Dua Iftitah',
 
-  maf_dua47: 'Dua Jawshan Kabir (1,000 Divine Names of God)',
-  'dua-jawshan': 'Dua Jawshan Kabir (1,000 Divine Names of God)',
-  jawshan: 'Dua Jawshan Kabir (1,000 Divine Names of God)',
+  maf_dua47: 'Jawshan Kabeer',
+  'dua-jawshan': 'Jawshan Kabeer',
+  jawshan: 'Jawshan Kabeer',
 
-  maf_dua48: 'Dua Jawshan Saghir (Protection from Injustice & Enemies)',
-  maf_dua44: 'Dua Yastasheer (Prophet Muhammad’s Prayer of Immense Virtues)',
-  'dua-yastasheer': 'Dua Yastasheer (Prophet Muhammad’s Prayer of Immense Virtues)',
+  maf_dua48: 'Jawshan Sagheer',
+  maf_dua44: 'Dua Yastasheer',
+  'dua-yastasheer': 'Dua Yastasheer',
 
-  maf_dua46: 'Dua Adilah (Preserving Faith at the Moment of Death)',
-  'dua-adilah': 'Dua Adilah (Preserving Faith at the Moment of Death)',
+  maf_dua46: 'Dua Adeela',
+  'dua-adilah': 'Dua Adeela',
 
-  maf_dua41: 'Dua Simaat (Supplication of Signs - Friday Sunset)',
-  'dua-simaat': 'Dua Simaat (Supplication of Signs - Friday Sunset)',
-  maf_dua42: 'Dua Simaat (Friday Twilight Supplication)',
+  maf_dua41: 'Dua Simaat',
+  'dua-simaat': 'Dua Simaat',
+  maf_dua42: 'Dua Simaat',
 
-  maf_dua80: 'Dua Abu Hamza al-Thumali (Imam Sajjad’s Ramadan Dawn Prayer)',
-  maf_dua62: 'Dua Makarim al-Akhlaq (Noble Moral Character & Conduct)',
-  maf_dua64: 'Seeking Assistance from Imam al-Mahdi (Istighatha)',
-  maf_dua63: 'Dua al-Hujjah (Allahumma Kun Li-Waliyyik)',
-  asleh: 'Dua for the Divine Protection of Imam al-Mahdi',
-  maf_ziy88: 'Dua Alqamah (After Ziyarat Ashura)',
+  maf_dua80: 'Dua Abu Hamza Thumali',
+  maf_dua62: 'Dua Makarim al-Akhlaq',
+  maf_dua64: 'Istighatha to Imam Mahdi',
+  maf_dua63: 'Dua al-Hujjah',
+  asleh: 'Dua for Imam Mahdi',
+  maf_ziy88: 'Dua Alqamah',
 
-  // Daily Post-Prayer Supplications (Ta'qibat)
-  maf_dua1: 'General Post-Prayer Supplications (Universal Duas)',
-  maf_dua2: 'Supplication After Fajr (Dawn Prayer)',
-  maf_dua3: 'Supplication After Dhuhr (Noon Prayer)',
-  maf_dua3a: 'Supplication After Asr (Afternoon Prayer)',
-  maf_dua4: 'Supplication After Maghrib (Sunset Prayer)',
-  maf_dua5: 'Supplication After Isha (Night Prayer)',
-  dua_after: 'Supplication After Obligatory Prayers',
+  // Daily Post-Prayer Duas
+  maf_dua1: 'General Post-Prayer Duas',
+  maf_dua2: 'Dua After Fajr Prayer',
+  maf_dua3: 'Dua After Dhuhr Prayer',
+  maf_dua3a: 'Dua After Asr Prayer',
+  maf_dua4: 'Dua After Maghrib Prayer',
+  maf_dua5: 'Dua After Isha Prayer',
+  dua_after: 'Dua After Daily Prayers',
 
-  // Daily & Special Prayers (Salat / Namaz)
-  salat_layl: 'Salat al-Layl (The Night Prayer / Tahajjud)',
-  namaz_shab: 'Salat al-Layl (The Night Prayer / Tahajjud)',
-  namaz_jafar: 'Salat of Ja’far al-Tayyar (Prayer of Praise & Needs)',
-  namaz_mayyit: 'Salat al-Mayyit (Funeral Prayer for the Deceased)',
-  namaz_wahshat: 'Salat al-Wahshah (First Night of Burial Prayer)',
-  namaz_ghufaylah: 'Salat al-Ghufaylah (Between Maghrib & Isha)',
-  namaz_kamilah: 'Salat al-Kamilah (Comprehensive Sunday Prayer)',
-  namaz_aayaat: 'Salat al-Ayat (Prayer of Natural Signs / Eclipse)',
+  // Daily & Special Prayers
+  salat_layl: 'Night Prayer (Salat al-Layl)',
+  namaz_shab: 'Night Prayer (Salat al-Layl)',
+  namaz_jafar: 'Prayer of Ja\'far al-Tayyar',
+  namaz_mayyit: 'Funeral Prayer (Salat al-Mayyit)',
+  namaz_wahshat: 'Burial Night Prayer (Wahshat)',
+  namaz_ghufaylah: 'Ghufaylah Prayer',
+  namaz_kamilah: 'Kamilah Prayer',
+  namaz_aayaat: 'Eclipse Prayer (Salat al-Ayat)',
 
-  // Special Occasions & Months (A'mal)
-  maf_aamal88: 'Laylat al-Qadr Devotions (Night of Destiny)',
-  maf_aamal91: 'Condolence Salutation for the Ahlulbayt (Ta’ziyah)',
+  // Special Occasions
+  maf_aamal88: 'A\'mal of Laylat al-Qadr',
+  maf_aamal91: 'Ta\'ziyah for Ahlulbayt',
 };
 
 export function getMafatihEnglishTitle(id: string, rawTitle?: string): string {
@@ -751,227 +751,224 @@ export function getMafatihEnglishTitle(id: string, rawTitle?: string): string {
     return KNOWN_MAFATIH_ENGLISH_TITLES[cleanId];
   }
 
-  // 2. Sahifa Sajjadiyyah Canonical English Invocations
+  // 2. Sahifa Sajjadiyyah Canonical English Titles (Clean & uncluttered)
   const sahifaMatch = (id || '').match(/sah_supp(\d+)/i) || title.match(/DUA\s*:\s*(\d+)/i);
   if (sahifaMatch) {
     const num = parseInt(sahifaMatch[1], 10);
     const SAHIFA_ENGLISH: Record<number, string> = {
-      1: 'Dua 1: In Praise of God (Al-Hamd)',
-      2: 'Dua 2: Blessing upon Prophet Muhammad & Ahlulbayt',
-      3: 'Dua 3: Blessing upon the Bearers of the Throne',
-      4: 'Dua 4: Blessing upon the Believers & Followers',
-      5: 'Dua 5: Invocations for Self and Friends',
-      6: 'Dua 6: Supplication for Morning and Evening',
-      7: 'Dua 7: Invocations in Distressing & Grievous Events',
-      8: 'Dua 8: Seeking Refuge from Harm and Immorality',
-      9: 'Dua 9: Seeking Pardon and Divine Forgiveness',
-      10: 'Dua 10: Seeking Asylum with Almighty God',
-      11: 'Dua 11: Supplication for Good Endings (Husn al-Khatimah)',
-      12: 'Dua 12: Confession of Sins & Seeking Repentance',
-      13: 'Dua 13: Supplication in Seeking Needs from God',
-      14: 'Dua 14: Supplication in Acts of Tyranny & Injustice',
-      15: 'Dua 15: Supplication when Sick and in Pain',
-      16: 'Dua 16: Supplication in Asking for Release from Sins',
-      17: 'Dua 17: Seeking Refuge from the Evil of Satan',
-      18: 'Dua 18: Supplication when Perils are Dispelled',
-      19: 'Dua 19: Supplication in Asking for Rain & Water',
-      20: 'Dua 20: Makarim al-Akhlaq (Noble Moral Character)',
-      21: 'Dua 21: Supplication in Times of Sorrow and Grief',
-      22: 'Dua 22: Supplication in Hardship and Difficulty',
-      23: 'Dua 23: Supplication for Well-Being (Afiyah) & Gratitude',
-      24: 'Dua 24: Supplication for Parents (Dua al-Walidayn)',
-      25: 'Dua 25: Supplication for Children and Offspring',
-      26: 'Dua 26: Supplication for Neighbors and Friends',
-      27: 'Dua 27: Supplication for the People of the Frontiers',
-      28: 'Dua 28: Fleeing to God in Distress and Tribulations',
-      29: 'Dua 29: Supplication when Sustenance is Constricted',
-      30: 'Dua 30: Supplication for Help in Repaying Debts',
-      31: 'Dua 31: Supplication in Repentance (Tawbah)',
-      32: 'Dua 32: Supplication after the Night Prayer (Tahajjud)',
-      33: 'Dua 33: Supplication in Seeking the Best Choice (Istikharah)',
-      34: 'Dua 34: Supplication when Afflicted with a Trial',
-      35: 'Dua 35: Supplication in Satisfaction with Divine Decree',
-      36: 'Dua 36: Supplication upon Hearing Thunder & Lightning',
-      37: 'Dua 37: Supplication in Giving Thanks to God',
-      38: 'Dua 38: Supplication in Asking Pardon for Slights',
-      39: 'Dua 39: Supplication in Seeking Forgiveness and Mercy',
-      40: 'Dua 40: Supplication in Contemplating Death & Short Hope',
-      41: 'Dua 41: Supplication in Asking for Protection & Veil',
-      42: 'Dua 42: Supplication upon Completing the Holy Quran',
-      43: 'Dua 43: Supplication upon Sighting the Crescent Moon',
-      44: 'Dua 44: Supplication for Welcoming the Month of Ramadan',
-      45: 'Dua 45: Supplication in Bidding Farewell to Ramadan',
-      46: 'Dua 46: Supplication on the Day of Eid al-Fitr & Friday',
-      47: 'Dua 47: Supplication on the Day of Arafah',
-      48: 'Dua 48: Supplication on the Day of Eid al-Adha & Friday',
-      49: 'Dua 49: Supplication in Repelling the Trickery of Enemies',
-      50: 'Dua 50: Supplication in Awe and Reverence of God',
-      51: 'Dua 51: Supplication in Pleading and Submission',
-      52: 'Dua 52: Supplication in Imploring and Beseeching God',
-      53: 'Dua 53: Supplication in Humility Before the Divine',
-      54: 'Dua 54: Supplication for Removal of Worries and Sorrows',
+      1: 'Dua 1: Praise of Allah',
+      2: 'Dua 2: Blessings on the Prophet',
+      3: 'Dua 3: Bearers of the Throne',
+      4: 'Dua 4: Followers of the Apostles',
+      5: 'Dua 5: For Self and Friends',
+      6: 'Dua 6: Morning and Evening',
+      7: 'Dua 7: In Times of Hardship',
+      8: 'Dua 8: Refuge from Evils',
+      9: 'Dua 9: Seeking Forgiveness',
+      10: 'Dua 10: Asylum with Allah',
+      11: 'Dua 11: For Good Endings',
+      12: 'Dua 12: Confession and Repentance',
+      13: 'Dua 13: Seeking Needs',
+      14: 'Dua 14: In Times of Injustice',
+      15: 'Dua 15: In Illness and Pain',
+      16: 'Dua 16: Release from Sins',
+      17: 'Dua 17: Protection from Satan',
+      18: 'Dua 18: Dispelling Perils',
+      19: 'Dua 19: Asking for Rain',
+      20: 'Dua 20: Makarim al-Akhlaq',
+      21: 'Dua 21: In Sorrow and Grief',
+      22: 'Dua 22: In Hardship',
+      23: 'Dua 23: For Well-Being',
+      24: 'Dua 24: For Parents',
+      25: 'Dua 25: For Children',
+      26: 'Dua 26: For Neighbors and Friends',
+      27: 'Dua 27: For Defenders of Frontiers',
+      28: 'Dua 28: Fleeing to Allah',
+      29: 'Dua 29: In Strained Sustenance',
+      30: 'Dua 30: Relief from Debt',
+      31: 'Dua 31: In Repentance',
+      32: 'Dua 32: After Night Prayer',
+      33: 'Dua 33: For Good Counsel (Istikhara)',
+      34: 'Dua 34: In Afflictions',
+      35: 'Dua 35: Satisfaction with Decree',
+      36: 'Dua 36: Upon Thunder and Lightning',
+      37: 'Dua 37: In Gratitude',
+      38: 'Dua 38: Asking Pardon for Slights',
+      39: 'Dua 39: Seeking Divine Mercy',
+      40: 'Dua 40: Contemplating Death',
+      41: 'Dua 41: Asking for Protection',
+      42: 'Dua 42: Upon Completing the Quran',
+      43: 'Dua 43: Sighting the Crescent Moon',
+      44: 'Dua 44: Welcoming Ramadan',
+      45: 'Dua 45: Farewell to Ramadan',
+      46: 'Dua 46: Day of Eid al-Fitr',
+      47: 'Dua 47: Day of Arafah',
+      48: 'Dua 48: Day of Eid al-Adha',
+      49: 'Dua 49: Repelling Enemies',
+      50: 'Dua 50: In Awe and Reverence',
+      51: 'Dua 51: In Pleading and Submission',
+      52: 'Dua 52: In Imploring Allah',
+      53: 'Dua 53: In Humility Before Allah',
+      54: 'Dua 54: Removal of Worries',
     };
     if (SAHIFA_ENGLISH[num]) return SAHIFA_ENGLISH[num];
     return `Dua ${num} (Sahifa Sajjadiyyah)`;
   }
 
-  // 3. Normalize noise, bullets, and clumsy honorifics
+  // 3. Strip noise, bullets, and cumbersome transliterated suffixes
   let t = title
     .replace(/^●\s*/, '')
     .replace(/\s*\(May Our Souls Be Sacrifice For Him\)/gi, '')
-    .replace(/\s*\(a\.t\.f\.s\.?\)/gi, ' (a.j)')
-    .replace(/\s*\(s\.a\.w\.w\.?\)/gi, ' (s.a.w)')
-    .replace(/\s*\(s\.a\.?\)/gi, ' (s.a)')
-    .replace(/\s*\(a\.s\.?\)/gi, ' (a.s)')
-    .replace(/\s*\(s\)/gi, ' (s.a.w)')
-    .replace(/\s*\(a\)/gi, ' (a.s)')
+    .replace(/\s*\(a\.t\.f\.s\.?\)/gi, '')
+    .replace(/\s*\(s\.a\.w\.w\.?\)/gi, '')
+    .replace(/\s*\(s\.a\.?\)/gi, '')
+    .replace(/\s*\(a\.s\.?\)/gi, '')
+    .replace(/\s*\(s\)/gi, '')
+    .replace(/\s*\(a\)/gi, '')
     .replace(/\s+/g, ' ')
     .trim();
 
-  // 4. Daily Post-Prayer Supplications (Ta'qibat)
-  if (/taqibaat\s*e\s*namaz\s*e\s*maghrib/i.test(t)) return 'Supplication After Maghrib (Sunset Prayer)';
-  if (/taqibaat\s*e\s*namaz\s*e\s*fajr/i.test(t)) return 'Supplication After Fajr (Dawn Prayer)';
-  if (/taqibaat\s*e\s*namaz\s*e\s*zuhr/i.test(t)) return 'Supplication After Dhuhr (Noon Prayer)';
-  if (/taqibaat\s*e\s*namaz\s*e\s*asr/i.test(t)) return 'Supplication After Asr (Afternoon Prayer)';
-  if (/taqibaat\s*e\s*namaz\s*e\s*isha/i.test(t)) return 'Supplication After Isha (Night Prayer)';
-  if (/general\s+taqibaat/i.test(t)) return 'General Post-Prayer Supplications';
-  if (/dua\s+after\s+namaz/i.test(t)) return 'Supplication After Obligatory Prayer';
-  if (/taqibaat\s*e\s*namaz/i.test(t)) return 'Post-Prayer Supplications';
+  // 4. Daily Post-Prayer Duas
+  if (/taqibaat\s*e\s*namaz\s*e\s*maghrib/i.test(t)) return 'Dua After Maghrib Prayer';
+  if (/taqibaat\s*e\s*namaz\s*e\s*fajr/i.test(t)) return 'Dua After Fajr Prayer';
+  if (/taqibaat\s*e\s*namaz\s*e\s*zuhr/i.test(t)) return 'Dua After Dhuhr Prayer';
+  if (/taqibaat\s*e\s*namaz\s*e\s*asr/i.test(t)) return 'Dua After Asr Prayer';
+  if (/taqibaat\s*e\s*namaz\s*e\s*isha/i.test(t)) return 'Dua After Isha Prayer';
+  if (/general\s+taqibaat/i.test(t)) return 'General Post-Prayer Duas';
+  if (/dua\s+after\s+namaz/i.test(t)) return 'Dua After Daily Prayers';
+  if (/taqibaat\s*e\s*namaz/i.test(t)) return 'Post-Prayer Duas';
 
-  // 5. Special Prayers (Salat / Namaz)
-  if (/namaz\s*e\s*shab\s*\(short\)/i.test(t)) return 'Salat al-Layl (Brief Night Prayer)';
-  if (/namaz\s*e\s*shab/i.test(t)) return 'Salat al-Layl (The Night Prayer / Tahajjud)';
-  if (/namaz\s*e\s*mayyat/i.test(t)) return 'Salat al-Mayyit (Funeral Prayer for the Deceased)';
-  if (/namaz\s*e\s*wahshat/i.test(t)) return 'Salat al-Wahshah (First Night of Burial Prayer)';
-  if (/namaz\s*e\s*kamilah/i.test(t)) return 'Salat al-Kamilah (Comprehensive Sunday Prayer)';
-  if (/namaz\s*e\s*ghufaylah/i.test(t)) return 'Salat al-Ghufaylah (Between Maghrib & Isha)';
-  if (/namaz\s*e\s*aayaat/i.test(t)) return 'Salat al-Ayat (Prayer of Natural Signs / Eclipse)';
-  if (/namaz.*jafar\s*e\s*tayyar/i.test(t)) return 'Salat of Ja’far al-Tayyar (Prayer of Praise)';
-  if (/namaz\s*e\s*maghferat\s*e\s*waledain/i.test(t)) return 'Prayer for Forgiveness of Parents';
-  if (/namaz\s*hadiyah\s*masoomeen/i.test(t)) return 'Gift Prayer for the 14 Infallibles (Salat Hadiyah)';
-  if (/namaz\s*e\s*nawafil/i.test(t)) return 'Daily Recommended Prayers (Nawafil)';
-  if (/namaz\s*e\s*hajat/i.test(t)) return 'Prayer for Fulfillment of Needs (Hajat)';
-  if (/namaz\s*of\s*holy\s*prophet/i.test(t)) return 'Prayer of the Holy Prophet Muhammad (s.a.w)';
-  if (/namaz\s*of\s*lady\s*fatimah/i.test(t)) return 'Prayer of Lady Fatimah al-Zahra (s.a)';
-  if (/namaz\s*of\s*imam\s*ali/i.test(t)) return 'Prayer of Imam Ali Amir al-Mu’minin (a.s)';
-  if (/namaz\s*of\s*imam\s*al?\s*husain/i.test(t)) return 'Prayer of Imam Hussain (a.s)';
-  if (/namaz\s*of\s*imam\s*hasan/i.test(t)) return 'Prayer of Imam Hasan (a.s)';
-  if (/namaz\s*of\s*imam\s*zaman/i.test(t) || /imam\x27s\s*\(a\.t\.f\.s\.\)\s*prayer/i.test(t)) return 'Prayer of Imam al-Mahdi (a.j)';
+  // 5. Special Prayers (Clean & direct)
+  if (/namaz\s*e\s*shab\s*\(short\)/i.test(t)) return 'Night Prayer (Brief)';
+  if (/namaz\s*e\s*shab/i.test(t)) return 'Night Prayer (Salat al-Layl)';
+  if (/namaz\s*e\s*mayyat/i.test(t)) return 'Funeral Prayer (Salat al-Mayyit)';
+  if (/namaz\s*e\s*wahshat/i.test(t)) return 'Burial Night Prayer';
+  if (/namaz\s*e\s*kamilah/i.test(t)) return 'Kamilah Prayer';
+  if (/namaz\s*e\s*ghufaylah/i.test(t)) return 'Ghufaylah Prayer';
+  if (/namaz\s*e\s*aayaat/i.test(t)) return 'Eclipse Prayer (Salat al-Ayat)';
+  if (/namaz.*jafar\s*e\s*tayyar/i.test(t)) return 'Prayer of Ja\'far al-Tayyar';
+  if (/namaz\s*e\s*maghferat\s*e\s*waledain/i.test(t)) return 'Prayer for Parents\' Forgiveness';
+  if (/namaz\s*hadiyah\s*masoomeen/i.test(t)) return 'Gift Prayer for the Infallibles';
+  if (/namaz\s*e\s*nawafil/i.test(t)) return 'Daily Nawafil Prayers';
+  if (/namaz\s*e\s*hajat/i.test(t)) return 'Prayer for Fulfilling Needs';
+  if (/namaz\s*of\s*holy\s*prophet/i.test(t)) return 'Prayer of the Holy Prophet';
+  if (/namaz\s*of\s*lady\s*fatimah/i.test(t)) return 'Prayer of Lady Fatimah';
+  if (/namaz\s*of\s*imam\s*ali/i.test(t)) return 'Prayer of Imam Ali';
+  if (/namaz\s*of\s*imam\s*al?\s*husain/i.test(t)) return 'Prayer of Imam Husayn';
+  if (/namaz\s*of\s*imam\s*hasan/i.test(t)) return 'Prayer of Imam Hasan';
+  if (/namaz\s*of\s*imam\s*zaman/i.test(t) || /imam\x27s.*prayer/i.test(t)) return 'Prayer of Imam Mahdi';
 
-  // 6. The 15 Whispered Prayers (Munajaat al-Khamsata Ashar)
+  // 6. The 15 Whispered Prayers (Simple, clean, beautiful)
   if (/munajaat|munajat|whisper/i.test(t)) {
-    if (/repenter|taebeen|taibeen/i.test(t)) return '1. Whispered Prayer of the Repentant (Tawbah)';
-    if (/complain|shaakeen|shakin/i.test(t)) return '2. Whispered Prayer of the Complainers (Shakwa)';
-    if (/fearful|khaefeen|khaifin/i.test(t)) return '3. Whispered Prayer of the Fearful (Khawf)';
-    if (/hopeful|raajeen|rajin/i.test(t)) return '4. Whispered Prayer of the Hopeful (Raja)';
-    if (/willing|longing|raghibeen/i.test(t)) return '5. Whispered Prayer of the Longing (Raghibin)';
-    if (/thankful|shakereen|shakirin/i.test(t)) return '6. Whispered Prayer of the Thankful (Shukr)';
-    if (/obedient|mutieen|mutiin/i.test(t)) return '7. Whispered Prayer of the Obedient (Ita’ah)';
-    if (/devotee|mureedeen|muridin/i.test(t)) return '8. Whispered Prayer of the Devoted Seekers (Muridin)';
-    if (/lover|muhibbeen/i.test(t)) return '9. Whispered Prayer of the Lovers of God (Hubb)';
-    if (/beseecher|mutawassileen/i.test(t)) return '10. Whispered Prayer of Those Seeking Means (Tawassul)';
-    if (/poor|destitute|muftaqireen/i.test(t)) return '11. Whispered Prayer of the Utterly Destitute (Faqr)';
-    if (/knower|arifeen/i.test(t)) return '12. Whispered Prayer of the Knowers (Ma’rifah)';
-    if (/rememberer|zakireen|dhakirin/i.test(t)) return '13. Whispered Prayer of the Rememberers (Dhikr)';
-    if (/holder|holding|mutasimeen|mutasimin/i.test(t)) return '14. Whispered Prayer of Those Holding Fast (I’tisam)';
-    if (/ascetic|zahideen/i.test(t)) return '15. Whispered Prayer of the Abstinent (Zuhd)';
-    if (/masjid\s*e?\s*kufa/i.test(t)) return 'Whispered Prayer of Imam Ali in Kufa Mosque';
+    if (/repenter|taebeen|taibeen/i.test(t)) return '1. Whispered Prayer of the Repentant';
+    if (/complain|shaakeen|shakin/i.test(t)) return '2. Whispered Prayer of the Complainers';
+    if (/fearful|khaefeen|khaifin/i.test(t)) return '3. Whispered Prayer of the Fearful';
+    if (/hopeful|raajeen|rajin/i.test(t)) return '4. Whispered Prayer of the Hopeful';
+    if (/willing|longing|raghibeen/i.test(t)) return '5. Whispered Prayer of the Desirous';
+    if (/thankful|shakereen|shakirin/i.test(t)) return '6. Whispered Prayer of the Thankful';
+    if (/obedient|mutieen|mutiin/i.test(t)) return '7. Whispered Prayer of the Obedient';
+    if (/devotee|mureedeen|muridin/i.test(t)) return '8. Whispered Prayer of the Devoted';
+    if (/lover|muhibbeen/i.test(t)) return '9. Whispered Prayer of the Lovers';
+    if (/beseecher|mutawassileen/i.test(t)) return '10. Whispered Prayer of the Beseechers';
+    if (/poor|destitute|muftaqireen/i.test(t)) return '11. Whispered Prayer of the Needy';
+    if (/knower|arifeen/i.test(t)) return '12. Whispered Prayer of the Knowers';
+    if (/rememberer|zakireen|dhakirin/i.test(t)) return '13. Whispered Prayer of the Rememberers';
+    if (/holder|holding|mutasimeen|mutasimin/i.test(t)) return '14. Whispered Prayer of the Seekers of Protection';
+    if (/ascetic|zahideen/i.test(t)) return '15. Whispered Prayer of the Abstinent';
+    if (/masjid\s*e?\s*kufa/i.test(t)) return 'Whispered Prayer in Kufa Mosque';
     if (/manzoom/i.test(t)) return 'Poetic Whispered Prayer of Imam Ali';
-    if (/shaban/i.test(t)) return 'The Whispered Prayer of Sha’ban (Munajat Sha’baniyyah)';
+    if (/shaban/i.test(t)) return 'Whispered Prayer of Sha\'ban';
   }
 
-  // 7. Core Duas by Topic & Common Names
-  if (/dua\s*e?\s*kumayl/i.test(t)) return 'Dua Kumayl (Thursday Night Supplication)';
-  if (/dua\s*e?\s*tawassul/i.test(t)) return 'Dua Tawassul (Seeking Divine Intercession)';
-  if (/dua\s*e?\s*faraj\s*-\s*ilahi/i.test(t)) return 'Dua Faraj (Ilahi Azuma al-Bala - Prayer in Affliction)';
-  if (/dua\s*e?\s*faraj/i.test(t)) return 'Dua Faraj (Prayer for the Return of Imam Mahdi)';
-  if (/dua\s*e?\s*ahad/i.test(t)) return 'Dua Ahad (Daily Morning Pledge to Imam Mahdi)';
-  if (/dua\s*e?\s*sabah/i.test(t)) return 'Dua Sabah (Imam Ali’s Morning Supplication)';
-  if (/dua\s*e?\s*mashlool/i.test(t)) return 'Dua Mashlool (Prayer for Healing & Forgiveness)';
-  if (/dua\s*e?\s*m[u|e]je*r/i.test(t)) return 'Dua Mujir (Refuge from Hardship - Ramadan)';
-  if (/dua\s*e?\s*ade?elah/i.test(t)) return 'Dua Adilah (Preserving Faith at the Moment of Death)';
-  if (/dua\s*e?\s*jawshan\s*e?\s*kabe*r/i.test(t)) return 'Dua Jawshan Kabir (1,000 Divine Names of God)';
-  if (/dua\s*e?\s*jawshan\s*e?\s*saghe*r/i.test(t)) return 'Dua Jawshan Saghir (Protection from Injustice & Enemies)';
-  if (/dua\s*e?\s*abu\s*hamza/i.test(t)) return 'Dua Abu Hamza al-Thumali (Ramadan Dawn Prayer)';
-  if (/dua\s*e?\s*hazeen/i.test(t)) return 'Dua Hazeen (Supplication of Sorrow after Night Prayer)';
-  if (/dua\s*e?\s*ghareeq/i.test(t)) return 'Dua of the Drowning (Preserving Faith in the End Times)';
-  if (/dua\s*e?\s*hifz\s*e?\s*imaan/i.test(t)) return 'Dua for Safeguarding Faith (Hifz al-Iman)';
-  if (/dua\s*e?\s*makarim/i.test(t)) return 'Dua Makarim al-Akhlaq (Noble Moral Character & Conduct)';
-  if (/dua\s*e?\s*sima?at/i.test(t)) return 'Dua Simaat (Supplication of Signs - Friday Sunset)';
-  if (/dua\s*e?\s*nudba?h?/i.test(t)) return 'Dua Nudbah (Friday Morning Lamentation for Imam Mahdi)';
-  if (/dua\s*e?\s*yastasheer/i.test(t)) return 'Dua Yastasheer (Immense Virtues & Reliance on God)';
-  if (/hadith\s*e?\s*kisa/i.test(t)) return 'Hadith al-Kisa (Tradition of the Blessed Cloak)';
+  // 7. Core Duas
+  if (/dua\s*e?\s*kumayl/i.test(t)) return 'Dua Kumayl';
+  if (/dua\s*e?\s*tawassul/i.test(t)) return 'Dua Tawassul';
+  if (/dua\s*e?\s*faraj/i.test(t)) return 'Dua Faraj';
+  if (/dua\s*e?\s*ahad/i.test(t)) return 'Dua Ahd';
+  if (/dua\s*e?\s*sabah/i.test(t)) return 'Dua Sabah';
+  if (/dua\s*e?\s*mashlool/i.test(t)) return 'Dua Mashlool';
+  if (/dua\s*e?\s*m[u|e]je*r/i.test(t)) return 'Dua Mujeer';
+  if (/dua\s*e?\s*ade?elah/i.test(t)) return 'Dua Adeela';
+  if (/dua\s*e?\s*jawshan\s*e?\s*kabe*r/i.test(t)) return 'Jawshan Kabeer';
+  if (/dua\s*e?\s*jawshan\s*e?\s*saghe*r/i.test(t)) return 'Jawshan Sagheer';
+  if (/dua\s*e?\s*abu\s*hamza/i.test(t)) return 'Dua Abu Hamza Thumali';
+  if (/dua\s*e?\s*hazeen/i.test(t)) return 'Dua Hazeen';
+  if (/dua\s*e?\s*ghareeq/i.test(t)) return 'Dua of the Drowning (Preserving Faith)';
+  if (/dua\s*e?\s*hifz\s*e?\s*imaan/i.test(t)) return 'Dua for Safeguarding Faith';
+  if (/dua\s*e?\s*makarim/i.test(t)) return 'Dua Makarim al-Akhlaq';
+  if (/dua\s*e?\s*sima?at/i.test(t)) return 'Dua Simaat';
+  if (/dua\s*e?\s*nudba?h?/i.test(t)) return 'Dua Nudbah';
+  if (/dua\s*e?\s*yastasheer/i.test(t)) return 'Dua Yastasheer';
+  if (/hadith\s*e?\s*kisa/i.test(t)) return 'Hadith al-Kisa';
   if (/sanamay\s*quraish/i.test(t)) return 'Dua Sanamay Quraish';
 
-  // 8. Ziyaraat by Topic & Common Names
-  if (/ziyarat\s*e?\s*ashura/i.test(t)) return 'Ziyarat Ashura (Salutations to Imam Hussain)';
-  if (/ziyarat\s*e?\s*waritha?/i.test(t)) return 'Ziyarat Warith (The Inheritor of Prophets)';
-  if (/ziyarat\s*e?\s*arbaeen/i.test(t)) return 'Ziyarat Arba’een (Salutations on the 40th Day of Karbala)';
-  if (/ziyarat\s*e?\s*a?ale?\s*yase*n/i.test(t)) return 'Ziyarat Ale Yasin (Salutations to Imam al-Mahdi)';
-  if (/ziyarat\s*e?\s*ameenullah/i.test(t)) return 'Ziyarat Ameenullah (Trustee of Allah - Imam Ali)';
-  if (/ziyarat\s*e?\s*jame?ah\s*kabe*rah/i.test(t)) return 'Ziyarat Jami’ah Kabirah (Grand Comprehensive Salutation)';
-  if (/ziyarat\s*e?\s*jame?ah\s*saghe*rah/i.test(t)) return 'Ziyarat Jami’ah Saghirah (Short Universal Salutation)';
-  if (/ziyarat\s*e?\s*nahiya/i.test(t)) return 'Ziyarat al-Nahiyah (Imam Mahdi’s Lament for Karbala)';
-  if (/ziyarat.*fatimah\s*al\s*masumah/i.test(t)) return 'Ziyarat of Lady Fatimah al-Ma’sumah (in Qom)';
-  if (/ziyarat.*abd\s*al\s*azim/i.test(t)) return 'Ziyarat of Shah Abd al-Azim al-Hasani';
-  if (/ziyarat.*abbas/i.test(t)) return 'Ziyarat of Hazrat Abbas (Babu al-Hawaij)';
-  if (/ziyarat.*shuhada/i.test(t)) return 'Ziyarat of the Martyrs of Karbala (Shuhada)';
+  // 8. Ziyaraat
+  if (/ziyarat\s*e?\s*ashura/i.test(t)) return 'Ziyarat Ashura';
+  if (/ziyarat\s*e?\s*waritha?/i.test(t)) return 'Ziyarat Waritha';
+  if (/ziyarat\s*e?\s*arbaeen/i.test(t)) return 'Ziyarat Arbaeen';
+  if (/ziyarat\s*e?\s*a?ale?\s*yase*n/i.test(t)) return 'Ziyarat Ale Yasin';
+  if (/ziyarat\s*e?\s*ameenullah/i.test(t)) return 'Ziyarat Ameenullah';
+  if (/ziyarat\s*e?\s*jame?ah\s*kabe*rah/i.test(t)) return 'Ziyarat Jamiah Kabirah';
+  if (/ziyarat\s*e?\s*jame?ah\s*saghe*rah/i.test(t)) return 'Ziyarat Jamiah Saghirah';
+  if (/ziyarat\s*e?\s*nahiya/i.test(t)) return 'Ziyarat Nahiya';
+  if (/ziyarat.*fatimah\s*al\s*masumah/i.test(t)) return 'Ziyarat Lady Masumah';
+  if (/ziyarat.*abd\s*al\s*azim/i.test(t)) return 'Ziyarat Shah Abd al-Azim';
+  if (/ziyarat.*abbas/i.test(t)) return 'Ziyarat of Hazrat Abbas';
+  if (/ziyarat.*shuhada/i.test(t)) return 'Ziyarat of the Martyrs of Karbala';
 
   // 9. Sacred Occasions & Months (A'mal)
-  if (/aamaal.*shabe?\s*ashura/i.test(t)) return 'Night of Ashura Devotions (Eve of 10th Muharram)';
-  if (/aamaal.*ashura/i.test(t)) return 'Day of Ashura Devotions & Lamentation (10th Muharram)';
-  if (/aamaal.*arbaeen/i.test(t)) return 'Arba’een Devotions (40th Day of Karbala)';
-  if (/aamaal.*arafah/i.test(t)) return 'Day of Arafah Devotions & Supplications';
-  if (/aamaal.*15th\s*night\s*of\s*shaban/i.test(t)) return 'Night of 15th Sha’ban (Birth of Imam Mahdi)';
-  if (/aamaal.*15th\s*of\s*rajab/i.test(t)) return '15th of Rajab Devotions & Umm Dawud Prayer';
-  if (/aamaal.*umme?\s*dawood/i.test(t)) return 'Acts & Supplication of Umm Dawud (15th Rajab)';
-  if (/aamaal.*shab\s*e?\s*qadr/i.test(t)) return 'Laylat al-Qadr Devotions (Night of Destiny)';
-  if (/aamaal.*eid\s*ul?\s*fitr/i.test(t)) return 'Eid al-Fitr Morning Prayers & Devotions';
-  if (/aamaal.*eid\s*ul?\s*adha/i.test(t)) return 'Eid al-Adha Prayers & Devotions';
-  if (/aamaal.*ghadeer/i.test(t)) return 'Eid al-Ghadir Celebrations & Prayers (18th Dhu al-Hijjah)';
-  if (/aamaal.*shab\s*e?\s*jummah/i.test(t)) return 'Thursday Night Prayers & Salutations';
-  if (/aamaal.*roz\s*e?\s*jummah/i.test(t)) return 'Friday Daytime Prayers & Devotions';
-  if (/aamaal.*mab['a]?as/i.test(t)) return 'Day of Mab’ath (27th Rajab - Prophethood of Muhammad)';
-  if (/aamaal.*navroz/i.test(t)) return 'Nowruz Day Prayers & Supplications';
+  if (/aamaal.*shabe?\s*ashura/i.test(t)) return 'A\'mal of Eve of Ashura';
+  if (/aamaal.*ashura/i.test(t)) return 'A\'mal of Day of Ashura';
+  if (/aamaal.*arbaeen/i.test(t)) return 'A\'mal of Arbaeen';
+  if (/aamaal.*arafah/i.test(t)) return 'A\'mal of Day of Arafah';
+  if (/aamaal.*15th\s*night\s*of\s*shaban/i.test(t)) return 'A\'mal of 15th Sha\'ban';
+  if (/aamaal.*15th\s*of\s*rajab/i.test(t)) return 'A\'mal of 15th Rajab';
+  if (/aamaal.*umme?\s*dawood/i.test(t)) return 'A\'mal & Dua of Umm Dawud';
+  if (/aamaal.*shab\s*e?\s*qadr/i.test(t)) return 'A\'mal of Laylat al-Qadr';
+  if (/aamaal.*eid\s*ul?\s*fitr/i.test(t)) return 'A\'mal of Eid al-Fitr';
+  if (/aamaal.*eid\s*ul?\s*adha/i.test(t)) return 'A\'mal of Eid al-Adha';
+  if (/aamaal.*ghadeer/i.test(t)) return 'A\'mal of Eid al-Ghadir';
+  if (/aamaal.*shab\s*e?\s*jummah/i.test(t)) return 'A\'mal of Thursday Night';
+  if (/aamaal.*roz\s*e?\s*jummah/i.test(t)) return 'A\'mal of Friday';
+  if (/aamaal.*mab['a]?as/i.test(t)) return 'A\'mal of Day of Mab\'ath';
+  if (/aamaal.*navroz/i.test(t)) return 'A\'mal of Nowruz';
 
   // 10. Protective Remedies (Ta'weez & Hirz)
-  if (/taweez.*headache/i.test(t)) return 'Prayer for Headache & Earache Relief';
-  if (/taweez.*migraine/i.test(t)) return 'Prayer for Migraine Relief';
-  if (/taweez.*toothache/i.test(t)) return 'Prayer for Toothache Relief';
-  if (/taweez.*mouthache/i.test(t)) return 'Prayer for Mouthache & Tooth Relief';
-  if (/taweez.*deafness/i.test(t)) return 'Prayer for Hearing & Ear Health';
-  if (/taweez.*chest/i.test(t)) return 'Prayer for Chest Pain & Heart Relief';
-  if (/taweez.*cough|stomach/i.test(t)) return 'Prayer for Cough & Stomach Relief';
-  if (/taweez.*colitis/i.test(t)) return 'Prayer for Colitis & Abdominal Pain';
-  if (/taweez.*tumor/i.test(t)) return 'Prayer for Relief from Tumors & Swelling';
-  if (/taweez.*sciatica/i.test(t)) return 'Prayer for Sciatica & Leg Relief';
-  if (/taweez.*eye/i.test(t)) return 'Prayer for Eye Health & Clear Vision';
-  if (/taweez.*childbirth/i.test(t)) return 'Prayer for Safe Delivery & Childbirth';
-  if (/taweez.*evil\s*eye/i.test(t)) return 'Prayer Against the Evil Eye (Nazar)';
-  if (/taweez.*lost/i.test(t)) return 'Supplication for Finding Lost Property';
-  if (/taweez.*debt/i.test(t)) return 'Supplication for Sustenance & Debt Relief';
-  if (/taweez.*sustenance|rizq/i.test(t)) return 'Supplication for Sustenance (Rizq)';
-  if (/hirz\s*zayn/i.test(t)) return 'Protective Shield (Hirz) of Imam Zain al-Abidin (a.s)';
-  if (/hirz.*imam\s*ali/i.test(t)) return 'Protective Shield (Hirz) of Imam Ali (a.s)';
-  if (/hirz.*lady\s*fatimah/i.test(t)) return 'Protective Shield (Hirz) of Lady Fatimah (s.a)';
-  if (/hirz.*jawad/i.test(t)) return 'Protective Shield (Hirz) of Imam Muhammad al-Jawad (a.s)';
+  if (/taweez.*headache/i.test(t)) return 'Relief from Headache';
+  if (/taweez.*migraine/i.test(t)) return 'Relief from Migraine';
+  if (/taweez.*toothache/i.test(t)) return 'Relief from Toothache';
+  if (/taweez.*mouthache/i.test(t)) return 'Relief from Mouthache';
+  if (/taweez.*deafness/i.test(t)) return 'Prayer for Ear Health';
+  if (/taweez.*chest/i.test(t)) return 'Relief from Chest Pain';
+  if (/taweez.*cough|stomach/i.test(t)) return 'Relief from Stomach Ache';
+  if (/taweez.*colitis/i.test(t)) return 'Relief from Colitis';
+  if (/taweez.*tumor/i.test(t)) return 'Relief from Swelling & Tumors';
+  if (/taweez.*sciatica/i.test(t)) return 'Relief from Sciatica';
+  if (/taweez.*eye/i.test(t)) return 'Relief from Eye Pain';
+  if (/taweez.*childbirth/i.test(t)) return 'Prayer for Safe Childbirth';
+  if (/taweez.*evil\s*eye/i.test(t)) return 'Protection Against Evil Eye';
+  if (/taweez.*lost/i.test(t)) return 'Prayer for Finding Lost Property';
+  if (/taweez.*debt/i.test(t)) return 'Prayer for Debt Relief';
+  if (/taweez.*sustenance|rizq/i.test(t)) return 'Prayer for Sustenance (Rizq)';
+  if (/hirz\s*zayn/i.test(t)) return 'Shield of Imam Sajjad';
+  if (/hirz.*imam\s*ali/i.test(t)) return 'Shield of Imam Ali';
+  if (/hirz.*lady\s*fatimah/i.test(t)) return 'Shield of Lady Fatimah';
+  if (/hirz.*jawad/i.test(t)) return 'Shield of Imam Jawad';
 
-  // 11. Sahifa Mahdiyyah & Sahifa Fatimiyyah long phrases
-  if (/jamkaran/i.test(t)) return 'Special Prayer of Jamkaran Mosque';
-  if (/seeking\s+for\s+his\s+help/i.test(t)) return 'Prayer for Seeking Help from Imam al-Mahdi (Istighatha)';
-  if (/prayer\s+for\s+concentration/i.test(t)) return 'Prayer for Concentration and Focus';
-  if (/dedication\s+of\s+prayer.*thursdays/i.test(t)) return 'Prayer Dedicated to Imam al-Mahdi on Thursdays';
-  if (/victorious\s+in\s+meeting/i.test(t)) return 'Supplication for the Honor of Meeting Imam al-Mahdi';
-  if (/supplication\s+for\s+him.*obligatory/i.test(t)) return 'Supplication for Imam al-Mahdi After Daily Prayers';
+  // 11. Sahifa Mahdiyyah & Sahifa Fatimiyyah
+  if (/jamkaran/i.test(t)) return 'Prayer of Jamkaran Mosque';
+  if (/seeking\s+for\s+his\s+help/i.test(t)) return 'Seeking Help from Imam Mahdi';
+  if (/prayer\s+for\s+concentration/i.test(t)) return 'Prayer for Concentration';
 
   // 12. Universal Clean-up for any remaining transliterated titles
   let polished = t
     .replace(/\bDua\s+e\s+/gi, 'Dua ')
     .replace(/\bZiyarat\s+e\s+/gi, 'Ziyarat ')
-    .replace(/\bAamal\s+e\s+/gi, 'A’mal of ')
+    .replace(/\bAamaal\s+of\s+/gi, 'A\'mal of ')
+    .replace(/\bAamal\s+e\s+/gi, 'A\'mal of ')
     .replace(/\bNamaz\s+e\s+/gi, 'Prayer for ')
     .replace(/\bMunajat\s+e\s+/gi, 'Whispered Prayer of ')
-    .replace(/\bTaweez\s+(?:for|against)\s+/gi, 'Prayer for ')
+    .replace(/\bTaweez\s+(?:for|against)\s+/gi, 'Relief from ')
     .replace(/\s*\(1\)$/, ' (Part 1)')
     .replace(/\s*\(2\)$/, ' (Part 2)')
     .replace(/\s*\(3\)$/, ' (Part 3)')
