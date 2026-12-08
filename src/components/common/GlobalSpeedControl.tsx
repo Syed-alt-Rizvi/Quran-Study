@@ -26,7 +26,8 @@ export default function GlobalSpeedControl({
   variant = 'badge',
   showLabel = false,
 }: GlobalSpeedControlProps) {
-  const { globalAudioSpeed, setGlobalAudioSpeed } = useSettingsStore();
+  const { globalAudioSpeed, setGlobalAudioSpeed, appLanguage } = useSettingsStore();
+  const isUrdu = appLanguage === 'ur';
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -85,12 +86,12 @@ export default function GlobalSpeedControl({
               ? 'bg-amber-500/15 dark:bg-amber-400/20 text-amber-700 dark:text-amber-300 border-amber-400/50 dark:border-amber-500/50'
               : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
           }`}
-          title="Adjust Recitation Speed (Quran & Mafatih)"
-          aria-label={`Playback speed: ${activeSpeed}x`}
+          title={isUrdu ? 'تلاوت کی رفتار تبدیل کریں (قرآن و مفاتیح)' : 'Adjust Recitation Speed (Quran & Mafatih)'}
+          aria-label={isUrdu ? `تلاوت کی رفتار: ${activeSpeed}x` : `Playback speed: ${activeSpeed}x`}
         >
           <Gauge size={13} className={activeSpeed !== 1.0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400'} />
           <span>{activeSpeed}x</span>
-          {showLabel && <span className="font-sans text-[11px] font-normal opacity-80">Speed</span>}
+          {showLabel && <span className="font-sans text-[11px] font-normal opacity-80">{isUrdu ? 'رفتار' : 'Speed'}</span>}
         </button>
       ) : variant === 'button' ? (
         <button
@@ -104,7 +105,7 @@ export default function GlobalSpeedControl({
               ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
               : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-emerald-400'
           }`}
-          title="Adjust Audio Speed"
+          title={isUrdu ? 'آڈیو کی رفتار منتخب کریں' : 'Adjust Audio Speed'}
         >
           <Gauge size={14} />
           <span className="font-mono font-bold">{activeSpeed}x</span>
@@ -123,8 +124,8 @@ export default function GlobalSpeedControl({
                 ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-400/80 dark:border-emerald-600 shadow-xs'
                 : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-750 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
             }`}
-            title={`Speed: ${activeSpeed}x • Tap to cycle or open speed menu`}
-            aria-label={`Playback speed ${activeSpeed}x`}
+            title={isUrdu ? `رفتار: ${activeSpeed}x • تبدیل کرنے کے لیے ٹیپ کریں` : `Speed: ${activeSpeed}x • Tap to cycle or open speed menu`}
+            aria-label={isUrdu ? `تلاوت کی رفتار ${activeSpeed}x` : `Playback speed ${activeSpeed}x`}
           >
             <Gauge size={12} className="opacity-70" />
             <span>{activeSpeed}x</span>
@@ -136,8 +137,8 @@ export default function GlobalSpeedControl({
               hapticSelection();
               setIsOpen(!isOpen);
             }}
-            className="p-1 -ml-1 text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-md transition-colors"
-            title="Choose specific speed"
+            className="p-1 -ms-1 text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-md transition-colors"
+            title={isUrdu ? 'رفتار منتخب کریں' : 'Choose specific speed'}
           >
             <span className="text-[10px] block transform rotate-90 scale-75">›</span>
           </button>
@@ -147,16 +148,17 @@ export default function GlobalSpeedControl({
       {/* Floating Speed Selector Popover */}
       {isOpen && (
         <div
-          className="absolute bottom-full mb-2 right-0 sm:right-auto sm:left-0 z-50 w-48 p-2 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-xl border border-emerald-300/60 dark:border-emerald-800/60 text-slate-800 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150"
+          dir={isUrdu ? 'rtl' : 'ltr'}
+          className={`absolute bottom-full mb-2 ${isUrdu ? 'left-0 sm:left-auto sm:right-0' : 'right-0 sm:right-auto sm:left-0'} z-50 w-48 p-2 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-xl border border-emerald-300/60 dark:border-emerald-800/60 text-slate-800 dark:text-slate-100 animate-in fade-in zoom-in-95 duration-150`}
           style={{ willChange: 'transform, opacity' }}
         >
           <div className="flex items-center justify-between px-2 py-1 mb-1 border-b border-slate-100 dark:border-slate-800">
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
               <Gauge size={12} />
-              Audio Speed
+              {isUrdu ? 'آڈیو رفتار' : 'Audio Speed'}
             </span>
             <span className="text-[10px] font-mono font-semibold text-slate-400">
-              Global
+              {isUrdu ? 'عالمی' : 'Global'}
             </span>
           </div>
 
@@ -164,12 +166,12 @@ export default function GlobalSpeedControl({
             {SPEED_PRESETS.map((preset) => {
               const isSelected = Math.abs(preset - activeSpeed) < 0.05;
               let label = '';
-              if (preset === 1.0) label = 'Normal';
-              else if (preset === 0.75) label = 'Slow (Tartil)';
-              else if (preset === 0.5) label = 'Very Slow';
-              else if (preset === 1.25) label = 'Swift';
-              else if (preset === 1.5) label = 'Fast (Hadr)';
-              else if (preset === 2.0) label = 'Very Fast';
+              if (preset === 1.0) label = isUrdu ? 'معمول' : 'Normal';
+              else if (preset === 0.75) label = isUrdu ? 'آہستہ (ترتیل)' : 'Slow (Tartil)';
+              else if (preset === 0.5) label = isUrdu ? 'بہت آہستہ' : 'Very Slow';
+              else if (preset === 1.25) label = isUrdu ? 'تیز' : 'Swift';
+              else if (preset === 1.5) label = isUrdu ? 'تیز (حدر)' : 'Fast (Hadr)';
+              else if (preset === 2.0) label = isUrdu ? 'بہت تیز' : 'Very Fast';
 
               return (
                 <button
@@ -197,7 +199,7 @@ export default function GlobalSpeedControl({
           </div>
 
           <div className="mt-1 pt-1.5 border-t border-slate-100 dark:border-slate-800 text-[10px] text-center text-slate-400">
-            Applies to Quran &amp; Mafatih
+            {isUrdu ? 'قرآن و مفاتیح دونوں پر لاگو' : 'Applies to Quran & Mafatih'}
           </div>
         </div>
       )}

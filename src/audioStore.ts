@@ -58,10 +58,14 @@ export const useAudioStore = create<AudioState>((set, get) => {
     setMafatihViewMode: (mode: 'text' | 'player') => set({ mafatihViewMode: mode }),
 
     setPlaylist: (surahId, playlist, startIndex = 0) => {
-      const healedPlaylist = playlist.map(a => ({
-        ...a,
-        surahNumber: a.surahNumber || (surahId > 0 ? surahId : (a as any).surah?.number || 1)
-      }));
+      if (!Array.isArray(playlist) || playlist.length === 0) return;
+      const healedPlaylist = playlist
+        .filter((a): a is Ayah => Boolean(a && typeof a.numberInSurah === 'number'))
+        .map(a => ({
+          ...a,
+          surahNumber: a.surahNumber || (surahId > 0 ? surahId : (a as any).surah?.number || 1)
+        }));
+      if (healedPlaylist.length === 0) return;
       const validIndex = Math.max(0, Math.min(startIndex, healedPlaylist.length - 1));
       const cur = healedPlaylist[validIndex];
 
@@ -74,7 +78,7 @@ export const useAudioStore = create<AudioState>((set, get) => {
         currentIndex: validIndex,
         isPlaying: true,
         isBuffering: true,
-        activeAyahNumber: cur?.numberInSurah || null,
+        activeAyahNumber: cur?.numberInSurah ?? null,
         activeSurahNumber: cur?.surahNumber || (surahId > 0 ? surahId : 1),
       });
     },
@@ -93,8 +97,9 @@ export const useAudioStore = create<AudioState>((set, get) => {
     
     next: () => {
       const { currentIndex, playlist, surahId } = get();
-      if (currentIndex < playlist.length - 1) {
+      if (currentIndex + 1 < playlist.length) {
         const nextAyah = playlist[currentIndex + 1];
+        if (!nextAyah) return;
         set({ 
           currentIndex: currentIndex + 1,
           isBuffering: true,
@@ -111,6 +116,7 @@ export const useAudioStore = create<AudioState>((set, get) => {
       const { currentIndex, playlist, surahId } = get();
       if (currentIndex > 0) {
         const prevAyah = playlist[currentIndex - 1];
+        if (!prevAyah) return;
         set({ 
           currentIndex: currentIndex - 1,
           isBuffering: true,
@@ -124,6 +130,7 @@ export const useAudioStore = create<AudioState>((set, get) => {
       const { playlist, surahId } = get();
       if (index >= 0 && index < playlist.length) {
         const targetAyah = playlist[index];
+        if (!targetAyah) return;
         set({ 
           currentIndex: index,
           isBuffering: true,

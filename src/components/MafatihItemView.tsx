@@ -200,7 +200,7 @@ const MafatihVerseRow = memo(function MafatihVerseRow({
             onClick={() => onCopy(verse)}
             className="w-10 h-10 min-w-[40px] min-h-[40px] sm:w-9 sm:h-9 flex items-center justify-center text-slate-400 hover:text-emerald-500 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/20 active:scale-95 transition-all cursor-pointer"
             title={isUrdu ? 'سطر کاپی کریں' : 'Copy line'}
-            aria-label="Copy"
+            aria-label={isUrdu ? 'کاپی کریں' : 'Copy'}
           >
             {isCopied ? (
               <Check size={18} className="text-emerald-600 dark:text-emerald-400" />
@@ -213,7 +213,7 @@ const MafatihVerseRow = memo(function MafatihVerseRow({
             onClick={() => onToggleBookmark(verse.index)}
             className="w-10 h-10 min-w-[40px] min-h-[40px] sm:w-9 sm:h-9 flex items-center justify-center text-slate-400 hover:text-emerald-500 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/20 active:scale-95 transition-all cursor-pointer"
             title={isBookmarked ? (isUrdu ? 'محفوظ سطر ختم کریں' : 'Remove bookmark') : (isUrdu ? 'سطر محفوظ کریں' : 'Bookmark line')}
-            aria-label="Bookmark"
+            aria-label={isUrdu ? 'محفوظ کریں' : 'Bookmark'}
           >
             {isBookmarked ? (
               <BookmarkCheck size={18} className="text-emerald-500" />
@@ -380,7 +380,7 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
                 background: `linear-gradient(to right, #059669 0%, #10b981 ${progressPercent}%, ${isDarkMode ? '#334155' : '#e2e8f0'} ${progressPercent}%, ${isDarkMode ? '#334155' : '#e2e8f0'} 100%)`
               }}
               className="w-full h-1.5 rounded-full appearance-none cursor-pointer accent-emerald-600 focus:outline-none"
-              aria-label="Seek audio"
+              aria-label={isUrdu ? 'آڈیو تلاش کریں' : 'Seek audio'}
             />
           </div>
           <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 w-12 shrink-0 tabular-nums">
@@ -418,7 +418,7 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0" dir="ltr">
             <button
               type="button"
               onClick={() => {
@@ -427,7 +427,7 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
               }}
               className="p-1.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 rounded-lg transition-colors cursor-pointer"
               title={isUrdu ? '۱۰ سیکنڈ پیچھے' : 'Rewind 10 seconds'}
-              aria-label="Rewind"
+              aria-label={isUrdu ? '۱۰ سیکنڈ پیچھے' : 'Rewind'}
             >
               <RotateCcw size={16} />
             </button>
@@ -437,7 +437,7 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
               onClick={handleTogglePlay}
               className="w-9 h-9 bg-gradient-to-tr from-emerald-600 to-teal-500 text-white hover:from-emerald-500 hover:to-teal-400 rounded-full transition-all shrink-0 flex items-center justify-center cursor-pointer shadow-[0_0_12px_rgba(16,185,129,0.4)]"
               title={isThisItemPlaying ? (isUrdu ? 'روکیں' : 'Pause') : (isUrdu ? 'سنیں' : 'Play')}
-              aria-label={isThisItemPlaying ? 'Pause' : 'Play'}
+              aria-label={isThisItemPlaying ? (isUrdu ? 'روکیں' : 'Pause') : (isUrdu ? 'سنیں' : 'Play')}
             >
               {isThisItemBuffering ? (
                 <div className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
@@ -456,7 +456,7 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
               }}
               className="p-1.5 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 rounded-lg transition-colors cursor-pointer"
               title={isUrdu ? '۱۰ سیکنڈ آگے' : 'Forward 10 seconds'}
-              aria-label="Forward"
+              aria-label={isUrdu ? '۱۰ سیکنڈ آگے' : 'Forward'}
             >
               <RotateCw size={16} />
             </button>
@@ -470,14 +470,14 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
                 }}
                 className="p-1.5 text-slate-400 hover:text-red-500 rounded-lg transition-colors cursor-pointer"
                 title={isUrdu ? 'تلاوت ختم کریں' : 'Stop Recitation'}
-                aria-label="Stop"
+                aria-label={isUrdu ? 'بند کریں' : 'Stop'}
               >
                 <Square size={15} />
               </button>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0 justify-end flex-1 pl-2">
+          <div className="flex items-center gap-1.5 shrink-0 justify-end flex-1 ps-2">
             <button
               type="button"
               onClick={() => {
@@ -490,7 +490,7 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
                   : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-300'
               }`}
               title={isLooping ? (isUrdu ? 'تکرار: فعال' : 'Repeat: ON') : (isUrdu ? 'تکرار: غیر فعال' : 'Repeat: OFF')}
-              aria-label="Toggle repeat"
+              aria-label={isUrdu ? 'تکرار تبدیل کریں' : 'Toggle repeat'}
             >
               <Repeat size={15} />
             </button>
@@ -507,7 +507,7 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
               {playbackSpeed}x
             </button>
 
-            <div className="hidden sm:flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5" dir="ltr">
               <button
                 type="button"
                 onClick={() => {
@@ -516,7 +516,7 @@ const MafatihAudioPlayer = memo(function MafatihAudioPlayer({
                 }}
                 className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg transition-colors cursor-pointer"
                 title={isMuted ? (isUrdu ? 'آواز کھولیں' : 'Unmute') : (isUrdu ? 'آواز بند کریں' : 'Mute')}
-                aria-label="Mute toggle"
+                aria-label={isUrdu ? 'آواز بند یا چالو کریں' : 'Mute toggle'}
               >
                 {isMuted || volume === 0 ? <VolumeX size={15} /> : <Volume2 size={15} />}
               </button>
@@ -768,7 +768,7 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
                 onClick={onBack}
                 className="p-2 -ml-1 sm:-ml-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer shrink-0"
                 title={t('return_to_catalog', appLanguage)}
-                aria-label="Back"
+                aria-label={isUrdu ? 'واپس' : 'Back'}
               >
                 <ArrowLeft size={20} className={isUrdu ? 'rotate-180' : ''} />
               </button>
@@ -830,7 +830,7 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                   title={isThisItemPlaying ? t('pause_audio', appLanguage) : t('play_audio', appLanguage)}
-                  aria-label={isThisItemPlaying ? 'Pause' : 'Play'}
+                  aria-label={isThisItemPlaying ? (isUrdu ? 'روکیں' : 'Pause') : (isUrdu ? 'سنیں' : 'Play')}
                 >
                   {isThisItemBuffering ? (
                     <div className="w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin" />
@@ -874,7 +874,7 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                   }`}
                   title={t('jump_to_line', appLanguage)}
-                  aria-label="Jump to line"
+                  aria-label={isUrdu ? 'مطلوبہ سطر پر جائیں' : 'Jump to line'}
                 >
                   <ListOrdered size={17} />
                 </button>
@@ -893,7 +893,7 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
                 }}
                 className="p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 title={isCurrentItemBookmarked ? t('remove_line_bookmark', appLanguage) : t('bookmark_line', appLanguage)}
-                aria-label="Bookmark"
+                aria-label={isUrdu ? 'محفوظ کریں' : 'Bookmark'}
               >
                 {isCurrentItemBookmarked ? (
                   <BookmarkCheck size={18} className="text-emerald-600 dark:text-emerald-400" />
@@ -916,7 +916,7 @@ export default function MafatihItemView({ itemId, onBack }: MafatihItemViewProps
                     : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
                 title={t('reading_preferences', appLanguage)}
-                aria-label="Settings"
+                aria-label={isUrdu ? 'ترتیبات' : 'Settings'}
               >
                 <Sliders size={18} />
               </button>

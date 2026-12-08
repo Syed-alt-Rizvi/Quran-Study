@@ -322,14 +322,14 @@ export const ABDUL_RAHMAN_MOSSAD_COLLECTION: Record<number, MossadSurahAudio> = 
         "url": "https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/025.mp3"
       },
       {
-        "partIndex": 1,
+        "partIndex": 2,
         "isPartial": true,
         "title": "Part 1",
         "duration": 224,
         "url": "https://media.way2quran.com/abdul-rahman-musaad/hafs-an-asim/025-001.mp3"
       },
       {
-        "partIndex": 2,
+        "partIndex": 3,
         "isPartial": true,
         "title": "Part 2",
         "duration": 365,

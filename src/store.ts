@@ -359,7 +359,10 @@ export const useSettingsStore = create<SettingsState>()(
       })),
       setReminderTime: (time) => set({ reminderTime: time }),
       setReminderSound: (sound) => set({ reminderSound: sound }),
-      setReciter: (reciter) => set({ reciter }),
+      setReciter: (reciter) => {
+        const validSynced = ['ar.alafasy', 'ar.abdulbasitmurattal', 'ar.abdurrahmaansudais', 'ar.minshawi'];
+        set({ reciter: validSynced.includes(reciter) ? reciter : 'ar.alafasy' });
+      },
       setUserName: (name) => set({ userName: name }),
       setDefaultAppTab: (tab) => set({ defaultAppTab: tab }),
       setCurrentAppTab: (tab) => set({ currentAppTab: tab }),
@@ -472,6 +475,13 @@ export const useSettingsStore = create<SettingsState>()(
         }
         if (state.hijriOffset === undefined || state.hijriOffset < -2 || state.hijriOffset > 2) {
           state.hijriOffset = 0;
+        }
+        if (
+          !state.reciter ||
+          state.reciter === 'ar.mossad' ||
+          !['ar.alafasy', 'ar.abdulbasitmurattal', 'ar.abdurrahmaansudais', 'ar.minshawi'].includes(state.reciter)
+        ) {
+          state.reciter = 'ar.alafasy';
         }
         // Validate bookmarks array integrity
         if (Array.isArray(state.bookmarks)) {
@@ -593,6 +603,12 @@ export const useSettingsStore = create<SettingsState>()(
             }
             if ((parsed.state.defaultAppTab as string) === 'science') {
               parsed.state.defaultAppTab = 'qibla';
+            }
+            if (
+              parsed.state.reciter === 'ar.mossad' ||
+              (parsed.state.reciter && !['ar.alafasy', 'ar.abdulbasitmurattal', 'ar.abdurrahmaansudais', 'ar.minshawi'].includes(parsed.state.reciter))
+            ) {
+              parsed.state.reciter = 'ar.alafasy';
             }
           }
 

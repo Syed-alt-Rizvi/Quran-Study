@@ -1,38 +1,37 @@
-import React, { useState } from 'react';
-import { 
-  Play, 
-  Pause, 
-  SkipBack, 
-  SkipForward, 
-  RotateCcw, 
-  RotateCw, 
-  Repeat, 
-  Gauge, 
-  Volume2, 
-  VolumeX, 
-  Square, 
-  LocateFixed, 
-  Check, 
+import React, { useState, useEffect } from 'react';
+import {
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
+  RotateCcw,
+  RotateCw,
+  Repeat,
+  Volume2,
+  VolumeX,
+  LocateFixed,
+  Check,
   ChevronDown,
   BookOpen,
-  Headphones
+  Headphones,
 } from 'lucide-react';
 import { SacredAlbumArt } from './SacredAlbumArt';
 import { useAudioStore } from '../audioStore';
 import { useMafatihAudioStore, isSameTrack } from '../mafatihAudioStore';
+import { useMossadAudioStore } from '../mossadAudioStore';
 import { useSettingsStore } from '../store';
 import { QURAN_RECITERS, ReciterProfile } from '../utils/quranAudioEngine';
 import { hapticImpact, hapticSelection, ImpactStyle } from '../utils/haptics';
 import { getMafatihUrduTitle, getMafatihUrduCategory, toUrduNumerals } from '../utils/mafatihUrdu';
 import { getMafatihArabicTitle, getMafatihEnglishTitle } from '../utils/mafatihArabic';
-import { t } from '../i18n';
 import { MafatihDetail } from '../mafatihApi';
-import { 
-  ABDUL_RAHMAN_MOSSAD_COLLECTION, 
-  isMossadAudioAvailable, 
-  MOSSAD_AVAILABLE_SURAHS 
+import { SURAH_URDU_MAP } from '../data/surahUrduNames';
+import {
+  ABDUL_RAHMAN_MOSSAD_COLLECTION,
+  isMossadAudioAvailable,
+  MOSSAD_AVAILABLE_SURAHS,
+  getMossadAudioForSurah,
 } from '../data/abdulRahmanMossadAudio';
-import { MossadUnavailableModal } from './MossadUnavailableModal';
 
 export interface DedicatedQuranPlayerProps {
   mode: 'quran';
@@ -64,28 +63,49 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
   const appLanguage = useSettingsStore((s) => s.appLanguage);
   const isUrdu = appLanguage === 'ur';
 
-  // -------------------------------------------------------------
-  // QURAN MODE STATE & ACTIONS
-  // -------------------------------------------------------------
+  // Synced Quran audio state
   const quranAudio = useAudioStore();
-  const { 
-    reciter, 
-    setReciter, 
-    globalAudioSpeed, 
-    setGlobalAudioSpeed, 
-    autoScrollAudio, 
+  const {
+    reciter,
+    setReciter,
+    globalAudioSpeed,
+    setGlobalAudioSpeed,
+    autoScrollAudio,
     toggleAutoScrollAudio,
     mossadSelectedParts,
-    setMossadPart 
   } = useSettingsStore();
 
-  const [showReciterPicker, setShowReciterPicker] = useState(false);
-  const [showMossadModal, setShowMossadModal] = useState(false);
+  // Standalone Mossad audio state (completely independent of Ayah follower)
+  const mossadAudio = useMossadAudioStore();
 
-  // -------------------------------------------------------------
-  // MAFATIH MODE STATE & ACTIONS
-  // -------------------------------------------------------------
+  // Mafatih audio state
   const mafatihAudio = useMafatihAudioStore();
+
+  const [showReciterPicker, setShowReciterPicker] = useState(false);
+  const [quranPlayerTab, setQuranPlayerTab] = useState<'synced' | 'mossad'>(() =>
+    mossadAudio.isPlaying || mossadAudio.currentSurahNumber !== null ? 'mossad' : 'synced'
+  );
+  const [selectedMossadSurah, setSelectedMossadSurah] = useState<number>(() => {
+    if (mossadAudio.currentSurahNumber) return mossadAudio.currentSurahNumber;
+    if (mode === 'quran' && isMossadAudioAvailable(props.surahNumber)) return props.surahNumber;
+    return 18;
+  });
+
+  useEffect(() => {
+    if (mode === 'quran' && quranPlayerTab === 'mossad' && isMossadAudioAvailable(props.surahNumber)) {
+      if (!mossadAudio.isPlaying || mossadAudio.currentSurahNumber === props.surahNumber) {
+        setSelectedMossadSurah(props.surahNumber);
+      }
+    }
+  }, [mode, props, quranPlayerTab, mossadAudio.isPlaying, mossadAudio.currentSurahNumber]);
+
+  const formatTime = (secs: number) => {
+    if (!secs || isNaN(secs) || secs <= 0) return isUrdu ? toUrduNumerals('00:00') : '00:00';
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    const str = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    return isUrdu ? toUrduNumerals(str) : str;
+  };
 
   if (mode === 'quran') {
     const {
@@ -97,15 +117,354 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
       ayahs = [],
       onScrollToActiveAyah,
       onSwitchToTextView,
-      onSelectSurah
     } = props;
 
+    // -------------------------------------------------------------
+    // TAB 2: STANDALONE ABDUL RAHMAN MOSSAD PLAYER (36 SURAHS ONLY)
+    // -------------------------------------------------------------
+    if (quranPlayerTab === 'mossad') {
+      const targetMossadSurah = ABDUL_RAHMAN_MOSSAD_COLLECTION[selectedMossadSurah]
+        ? selectedMossadSurah
+        : MOSSAD_AVAILABLE_SURAHS[0];
+      const mossadInfo = ABDUL_RAHMAN_MOSSAD_COLLECTION[targetMossadSurah];
+      const activePart =
+        mossadAudio.currentSurahNumber === targetMossadSurah
+          ? mossadAudio.currentPartIndex
+          : mossadSelectedParts?.[targetMossadSurah] || mossadInfo?.tracks[0]?.partIndex || 1;
+      const activeTrack = getMossadAudioForSurah(targetMossadSurah, activePart);
+      const isThisPlaying = mossadAudio.isPlaying && mossadAudio.currentSurahNumber === targetMossadSurah;
+      const isThisBuffering = mossadAudio.isBuffering && mossadAudio.currentSurahNumber === targetMossadSurah;
+      const isThisLoaded = mossadAudio.currentSurahNumber === targetMossadSurah;
+      const elapsed = isThisLoaded ? mossadAudio.currentTime : 0;
+      const totalDur = isThisLoaded
+        ? mossadAudio.duration
+        : activeTrack?.duration || 0;
+      const msProgress = totalDur > 0 ? Math.min(100, (elapsed / totalDur) * 100) : 0;
+
+      const sIdx = MOSSAD_AVAILABLE_SURAHS.indexOf(targetMossadSurah);
+      const urduName = SURAH_URDU_MAP[targetMossadSurah]?.urduName;
+
+      return (
+        <div
+          className={`w-full flex flex-col items-center liquid-glass-card border border-white/50 dark:border-white/10 rounded-3xl p-3.5 sm:p-5 shadow-xl relative ${
+            variant === 'full'
+              ? 'max-w-md mx-auto my-auto min-h-0 max-h-[86vh] justify-between gap-2.5 sm:gap-3.5 overflow-y-auto'
+              : 'sticky top-20'
+          }`}
+        >
+          <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
+            <div className="absolute -top-20 -left-20 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-20 -right-20 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
+          </div>
+
+          {/* Mode Toggle: Synced Reciters vs Mossad Audio Collection */}
+          <div className="w-full grid grid-cols-2 gap-1 p-1 rounded-2xl liquid-glass border border-white/40 dark:border-white/10 relative z-20">
+            <button
+              type="button"
+              onClick={() => {
+                hapticSelection();
+                setQuranPlayerTab('synced');
+              }}
+              className="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors cursor-pointer truncate"
+            >
+              {isUrdu ? 'مرتل قراء (آیات)' : 'Synced Reciters'}
+            </button>
+            <button
+              type="button"
+              onClick={() => hapticSelection()}
+              className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white shadow-xs cursor-pointer truncate"
+            >
+              {isUrdu ? 'عبد الرحمن مسعد (۳۶)' : 'Mossad (36 Audio)'}
+            </button>
+          </div>
+
+          {/* Select from Mossad's 36 Available Surahs */}
+          <div className="w-full relative z-10 space-y-2 mt-1">
+            {!isMossadAudioAvailable(surahNumber) && (
+              <p className="text-[11px] text-center text-slate-600 dark:text-slate-300">
+                {isUrdu
+                  ? 'شیخ عبد الرحمن مسعد کی دستیاب ۳۶ سورتوں میں سے منتخب کریں'
+                  : "Browse Sheikh Mossad's 36 standalone audio recitations"}
+              </p>
+            )}
+
+            <select
+              value={targetMossadSurah}
+              onChange={(e) => {
+                const sNum = parseInt(e.target.value, 10);
+                if (!isNaN(sNum) && ABDUL_RAHMAN_MOSSAD_COLLECTION[sNum]) {
+                  setSelectedMossadSurah(sNum);
+                  mossadAudio.playTrack(sNum);
+                }
+              }}
+              className="w-full liquid-glass text-slate-800 dark:text-slate-100 text-xs font-semibold rounded-xl px-3 py-2 border border-emerald-500/30 focus:outline-none focus:border-emerald-500 cursor-pointer"
+            >
+              {MOSSAD_AVAILABLE_SURAHS.map((sNum) => {
+                const entry = ABDUL_RAHMAN_MOSSAD_COLLECTION[sNum];
+                const uName = SURAH_URDU_MAP[sNum]?.urduName;
+                return (
+                  <option key={`dmp-mossad-${sNum}`} value={sNum} className="bg-slate-900 text-white">
+                    {isUrdu
+                      ? `${sNum}. سورۃ ${uName || entry.nameAr}`
+                      : `${sNum}. ${entry.nameEn} (${entry.nameAr})`}
+                  </option>
+                );
+              })}
+            </select>
+
+            {/* Parts selector if multi-part Surah */}
+            {mossadInfo && mossadInfo.tracks.length > 1 && (
+              <div className="flex flex-wrap gap-1.5 justify-center">
+                {mossadInfo.tracks.map((tr) => {
+                  const isSel = activePart === tr.partIndex;
+                  return (
+                    <button
+                      key={`dmp-part-${targetMossadSurah}-${tr.partIndex}`}
+                      type="button"
+                      onClick={() => {
+                        hapticImpact(ImpactStyle.Light);
+                        mossadAudio.playTrack(targetMossadSurah, tr.partIndex);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all cursor-pointer flex items-center gap-1.5 border ${
+                        isSel
+                          ? 'bg-emerald-600 text-white border-emerald-500 shadow-xs'
+                          : 'liquid-glass text-slate-700 dark:text-slate-300 border-white/40 dark:border-white/10 hover:border-emerald-400/50'
+                      }`}
+                    >
+                      <span>
+                        {tr.title === 'Full Surah'
+                          ? isUrdu
+                            ? 'مکمل سورہ'
+                            : 'Full Surah'
+                          : tr.title}
+                      </span>
+                      {tr.duration > 0 && (
+                        <span className="font-mono text-[10px] opacity-80">{formatTime(tr.duration)}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Album Art */}
+          <div className="my-1 relative z-0 flex flex-col items-center">
+            <SacredAlbumArt
+              type="quran"
+              surahNumber={targetMossadSurah}
+              surahNameArabic={mossadInfo?.nameAr}
+              surahNameEnglish={mossadInfo?.nameEn}
+              isPlaying={isThisPlaying}
+              size="lg"
+            />
+          </div>
+
+          {/* Title & Audio-Only Caption (No active Ayah card / No follower binding) */}
+          <div className="w-full text-center relative z-10 space-y-0.5">
+            <h3 className="text-base font-black text-slate-900 dark:text-white truncate">
+              {isUrdu && urduName ? `سورۃ ${urduName}` : mossadInfo?.nameEn}
+            </h3>
+            <p className="text-xs text-emerald-700 dark:text-emerald-300 font-semibold truncate">
+              {isUrdu ? 'عبد الرحمن مسعد' : 'Abdul Rahman Mossad'} ·{' '}
+              {activeTrack?.title === 'Full Surah'
+                ? isUrdu
+                  ? 'مکمل سورہ'
+                  : 'Full Surah'
+                : activeTrack?.title}
+            </p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              {isUrdu ? 'صرف آڈیو تلاوت · آیات سے منسلک نہیں' : 'Audio-only recitation · Not synced to text'}
+            </p>
+          </div>
+
+          {/* Real MP3 Time Scrubber */}
+          <div className="w-full mt-2 space-y-1 relative z-10" dir="ltr">
+            <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 tabular-nums">
+              <span>{formatTime(elapsed)}</span>
+              <span className="font-bold text-emerald-800 dark:text-emerald-400">
+                {isUrdu ? toUrduNumerals(Math.round(msProgress)) : Math.round(msProgress)}%
+              </span>
+              <span>{totalDur > 0 ? formatTime(totalDur) : '--:--'}</span>
+            </div>
+
+            <input
+              type="range"
+              min={0}
+              max={totalDur || 100}
+              step={0.5}
+              value={elapsed}
+              onChange={(e) => {
+                if (isThisLoaded) mossadAudio.seek(parseFloat(e.target.value));
+              }}
+              className="w-full h-2 rounded-full appearance-none cursor-pointer accent-emerald-600 focus:outline-none"
+              style={{
+                background: `linear-gradient(to right, #059669 0%, #10b981 ${msProgress}%, rgba(148, 163, 184, 0.3) ${msProgress}%, rgba(148, 163, 184, 0.3) 100%)`,
+              }}
+              aria-label={isUrdu ? 'آڈیو وقت تلاش کریں' : 'Seek audio time'}
+            />
+          </div>
+
+          {/* Transport Controls */}
+          <div className="w-full flex items-center justify-between gap-2 mt-2 relative z-10" dir="ltr">
+            <button
+              type="button"
+              onClick={() => {
+                hapticImpact(ImpactStyle.Light);
+                mossadAudio.toggleLoop();
+              }}
+              className={`p-2 rounded-xl transition-all cursor-pointer ${
+                mossadAudio.isLooping
+                  ? 'bg-emerald-600 text-white shadow-xs font-bold'
+                  : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+              }`}
+              title={isUrdu ? 'تکرار' : 'Repeat Track'}
+            >
+              <Repeat size={18} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                hapticImpact(ImpactStyle.Light);
+                if (isThisLoaded) mossadAudio.skip(-10);
+              }}
+              className="p-2 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-colors cursor-pointer"
+              title={isUrdu ? '۱۰ سیکنڈ پیچھے' : 'Rewind 10s'}
+            >
+              <RotateCcw size={19} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                hapticImpact(ImpactStyle.Light);
+                if (sIdx > 0) {
+                  const prevS = MOSSAD_AVAILABLE_SURAHS[sIdx - 1];
+                  setSelectedMossadSurah(prevS);
+                  mossadAudio.playTrack(prevS);
+                }
+              }}
+              disabled={sIdx <= 0}
+              className="p-2 text-slate-700 dark:text-slate-300 hover:text-emerald-600 disabled:opacity-30 rounded-xl transition-colors cursor-pointer"
+              title={isUrdu ? 'پچھلی دستیاب سورہ' : 'Previous Surah'}
+            >
+              <SkipBack size={20} fill="currentColor" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                hapticImpact(ImpactStyle.Heavy);
+                mossadAudio.togglePlay(targetMossadSurah, activePart);
+              }}
+              className="w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.45)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              title={isUrdu ? (isThisPlaying ? 'روکیں' : 'چلائیں') : isThisPlaying ? 'Pause' : 'Play'}
+            >
+              {isThisBuffering ? (
+                <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              ) : isThisPlaying ? (
+                <Pause size={24} fill="currentColor" />
+              ) : (
+                <Play size={24} fill="currentColor" className="ml-1" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                hapticImpact(ImpactStyle.Light);
+                if (sIdx < MOSSAD_AVAILABLE_SURAHS.length - 1) {
+                  const nextS = MOSSAD_AVAILABLE_SURAHS[sIdx + 1];
+                  setSelectedMossadSurah(nextS);
+                  mossadAudio.playTrack(nextS);
+                }
+              }}
+              disabled={sIdx >= MOSSAD_AVAILABLE_SURAHS.length - 1}
+              className="p-2 text-slate-700 dark:text-slate-300 hover:text-emerald-600 disabled:opacity-30 rounded-xl transition-colors cursor-pointer"
+              title={isUrdu ? 'اگلی دستیاب سورہ' : 'Next Surah'}
+            >
+              <SkipForward size={20} fill="currentColor" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                hapticImpact(ImpactStyle.Light);
+                if (isThisLoaded) mossadAudio.skip(10);
+              }}
+              className="p-2 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-colors cursor-pointer"
+              title={isUrdu ? '۱۰ سیکنڈ آگے' : 'Forward 10s'}
+            >
+              <RotateCw size={19} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                hapticImpact(ImpactStyle.Light);
+                mossadAudio.cycleSpeed();
+              }}
+              className="px-2 py-1 text-xs font-mono font-bold rounded-xl liquid-glass border border-white/40 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-emerald-600 cursor-pointer"
+              title={isUrdu ? 'رفتار' : 'Playback Speed'}
+            >
+              {mossadAudio.playbackSpeed}x
+            </button>
+          </div>
+
+          {/* Footer: Volume & Return to Text */}
+          <div className="w-full flex items-center justify-between gap-2 mt-3 pt-3 border-t border-slate-200/50 dark:border-slate-700/50 text-xs relative z-10">
+            <div className="flex items-center gap-1.5 text-slate-500" dir="ltr">
+              <button
+                type="button"
+                onClick={() => {
+                  hapticImpact(ImpactStyle.Light);
+                  mossadAudio.toggleMute();
+                }}
+                className="p-1 hover:text-emerald-600 transition-colors cursor-pointer"
+                title={isUrdu ? (mossadAudio.isMuted ? 'آواز کھولیں' : 'آواز بند کریں') : mossadAudio.isMuted ? 'Unmute' : 'Mute'}
+              >
+                {mossadAudio.isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              </button>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={mossadAudio.isMuted ? 0 : mossadAudio.volume}
+                onChange={(e) => mossadAudio.setVolume(parseFloat(e.target.value))}
+                style={{
+                  background: `linear-gradient(to right, #059669 0%, #10b981 ${(mossadAudio.isMuted ? 0 : mossadAudio.volume) * 100}%, rgba(148, 163, 184, 0.3) ${(mossadAudio.isMuted ? 0 : mossadAudio.volume) * 100}%, rgba(148, 163, 184, 0.3) 100%)`,
+                }}
+                className="w-16 sm:w-20 h-1.5 rounded-full appearance-none cursor-pointer accent-emerald-600 focus:outline-none"
+                aria-label={isUrdu ? 'آواز کی سطح' : 'Volume'}
+              />
+            </div>
+
+            {onSwitchToTextView && (
+              <button
+                type="button"
+                onClick={onSwitchToTextView}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold liquid-glass border border-white/40 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-emerald-600 cursor-pointer shadow-2xs"
+              >
+                <BookOpen size={14} />
+                <span>{isUrdu ? 'متن دیکھیں' : 'Read Ayahs'}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // -------------------------------------------------------------
+    // TAB 1: AYAH-SYNCED QURAN RECITERS
+    // -------------------------------------------------------------
     const isThisSurahInStore = quranAudio.surahId === surahNumber && quranAudio.playlist.length > 0;
     const isPlaying = isThisSurahInStore && quranAudio.isPlaying;
     const isBuffering = isThisSurahInStore && quranAudio.isBuffering;
     const currentAyahIndex = isThisSurahInStore ? quranAudio.currentIndex : 0;
     const activeAyah = ayahs[currentAyahIndex] || (isThisSurahInStore && quranAudio.playlist[currentAyahIndex]);
-    const currentAyahNumber = activeAyah?.numberInSurah || (currentAyahIndex + 1);
+    const currentAyahNumber = activeAyah?.numberInSurah || currentAyahIndex + 1;
 
     const activeReciter = QURAN_RECITERS[reciter] || QURAN_RECITERS['ar.alafasy'];
 
@@ -114,11 +473,6 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
       if (isPlaying) {
         quranAudio.pause();
       } else {
-        // If Mossad is active but this surah has not been recorded by him, notify user first!
-        if (reciter === 'ar.mossad' && !isMossadAudioAvailable(surahNumber) && !isThisSurahInStore) {
-          setShowMossadModal(true);
-          return;
-        }
         if ((!isThisSurahInStore || quranAudio.playlist.length === 0) && ayahs.length > 0) {
           quranAudio.setPlaylist(surahNumber, ayahs as any, currentAyahIndex);
         } else {
@@ -156,19 +510,41 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
     const progressPercent = Math.min(100, Math.round(((currentAyahIndex + 1) / totalAyahs) * 100));
 
     return (
-      <div 
+      <div
         className={`w-full flex flex-col items-center liquid-glass-card border border-white/50 dark:border-white/10 rounded-3xl p-3.5 sm:p-5 shadow-xl relative ${
-          variant === 'full' ? 'max-w-md mx-auto my-auto min-h-0 max-h-[86vh] justify-between gap-2.5 sm:gap-3.5 overflow-y-auto' : 'sticky top-20'
+          variant === 'full'
+            ? 'max-w-md mx-auto my-auto min-h-0 max-h-[86vh] justify-between gap-2.5 sm:gap-3.5 overflow-y-auto'
+            : 'sticky top-20'
         }`}
       >
-        {/* Soft Ambient Radial Backdrop with isolated overflow clipping */}
         <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
           <div className="absolute -top-20 -left-20 w-48 h-48 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-20 -right-20 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
         </div>
 
-        {/* Top Bar: Mode Switcher & Reciter Selector */}
-        <div className={`w-full flex items-center justify-between gap-2 mb-3 relative ${showReciterPicker ? 'z-50' : 'z-20'}`}>
+        {/* Mode Toggle: Synced Reciters vs Mossad Audio Collection */}
+        <div className="w-full grid grid-cols-2 gap-1 p-1 rounded-2xl liquid-glass border border-white/40 dark:border-white/10 relative z-20 mb-2">
+          <button
+            type="button"
+            onClick={() => hapticSelection()}
+            className="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-600 text-white shadow-xs cursor-pointer truncate"
+          >
+            {isUrdu ? 'مرتل قراء (آیات)' : 'Synced Reciters'}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              hapticSelection();
+              setQuranPlayerTab('mossad');
+            }}
+            className="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors cursor-pointer truncate"
+          >
+            {isUrdu ? 'عبد الرحمن مسعد (۳۶)' : 'Mossad (36 Audio)'}
+          </button>
+        </div>
+
+        {/* Top Bar: Synced Player Title & Reciter Selector */}
+        <div className={`w-full flex items-center justify-between gap-2 mb-2 relative ${showReciterPicker ? 'z-50' : 'z-20'}`}>
           <div className="flex items-center gap-2">
             {isPlaying ? (
               <div className="flex items-end gap-0.5 h-3.5 w-3.5" aria-hidden="true">
@@ -180,7 +556,7 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
               <span className="w-2 h-2 rounded-full bg-slate-400/60 dark:bg-slate-500/60" />
             )}
             <span className="text-[11px] font-bold tracking-wider text-slate-700 dark:text-slate-300 uppercase">
-              {isUrdu ? 'آڈیو پلیئر' : 'Sacred Player'}
+              {isUrdu ? 'آیات کے ساتھ تلاوت' : 'Synced Player'}
             </span>
           </div>
 
@@ -194,24 +570,34 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
               className="flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-full liquid-glass border border-white/40 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-300 transition-all cursor-pointer shadow-2xs"
             >
               <Headphones size={13} className="text-emerald-600 dark:text-emerald-400" />
-              <span className="truncate max-w-[110px]">{activeReciter.name.split(' ')[0]}</span>
+              <span className="truncate max-w-[110px]">
+                {isUrdu ? activeReciter.arabicName : activeReciter.name.split(' ')[0]}
+              </span>
               <ChevronDown size={12} />
             </button>
 
-            {/* Reciter Picker Dropdown with Backdrop */}
             {showReciterPicker && (
               <>
-                <div 
-                  className="fixed inset-0 z-40" 
-                  onClick={() => setShowReciterPicker(false)} 
-                />
-                <div className="absolute right-0 top-full mt-2 w-72 max-h-80 overflow-y-auto p-2 rounded-2xl border border-white/70 dark:border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 animate-in fade-in zoom-in-95 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl">
+                <div className="fixed inset-0 z-40" onClick={() => setShowReciterPicker(false)} />
+                <div
+                  dir={isUrdu ? 'rtl' : 'ltr'}
+                  className={`absolute ${isUrdu ? 'left-0' : 'right-0'} top-full mt-2 w-72 max-h-80 overflow-y-auto p-2 rounded-2xl border border-white/70 dark:border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-50 animate-in fade-in zoom-in-95 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl`}
+                >
                   <div className="px-2.5 py-1 text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    Select Reciter / قاری
+                    {isUrdu ? 'قاری منتخب کریں' : 'Select Reciter'}
                   </div>
                   {(Object.values(QURAN_RECITERS) as ReciterProfile[]).map((r) => {
-                    const isMossad = r.id === 'ar.mossad';
-                    const isAvailableForThis = isMossad ? isMossadAudioAvailable(surahNumber) : true;
+                    const reciterDisplayName = isUrdu ? r.arabicName : r.name;
+                    const reciterUrduStyle =
+                      r.id === 'ar.alafasy'
+                        ? 'کویت • صاف اور خوش الحان'
+                        : r.id === 'ar.abdulbasitmurattal'
+                        ? 'مصر • مستند و معروف قاری'
+                        : r.id === 'ar.abdurrahmaansudais'
+                        ? 'مکہ مکرمہ • پُروقار تلاوت'
+                        : r.id === 'ar.minshawi'
+                        ? 'مصر • رقت انگیز و روح پرور'
+                        : r.style;
 
                     return (
                       <button
@@ -219,38 +605,22 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
                         type="button"
                         onClick={() => {
                           hapticSelection();
-                          if (isMossad && !isAvailableForThis) {
-                            setShowReciterPicker(false);
-                            setShowMossadModal(true);
-                            return;
-                          }
                           setReciter(r.id);
                           setShowReciterPicker(false);
                         }}
-                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer my-0.5 ${
-                          reciter === r.id
+                        className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl ${isUrdu ? 'text-right' : 'text-left'} text-xs transition-colors cursor-pointer my-0.5 ${
+                          activeReciter.id === r.id
                             ? 'bg-emerald-600 text-white font-bold shadow-xs'
                             : 'text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-slate-800'
                         }`}
                       >
-                        <div className="min-w-0 pr-2">
-                          <div className="truncate font-semibold flex items-center gap-1.5">
-                            <span>{r.name}</span>
-                            {isMossad && (
-                              <span className={`text-[9px] px-1.5 py-0.2 rounded-full font-bold ${
-                                isAvailableForThis 
-                                  ? 'bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 border border-emerald-400/40' 
-                                  : 'bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-400/40'
-                              }`}>
-                                {isAvailableForThis ? 'Available' : '36 Surahs'}
-                              </span>
-                            )}
-                          </div>
-                          <div className={`text-[10px] truncate ${reciter === r.id ? 'text-white/80' : 'text-slate-400'}`}>
-                            {isMossad && !isAvailableForThis ? (isUrdu ? 'اس سورہ کے لیے ریکارڈ نہیں ہوا' : 'Not recorded for this Surah') : r.style}
+                        <div className="min-w-0 pe-2">
+                          <div className="truncate font-semibold">{reciterDisplayName}</div>
+                          <div className={`text-[10px] truncate ${activeReciter.id === r.id ? 'text-white/80' : 'text-slate-400'}`}>
+                            {isUrdu ? reciterUrduStyle : r.style}
                           </div>
                         </div>
-                        {reciter === r.id && <Check size={14} className="shrink-0" />}
+                        {activeReciter.id === r.id && <Check size={14} className="shrink-0" />}
                       </button>
                     );
                   })}
@@ -260,113 +630,7 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
           </div>
         </div>
 
-        {/* Sheikh Abdul Rahman Mossad Custom Collection Banner & Part Selector */}
-        {reciter === 'ar.mossad' && (
-          <div className="w-full relative z-10 mb-2">
-            {!isMossadAudioAvailable(surahNumber) ? (
-              <div className="px-3 py-1.5 rounded-xl bg-amber-500/10 dark:bg-amber-400/10 border border-amber-500/25 flex items-center justify-between text-xs">
-                <span className="text-[11px] text-amber-800 dark:text-amber-200 truncate font-medium">
-                  {isUrdu ? 'اس سورہ کی تلاوت دستیاب نہیں (36 سورتیں)' : 'Not recorded by Mossad (36 available)'}
-                </span>
-                <div className="flex items-center gap-2 shrink-0 ml-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      hapticImpact(ImpactStyle.Light);
-                      setReciter('ar.alafasy');
-                    }}
-                    className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
-                  >
-                    {isUrdu ? 'العفاسی' : 'Use Alafasy'}
-                  </button>
-                  <span className="text-amber-500/40">•</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      hapticSelection();
-                      setShowMossadModal(true);
-                    }}
-                    className="text-[11px] text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
-                  >
-                    {isUrdu ? 'دیکھیں' : 'Browse'}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              (() => {
-                const mossadSurah = ABDUL_RAHMAN_MOSSAD_COLLECTION[surahNumber];
-                if (!mossadSurah) return null;
-                const activePart = mossadSelectedParts[surahNumber] || 1;
-                const formatSecs = (secs: number) => {
-                  if (!secs || isNaN(secs) || secs <= 0) return '';
-                  const m = Math.floor(secs / 60);
-                  const s = Math.floor(secs % 60);
-                  return `${m}:${s.toString().padStart(2, '0')}`;
-                };
-
-                if (mossadSurah.tracks.length > 1) {
-                  return (
-                    <div className="p-2.5 rounded-2xl liquid-glass border border-emerald-500/30 space-y-1.5">
-                      <div className="flex items-center justify-between px-1 text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
-                        <span>{isUrdu ? 'تلاوت کے حصے' : 'Recordings & Parts'}</span>
-                        <span className="font-mono text-[10px]">{mossadSurah.tracks.length} {isUrdu ? 'حصے' : 'Parts'}</span>
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {mossadSurah.tracks.map((tr) => {
-                          const isSel = activePart === tr.partIndex;
-                          return (
-                            <button
-                              key={tr.partIndex}
-                              type="button"
-                              onClick={() => {
-                                hapticImpact(ImpactStyle.Light);
-                                setMossadPart(surahNumber, tr.partIndex);
-                                if (isPlaying) {
-                                  quranAudio.pause();
-                                  setTimeout(() => quranAudio.play(), 60);
-                                }
-                              }}
-                              className={`px-3 py-1.5 rounded-xl text-left text-xs transition-all cursor-pointer flex items-center gap-2 border ${
-                                isSel
-                                  ? 'bg-emerald-600 text-white font-bold border-emerald-500 shadow-xs'
-                                  : 'liquid-glass text-slate-700 dark:text-slate-300 border-white/40 dark:border-white/10 hover:border-emerald-400/50'
-                              }`}
-                            >
-                              <span className="truncate text-[11px] font-semibold">
-                                {tr.title && tr.title !== 'Full Surah' && !tr.title.startsWith('Part')
-                                  ? tr.title
-                                  : (isUrdu ? `حصہ ${toUrduNumerals(tr.partIndex)}` : `Part ${tr.partIndex}`)}
-                              </span>
-                              <span className={`text-[10px] font-mono ${isSel ? 'text-emerald-100' : 'text-slate-400'}`}>
-                                {formatSecs(tr.duration)}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  );
-                } else {
-                  return (
-                    <div className="px-3 py-1.5 rounded-xl liquid-glass border border-emerald-500/30 flex items-center justify-between text-xs text-emerald-800 dark:text-emerald-300">
-                      <span className="font-semibold text-[11px] flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        {mossadSurah.tracks[0]?.isPartial
-                          ? (mossadSurah.tracks[0]?.title || (isUrdu ? 'منتخب آیات کی تلاوت' : 'Selected Ayahs Recitation'))
-                          : (isUrdu ? 'مکمل سورہ کی تلاوت' : 'Full Surah Continuous Recitation')}
-                      </span>
-                      <span className="font-mono text-[11px] opacity-80">
-                        {formatSecs(mossadSurah.tracks[0]?.duration)}
-                      </span>
-                    </div>
-                  );
-                }
-              })()
-            )}
-          </div>
-        )}
-
-        {/* Central Album Artwork (Unique per Surah) */}
+        {/* Central Album Artwork */}
         <div className="my-2 relative z-0 flex flex-col items-center">
           <SacredAlbumArt
             type="quran"
@@ -382,10 +646,10 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
 
         {/* Live Active Ayah Snippet Card */}
         {activeAyah && (
-          <div 
+          <div
             onClick={onScrollToActiveAyah}
             className="w-full mt-3 p-3 rounded-2xl liquid-glass border border-emerald-500/30 text-center relative z-10 cursor-pointer group hover:border-emerald-500/60 transition-all shadow-xs"
-            title="Click to jump to this Ayah in reading text"
+            title={isUrdu ? 'متن میں اس آیت پر جانے کے لیے کلک کریں' : 'Click to jump to this Ayah in reading text'}
           >
             <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 mb-1">
               <span className="font-mono font-bold text-emerald-800 dark:text-emerald-400">
@@ -396,8 +660,8 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
                 <span>{isUrdu ? 'متن دیکھیں' : 'Jump to Text'}</span>
               </span>
             </div>
-            <p 
-              dir="rtl" 
+            <p
+              dir="rtl"
               className="font-arabic text-sm sm:text-base text-slate-800 dark:text-slate-200 line-clamp-2 leading-relaxed"
             >
               {activeAyah.text}
@@ -409,11 +673,11 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
         <div className="w-full mt-4 space-y-1.5 relative z-10">
           <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
             <span>{isUrdu ? `${toUrduNumerals(currentAyahNumber)} / ${toUrduNumerals(totalAyahs)}` : `Ayah ${currentAyahNumber}`}</span>
-            <span className="font-bold text-emerald-800 dark:text-emerald-400">{progressPercent}%</span>
+            <span className="font-bold text-emerald-800 dark:text-emerald-400">{isUrdu ? toUrduNumerals(progressPercent) : progressPercent}%</span>
             <span>{isUrdu ? `${toUrduNumerals(totalAyahs)} آیات` : `${totalAyahs} Ayahs`}</span>
           </div>
 
-          <div className="relative group/scrub flex items-center py-1">
+          <div className="relative group/scrub flex items-center py-1" dir="ltr">
             <input
               type="range"
               min={1}
@@ -429,16 +693,15 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
               }}
               className="w-full h-2 rounded-full appearance-none cursor-pointer accent-emerald-600 focus:outline-none"
               style={{
-                background: `linear-gradient(to right, #059669 0%, #10b981 ${progressPercent}%, rgba(148, 163, 184, 0.3) ${progressPercent}%, rgba(148, 163, 184, 0.3) 100%)`
+                background: `linear-gradient(to right, #059669 0%, #10b981 ${progressPercent}%, rgba(148, 163, 184, 0.3) ${progressPercent}%, rgba(148, 163, 184, 0.3) 100%)`,
               }}
-              aria-label="Seek Ayah"
+              aria-label={isUrdu ? 'آیت منتخب کریں' : 'Seek Ayah'}
             />
           </div>
         </div>
 
         {/* Main Controls Row */}
-        <div className="w-full flex items-center justify-between gap-2 mt-4 relative z-10">
-          {/* Loop Ayah Toggle */}
+        <div className="w-full flex items-center justify-between gap-2 mt-4 relative z-10" dir="ltr">
           <button
             type="button"
             onClick={() => {
@@ -450,28 +713,34 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
                 ? 'bg-emerald-600 text-white shadow-xs font-bold'
                 : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
             }`}
-            title={quranAudio.isLoopingAyah ? 'Repeat Ayah: ON' : 'Repeat Ayah: OFF'}
+            title={
+              isUrdu
+                ? quranAudio.isLoopingAyah
+                  ? 'آیت کا تکرار: فعال'
+                  : 'آیت کا تکرار: بند'
+                : quranAudio.isLoopingAyah
+                ? 'Repeat Ayah: ON'
+                : 'Repeat Ayah: OFF'
+            }
           >
             <Repeat size={18} />
           </button>
 
-          {/* Prev Ayah */}
           <button
             type="button"
             onClick={handlePrev}
             disabled={currentAyahIndex <= 0}
             className="p-2.5 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-30 rounded-xl transition-colors cursor-pointer"
-            title="Previous Ayah"
+            title={isUrdu ? 'پچھلی آیت' : 'Previous Ayah'}
           >
             <SkipBack size={22} fill="currentColor" />
           </button>
 
-          {/* Grand Play / Pause Button */}
           <button
             type="button"
             onClick={handlePlayPause}
             className="w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.45)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
-            title={isPlaying ? 'Pause' : 'Play'}
+            title={isUrdu ? (isPlaying ? 'روکیں' : 'چلائیں') : isPlaying ? 'Pause' : 'Play'}
           >
             {isBuffering ? (
               <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -482,23 +751,21 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
             )}
           </button>
 
-          {/* Next Ayah */}
           <button
             type="button"
             onClick={handleNext}
             disabled={currentAyahIndex >= totalAyahs - 1}
             className="p-2.5 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-30 rounded-xl transition-colors cursor-pointer"
-            title="Next Ayah"
+            title={isUrdu ? 'اگلی آیت' : 'Next Ayah'}
           >
             <SkipForward size={22} fill="currentColor" />
           </button>
 
-          {/* Playback Speed Cycler */}
           <button
             type="button"
             onClick={handleSpeedChange}
             className="px-2 py-1 text-xs font-mono font-bold rounded-xl liquid-glass border border-white/40 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
-            title="Playback Speed"
+            title={isUrdu ? 'تلاوت کی رفتار' : 'Playback Speed'}
           >
             {globalAudioSpeed || 1.0}x
           </button>
@@ -533,25 +800,6 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
             </button>
           )}
         </div>
-
-        {/* Abdul Rahman Mossad Reciter Change Notification Modal */}
-        <MossadUnavailableModal
-          isOpen={showMossadModal}
-          onClose={() => setShowMossadModal(false)}
-          targetSurahNumber={surahNumber}
-          targetSurahName={surahNameEnglish}
-          onSwitchToAlafasy={() => {
-            setReciter('ar.alafasy');
-          }}
-          onSelectMossadSurah={(sNum) => {
-            setReciter('ar.mossad');
-            if (props.onSelectSurah) {
-              props.onSelectSurah(sNum);
-            } else {
-              window.dispatchEvent(new CustomEvent('open-surah', { detail: { surahId: sNum } }));
-            }
-          }}
-        />
       </div>
     );
   }
@@ -563,7 +811,7 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
   const isThisItemActive = isSameTrack(mafatihAudio.currentTrack, {
     id: item.id,
     title: item.title,
-    audioUrl: item.audioUrl || ''
+    audioUrl: item.audioUrl || '',
   });
   const isPlaying = isThisItemActive && mafatihAudio.isPlaying;
   const isBuffering = isThisItemActive && mafatihAudio.isBuffering;
@@ -578,16 +826,8 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
       id: item.id,
       title: item.title,
       category: (item.categoryChain || []).join(' › ') || item.mainCategory,
-      audioUrl: effectiveAudioUrl
+      audioUrl: effectiveAudioUrl,
     });
-  };
-
-  const formatTime = (secs: number) => {
-    if (isNaN(secs) || secs <= 0) return '00:00';
-    const m = Math.floor(secs / 60);
-    const s = Math.floor(secs % 60);
-    const str = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-    return isUrdu ? toUrduNumerals(str) : str;
   };
 
   const progressPercent = activeDuration > 0 ? Math.min(100, (activeCurrentTime / activeDuration) * 100) : 0;
@@ -596,18 +836,16 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
   const arTitle = getMafatihArabicTitle(item.id, item.title, item.mainCategory);
 
   return (
-    <div 
+    <div
       className={`w-full flex flex-col items-center liquid-glass-card border border-white/50 dark:border-white/10 rounded-3xl p-4 sm:p-6 shadow-xl relative ${
         variant === 'full' ? 'max-w-md mx-auto my-auto min-h-[500px] justify-around' : 'sticky top-20'
       }`}
     >
-      {/* Soft Ambient Radial Backdrop with isolated overflow clipping */}
       <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none">
         <div className="absolute -top-20 -left-20 w-48 h-48 bg-teal-500/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-20 -right-20 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
       </div>
 
-      {/* Top Bar: Sacred Badge & Quality Indicator */}
       <div className="w-full flex items-center justify-between gap-2 mb-4 relative z-10">
         <div className="flex items-center gap-2">
           {isPlaying ? (
@@ -625,11 +863,10 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
         </div>
 
         <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 tracking-wider uppercase font-semibold">
-          {item.audioUrl ? 'HD Audio' : 'Text Only'}
+          {item.audioUrl ? (isUrdu ? 'ایچ ڈی آڈیو' : 'HD Audio') : isUrdu ? 'صرف متن' : 'Text Only'}
         </span>
       </div>
 
-      {/* Central Album Artwork (Unique per Dua/Ziyarat/Munajat) */}
       <div className="my-2 relative z-0 flex flex-col items-center">
         <SacredAlbumArt
           type="mafatih"
@@ -638,15 +875,12 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
           arabicTitle={arTitle}
           category={item.mainCategory}
           isPlaying={isPlaying}
-          size={variant === 'full' ? 'lg' : 'lg'}
+          size="lg"
         />
       </div>
 
-      {/* Item Title & Attribution */}
       <div className="w-full text-center mt-3 relative z-10">
-        <h2 className="text-base sm:text-lg font-black text-slate-950 dark:text-white truncate">
-          {displayTitle}
-        </h2>
+        <h2 className="text-base sm:text-lg font-black text-slate-950 dark:text-white truncate">{displayTitle}</h2>
         {arTitle && (
           <p dir="rtl" className="font-arabic text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-300 mt-0.5 truncate drop-shadow-xs">
             {arTitle}
@@ -657,11 +891,12 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
         </p>
       </div>
 
-      {/* Audio Time & Fluid Range Scrubber */}
-      <div className="w-full mt-4 space-y-1 relative z-10">
+      <div className="w-full mt-4 space-y-1 relative z-10" dir="ltr">
         <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
           <span>{formatTime(activeCurrentTime)}</span>
-          <span className="text-emerald-800 dark:text-emerald-400 font-bold">{Math.round(progressPercent)}%</span>
+          <span className="text-emerald-800 dark:text-emerald-400 font-bold">
+            {isUrdu ? toUrduNumerals(Math.round(progressPercent)) : Math.round(progressPercent)}%
+          </span>
           <span>{activeDuration > 0 ? formatTime(activeDuration) : '--:--'}</span>
         </div>
 
@@ -679,15 +914,13 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
           }}
           className="w-full h-2 rounded-full appearance-none cursor-pointer accent-emerald-600 focus:outline-none"
           style={{
-            background: `linear-gradient(to right, #059669 0%, #10b981 ${progressPercent}%, rgba(148, 163, 184, 0.3) ${progressPercent}%, rgba(148, 163, 184, 0.3) 100%)`
+            background: `linear-gradient(to right, #059669 0%, #10b981 ${progressPercent}%, rgba(148, 163, 184, 0.3) ${progressPercent}%, rgba(148, 163, 184, 0.3) 100%)`,
           }}
-          aria-label="Seek audio"
+          aria-label={isUrdu ? 'آڈیو تلاش کریں' : 'Seek audio'}
         />
       </div>
 
-      {/* Transport Controls */}
-      <div className="w-full flex items-center justify-between gap-2 mt-4 relative z-10">
-        {/* Loop Toggle */}
+      <div className="w-full flex items-center justify-between gap-2 mt-4 relative z-10" dir="ltr">
         <button
           type="button"
           onClick={() => {
@@ -699,12 +932,19 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
               ? 'bg-emerald-600 text-white shadow-xs font-bold'
               : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
           }`}
-          title={mafatihAudio.isLooping ? 'Loop Track: ON' : 'Loop Track: OFF'}
+          title={
+            isUrdu
+              ? mafatihAudio.isLooping
+                ? 'تکرار: فعال'
+                : 'تکرار: بند'
+              : mafatihAudio.isLooping
+              ? 'Loop Track: ON'
+              : 'Loop Track: OFF'
+          }
         >
           <Repeat size={18} />
         </button>
 
-        {/* Skip -10s */}
         <button
           type="button"
           onClick={() => {
@@ -712,17 +952,16 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
             if (isThisItemActive) mafatihAudio.skip(-10);
           }}
           className="p-2.5 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-colors cursor-pointer"
-          title="Rewind 10 seconds"
+          title={isUrdu ? '۱۰ سیکنڈ پیچھے' : 'Rewind 10 seconds'}
         >
           <RotateCcw size={20} />
         </button>
 
-        {/* Grand Play / Pause Button */}
         <button
           type="button"
           onClick={handleTogglePlay}
           className="w-14 h-14 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.45)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
-          title={isPlaying ? 'Pause' : 'Play'}
+          title={isUrdu ? (isPlaying ? 'روکیں' : 'چلائیں') : isPlaying ? 'Pause' : 'Play'}
         >
           {isBuffering ? (
             <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -733,7 +972,6 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
           )}
         </button>
 
-        {/* Skip +10s */}
         <button
           type="button"
           onClick={() => {
@@ -741,12 +979,11 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
             if (isThisItemActive) mafatihAudio.skip(10);
           }}
           className="p-2.5 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 rounded-xl transition-colors cursor-pointer"
-          title="Forward 10 seconds"
+          title={isUrdu ? '۱۰ سیکنڈ آگے' : 'Forward 10 seconds'}
         >
           <RotateCw size={20} />
         </button>
 
-        {/* Playback Speed Cycler */}
         <button
           type="button"
           onClick={() => {
@@ -754,15 +991,14 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
             mafatihAudio.cycleSpeed();
           }}
           className="px-2 py-1 text-xs font-mono font-bold rounded-xl liquid-glass border border-white/40 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors cursor-pointer"
-          title="Playback Speed"
+          title={isUrdu ? 'آواز کی رفتار' : 'Playback Speed'}
         >
           {mafatihAudio.playbackSpeed}x
         </button>
       </div>
 
-      {/* Footer Controls: Volume & View Switch */}
       <div className="w-full flex items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-200/50 dark:border-slate-700/50 text-xs relative z-10">
-        <div className="flex items-center gap-1.5 text-slate-500">
+        <div className="flex items-center gap-1.5 text-slate-500" dir="ltr">
           <button
             type="button"
             onClick={() => {
@@ -770,7 +1006,7 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
               mafatihAudio.toggleMute();
             }}
             className="p-1 hover:text-emerald-600 transition-colors cursor-pointer"
-            title={mafatihAudio.isMuted ? 'Unmute' : 'Mute'}
+            title={isUrdu ? (mafatihAudio.isMuted ? 'آواز کھولیں' : 'آواز بند کریں') : mafatihAudio.isMuted ? 'Unmute' : 'Mute'}
           >
             {mafatihAudio.isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
           </button>
@@ -782,10 +1018,10 @@ export const DedicatedMusicPlayer: React.FC<DedicatedMusicPlayerProps> = (props)
             value={mafatihAudio.isMuted ? 0 : mafatihAudio.volume}
             onChange={(e) => mafatihAudio.setVolume(parseFloat(e.target.value))}
             style={{
-              background: `linear-gradient(to right, #059669 0%, #10b981 ${(mafatihAudio.isMuted ? 0 : mafatihAudio.volume) * 100}%, rgba(148, 163, 184, 0.3) ${(mafatihAudio.isMuted ? 0 : mafatihAudio.volume) * 100}%, rgba(148, 163, 184, 0.3) 100%)`
+              background: `linear-gradient(to right, #059669 0%, #10b981 ${(mafatihAudio.isMuted ? 0 : mafatihAudio.volume) * 100}%, rgba(148, 163, 184, 0.3) ${(mafatihAudio.isMuted ? 0 : mafatihAudio.volume) * 100}%, rgba(148, 163, 184, 0.3) 100%)`,
             }}
             className="w-16 sm:w-20 h-1.5 rounded-full appearance-none cursor-pointer accent-emerald-600 focus:outline-none"
-            aria-label="Volume"
+            aria-label={isUrdu ? 'آواز کی سطح' : 'Volume'}
           />
         </div>
 

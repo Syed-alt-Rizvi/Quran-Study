@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home, WifiOff } from 'lucide-react';
+import { useSettingsStore } from '../store';
 
 interface Props {
   children: ReactNode;
@@ -80,18 +81,28 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       const isChunk = this.state.isChunkError;
+      const isUrdu = useSettingsStore.getState().appLanguage === 'ur';
       return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 select-none text-center">
+        <div
+          dir={isUrdu ? 'rtl' : 'ltr'}
+          className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 select-none text-center"
+        >
           <div className="w-16 h-16 rounded-full bg-emerald-900/40 border border-emerald-500/40 flex items-center justify-center mb-6 text-emerald-400">
             {isChunk ? <WifiOff size={32} /> : <AlertTriangle size={32} />}
           </div>
           <h1 className="text-2xl font-bold text-slate-100 mb-2">
-            {isChunk ? 'Connection Reconnecting' : 'Something went wrong'}
+            {isChunk
+              ? (isUrdu ? 'رابطہ بحال کیا جا رہا ہے' : 'Connection Reconnecting')
+              : (isUrdu ? 'کچھ خرابی پیش آ گئی' : 'Something went wrong')}
           </h1>
           <p className="text-sm text-slate-400 max-w-sm mb-6">
             {isChunk
-              ? 'A fresh update or temporary network reconnection interrupted component loading. Tap reload to fetch the latest version.'
-              : 'The application encountered an unexpected issue while rendering. You can reload or return to the main screen.'}
+              ? (isUrdu
+                  ? 'نئی اپ ڈیٹ یا انٹرنیٹ میں عارضی تعطل کی وجہ سے صفحہ لوڈ نہیں ہو سکا۔ دوبارہ لوڈ کریں۔'
+                  : 'A fresh update or temporary network reconnection interrupted component loading. Tap reload to fetch the latest version.')
+              : (isUrdu
+                  ? 'ایپ چلاتے وقت غیر متوقع مسئلہ پیش آیا۔ آپ ایپ کو دوبارہ لوڈ کر سکتے ہیں یا ہوم اسکرین پر جا سکتے ہیں۔'
+                  : 'The application encountered an unexpected issue while rendering. You can reload or return to the main screen.')}
           </p>
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full max-w-xs">
             <button
@@ -99,14 +110,14 @@ export class ErrorBoundary extends Component<Props, State> {
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition-colors cursor-pointer"
             >
               <RefreshCw size={16} />
-              <span>{isChunk ? 'Refresh App' : 'Reload App'}</span>
+              <span>{isChunk ? (isUrdu ? 'ایپ تازہ کریں' : 'Refresh App') : (isUrdu ? 'دوبارہ لوڈ کریں' : 'Reload App')}</span>
             </button>
             <button
               onClick={this.handleReset}
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors cursor-pointer"
             >
               <Home size={16} />
-              <span>Reset to Home</span>
+              <span>{isUrdu ? 'ہوم اسکرین پر جائیں' : 'Reset to Home'}</span>
             </button>
           </div>
         </div>

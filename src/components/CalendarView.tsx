@@ -32,6 +32,7 @@ interface CalendarDayCellProps {
   day: CalendarDay;
   isToday: boolean;
   isCurrentMonth: boolean;
+  isUrdu: boolean;
   onSelect: (day: CalendarDay) => void;
 }
 
@@ -39,6 +40,7 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
   day,
   isToday,
   isCurrentMonth,
+  isUrdu,
   onSelect
 }: CalendarDayCellProps) {
   const hasEvents = day.events.length > 0;
@@ -50,7 +52,7 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
   return (
     <button
       onClick={() => onSelect(day)}
-      className={`min-h-[58px] xs:min-h-[68px] sm:min-h-[86px] p-1 sm:p-2 flex flex-col justify-between text-left transition-all relative group gpu-layer border border-white/40 dark:border-white/10 ${
+      className={`min-h-[58px] xs:min-h-[68px] sm:min-h-[86px] p-1 sm:p-2 flex flex-col justify-between ${isUrdu ? 'text-right' : 'text-left'} transition-all relative group gpu-layer border border-white/40 dark:border-white/10 ${
         isCurrentMonth
           ? 'bg-white/50 dark:bg-slate-900/60 hover:bg-emerald-500/20 dark:hover:bg-emerald-500/25 hover:border-emerald-500/60'
           : 'bg-white/15 dark:bg-slate-950/30 text-slate-400 dark:text-slate-600'
@@ -68,7 +70,7 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
           {day.gregorianDay}
         </span>
 
-        {/* Hijri Day Indicator in Arabic numerals / styled */}
+        {/* Hijri Day Indicator */}
         <span className="text-xs sm:text-sm font-arabic font-black text-amber-700 dark:text-amber-400">
           {day.hijri.day}
         </span>
@@ -101,12 +103,12 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
                       : 'bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white'
                   }`}
                 >
-                  {ev.name}
+                  {isUrdu ? (ev.arabicName || ev.name) : ev.name}
                 </div>
               ))}
               {day.events.length > 2 && (
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 font-extrabold">
-                  +{day.events.length - 2} more
+                  {isUrdu ? `+${day.events.length - 2} مزید` : `+${day.events.length - 2} more`}
                 </span>
               )}
             </div>
@@ -118,7 +120,7 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
       <div className="text-[10px] text-slate-500 dark:text-slate-400 font-bold truncate w-full">
         {day.hijri.day === 1 ? (
           <span className="font-black text-emerald-700 dark:text-emerald-300">
-            1 {day.hijri.monthNameEn.split(' ')[0]}
+            1 {isUrdu ? day.hijri.monthNameUr.split(' ')[0] : day.hijri.monthNameEn.split(' ')[0]}
           </span>
         ) : null}
       </div>
@@ -193,20 +195,37 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
     return getUpcomingEvents(60, hijriOffset);
   }, [hijriOffset]);
 
+  const getEventTypeLabel = (type: string) => {
+    if (!isUrdu) {
+      if (type === 'urs') return 'Urs / Shahadat';
+      return type;
+    }
+    switch (type) {
+      case 'eid': return 'عید';
+      case 'celebration': return 'ولادت / جشن';
+      case 'urs':
+      case 'commemoration': return 'عرس / شہادت';
+      default: return 'اہم دن';
+    }
+  };
+
   // Compute Hijri months spanned by the current Gregorian month
   const hijriMonthSpan = useMemo(() => {
     const firstDay = daysInGrid.find(d => d.isCurrentMonth) || daysInGrid[0];
     const lastDay = [...daysInGrid].reverse().find(d => d.isCurrentMonth) || daysInGrid[daysInGrid.length - 1];
     if (!firstDay || !lastDay) return '';
+    const firstMonth = isUrdu ? firstDay.hijri.monthNameUr : firstDay.hijri.monthNameEn;
+    const lastMonth = isUrdu ? lastDay.hijri.monthNameUr : lastDay.hijri.monthNameEn;
+    const suffix = isUrdu ? 'ہجری' : 'AH';
     if (firstDay.hijri.month === lastDay.hijri.month) {
-      return `${firstDay.hijri.monthNameEn} ${firstDay.hijri.year} AH`;
+      return `${firstMonth} ${firstDay.hijri.year} ${suffix}`;
     }
-    return `${firstDay.hijri.monthNameEn} / ${lastDay.hijri.monthNameEn} ${lastDay.hijri.year} AH`;
-  }, [daysInGrid]);
+    return `${firstMonth} / ${lastMonth} ${lastDay.hijri.year} ${suffix}`;
+  }, [daysInGrid, isUrdu]);
 
   const gregorianMonthName = useMemo(() => {
-    return currentDate.toLocaleString('default', { month: 'long', year: 'numeric' });
-  }, [currentDate]);
+    return currentDate.toLocaleString(isUrdu ? 'ur-PK' : 'default', { month: 'long', year: 'numeric' });
+  }, [currentDate, isUrdu]);
 
   const handlePrevMonth = () => {
     hapticImpact(ImpactStyle.Light);
@@ -230,13 +249,13 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
 
   const handleTestNotification = async () => {
     hapticImpact(ImpactStyle.Medium);
-    setTestNotificationStatus('Requesting permission...');
+    setTestNotificationStatus(isUrdu ? 'اجازت طلب کی جا رہی ہے...' : 'Requesting permission...');
     const ok = await sendTestNotification();
     if (ok) {
-      setTestNotificationStatus('✅ Notification sent successfully!');
+      setTestNotificationStatus(isUrdu ? '✅ اطلاع کامیابی سے بھیج دی گئی!' : '✅ Notification sent successfully!');
       setPermissionState(getNotificationPermission());
     } else {
-      setTestNotificationStatus('❌ Permission denied or notifications disabled in browser.');
+      setTestNotificationStatus(isUrdu ? '❌ براؤزر میں اطلاعات کی اجازت بند ہے۔' : '❌ Permission denied or notifications disabled in browser.');
       setPermissionState(getNotificationPermission());
     }
     setTimeout(() => setTestNotificationStatus(null), 4000);
@@ -291,7 +310,7 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
   }, [filterType, searchQuery, eventSortMode, todayHijri]);
 
   return (
-    <div className="space-y-4 pb-12 animate-in fade-in duration-300">
+    <div dir={isUrdu ? 'rtl' : 'ltr'} className="space-y-4 pb-12 animate-in fade-in duration-300">
       {/* Top Banner & Hijri Masthead */}
       <section className="relative overflow-hidden rounded-3xl liquid-glass-card glass-amber-fusion text-slate-900 dark:text-white p-5 sm:p-6 shadow-xl border border-amber-400/40 dark:border-amber-500/20">
         <div className="absolute top-0 right-0 -mt-6 -mr-6 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -299,19 +318,21 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
 
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300 text-xs font-semibold tracking-wider uppercase">
+            <div className={`flex items-center gap-2 text-amber-800 dark:text-amber-300 text-xs font-semibold ${isUrdu ? '' : 'tracking-wider uppercase'}`}>
               <Moon size={15} strokeWidth={1.6} className="text-amber-600 dark:text-amber-400" />
-              <span>Shia Islamic Calendar</span>
+              <span>{isUrdu ? 'شیعہ اسلامی تقویم' : 'Shia Islamic Calendar'}</span>
               <span className="text-amber-500/60">·</span>
-              <span>{todayHijri.year} AH</span>
+              <span>{todayHijri.year} {isUrdu ? 'ہجری' : 'AH'}</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-arabic text-amber-900 dark:text-amber-100">
-              {todayHijri.formatted}
+              {isUrdu
+                ? `${todayHijri.day} ${todayHijri.monthNameUr} ${todayHijri.year} ہجری`
+                : todayHijri.formatted}
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-700 dark:text-emerald-100/90 font-medium">
-              {new Date().toLocaleDateString('default', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+              {new Date().toLocaleDateString(isUrdu ? 'ur-PK' : 'default', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
           </div>
 
@@ -323,10 +344,14 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                 setIsOffsetModalOpen(true);
               }}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl liquid-glass active:scale-95 text-xs font-medium text-slate-800 dark:text-white transition-all border border-white/40 dark:border-white/15 shadow-2xs cursor-pointer"
-              title="Adjust Hijri Date based on local moon sighting"
+              title={isUrdu ? 'مقامی رویتِ ہلال کے مطابق ہجری تاریخ ایڈجسٹ کریں' : 'Adjust Hijri Date based on local moon sighting'}
             >
               <Sliders size={13} className="text-amber-600 dark:text-amber-400" />
-              <span>Moon Offset: {hijriOffset > 0 ? `+${hijriOffset}` : hijriOffset}d</span>
+              <span>
+                {isUrdu
+                  ? `ہلال فرق: ${hijriOffset > 0 ? `+${hijriOffset}` : hijriOffset} دن`
+                  : `Moon Offset: ${hijriOffset > 0 ? `+${hijriOffset}` : hijriOffset}d`}
+              </span>
             </button>
 
             {/* Notification Manager Button */}
@@ -340,17 +365,17 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                   ? 'bg-amber-600 text-white border-amber-500 font-semibold shadow-xs' 
                   : 'liquid-glass text-slate-700 dark:text-white/80 border-white/40 dark:border-white/15 hover:bg-white/20'
               }`}
-              title="Shia Calendar Notifications"
+              title={isUrdu ? 'شیعہ تقویم کی اطلاعات' : 'Shia Calendar Notifications'}
             >
               {calendarNotificationSettings.enabled ? (
                 <>
                   <BellRing size={13} />
-                  <span>Alerts Active</span>
+                  <span>{isUrdu ? 'اطلاعات فعال' : 'Alerts Active'}</span>
                 </>
               ) : (
                 <>
                   <BellOff size={13} />
-                  <span>Alerts Off</span>
+                  <span>{isUrdu ? 'اطلاعات بند' : 'Alerts Off'}</span>
                 </>
               )}
             </button>
@@ -360,7 +385,7 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               onClick={handleJumpToToday}
               className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-semibold transition-all shadow-xs cursor-pointer"
             >
-              Today
+              {isUrdu ? 'آج' : 'Today'}
             </button>
           </div>
         </div>
@@ -374,14 +399,14 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                    Observed Today
+                  <span className={`text-[11px] font-semibold ${isUrdu ? '' : 'uppercase tracking-wider'} text-amber-700 dark:text-amber-300`}>
+                    {isUrdu ? 'آج کی مناسبت' : 'Observed Today'}
                   </span>
                   {todayData.events[0].type === 'eid' && (
                     <>
                       <span className="text-amber-500/60" aria-hidden="true">·</span>
                       <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">
-                        Eid Mubarak!
+                        {isUrdu ? 'عید مبارک!' : 'Eid Mubarak!'}
                       </span>
                     </>
                   )}
@@ -397,13 +422,13 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                 <p className="text-xs text-slate-600 dark:text-emerald-100/80 mt-1 line-clamp-2">
                   {todayData.events[0].shortDescription}
                 </p>
-                <div className="mt-2 flex items-center gap-2">
+                <div className="mt-2 flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => setSelectedEvent(todayData.events[0])}
                     className="text-xs font-semibold text-amber-700 dark:text-amber-300 hover:underline flex items-center gap-1 cursor-pointer"
                   >
-                    <span>View Amaal &amp; Full History</span>
-                    <ChevronRight size={14} />
+                    <span>{isUrdu ? 'اعمال اور مکمل تاریخ دیکھیں' : 'View Amaal & Full History'}</span>
+                    <ChevronRight size={14} className={isUrdu ? 'rotate-180' : ''} />
                   </button>
                   {todayData.events[0].recommendedDuas && todayData.events[0].recommendedDuas[0]?.mafatihId && onSelectMafatihItem && (
                     <button
@@ -440,7 +465,7 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
             }`}
           >
             <CalendarDays size={15} strokeWidth={2.4} />
-            <span>Month Grid</span>
+            <span>{isUrdu ? 'ماہانہ کلینڈر' : 'Month Grid'}</span>
           </button>
 
           <button
@@ -455,26 +480,26 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
             }`}
           >
             <ListFilter size={15} strokeWidth={2.4} />
-            <span>Chronicle / Events</span>
+            <span>{isUrdu ? 'اہم ایام و تاریخ' : 'Chronicle / Events'}</span>
           </button>
         </div>
 
         <div className="flex items-center gap-2 flex-1 max-w-md">
           <div className="relative flex-1 group">
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-700 dark:text-emerald-400">
+            <div className={`absolute inset-y-0 ${isUrdu ? 'right-0 pr-3.5' : 'left-0 pl-3.5'} flex items-center pointer-events-none text-emerald-700 dark:text-emerald-400`}>
               <Search size={16} strokeWidth={2.4} />
             </div>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search Shia events, Duas, Amaal..."
-              className="w-full pl-10 pr-9 py-2.5 sm:py-3 rounded-2xl liquid-glass border-2 border-white/60 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 focus:border-emerald-600 dark:focus:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-500/20 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-semibold shadow-xs"
+              placeholder={isUrdu ? 'شیعہ ایام، دعائیں اور اعمال تلاش کریں...' : 'Search Shia events, Duas, Amaal...'}
+              className={`w-full ${isUrdu ? 'pr-10 pl-9' : 'pl-10 pr-9'} py-2.5 sm:py-3 rounded-2xl liquid-glass border-2 border-white/60 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 focus:border-emerald-600 dark:focus:border-emerald-400 focus:outline-none focus:ring-4 focus:ring-emerald-500/20 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-semibold shadow-xs`}
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                className={`absolute inset-y-0 ${isUrdu ? 'left-0 pl-3' : 'right-0 pr-3'} flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer`}
               >
                 <X size={15} strokeWidth={2.4} />
               </button>
@@ -501,29 +526,29 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               <button
                 onClick={handlePrevMonth}
                 className="p-2 rounded-xl liquid-glass border border-white/30 dark:border-white/10 hover:border-emerald-500/40 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
-                title="Previous Month"
+                title={isUrdu ? 'پچھلا مہینہ' : 'Previous Month'}
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={16} className={isUrdu ? 'rotate-180' : ''} />
               </button>
               <button
                 onClick={handleNextMonth}
                 className="p-2 rounded-xl liquid-glass border border-white/30 dark:border-white/10 hover:border-emerald-500/40 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
-                title="Next Month"
+                title={isUrdu ? 'اگلا مہینہ' : 'Next Month'}
               >
-                <ChevronRight size={16} />
+                <ChevronRight size={16} className={isUrdu ? 'rotate-180' : ''} />
               </button>
             </div>
           </div>
 
           {/* Weekday Legend */}
-          <div className="grid grid-cols-7 text-center py-2.5 liquid-glass border-b border-white/20 dark:border-white/10 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-            <span>Sun</span>
-            <span>Mon</span>
-            <span>Tue</span>
-            <span>Wed</span>
-            <span>Thu</span>
-            <span className="text-emerald-700 dark:text-emerald-400 font-extrabold">Fri (Jum)</span>
-            <span>Sat</span>
+          <div className={`grid grid-cols-7 text-center py-2.5 liquid-glass border-b border-white/20 dark:border-white/10 text-[11px] font-bold text-slate-500 dark:text-slate-400 ${isUrdu ? '' : 'uppercase tracking-wider'}`}>
+            <span>{isUrdu ? 'اتوار' : 'Sun'}</span>
+            <span>{isUrdu ? 'پیر' : 'Mon'}</span>
+            <span>{isUrdu ? 'منگل' : 'Tue'}</span>
+            <span>{isUrdu ? 'بدھ' : 'Wed'}</span>
+            <span>{isUrdu ? 'جمعرات' : 'Thu'}</span>
+            <span className="text-emerald-700 dark:text-emerald-400 font-extrabold">{isUrdu ? 'جمعہ' : 'Fri (Jum)'}</span>
+            <span>{isUrdu ? 'ہفتہ' : 'Sat'}</span>
           </div>
 
           {/* Days Grid */}
@@ -534,6 +559,7 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                 day={day}
                 isToday={day.isToday}
                 isCurrentMonth={day.isCurrentMonth}
+                isUrdu={isUrdu}
                 onSelect={handleSelectDay}
               />
             ))}
@@ -544,23 +570,23 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
             <div className="flex flex-wrap items-center gap-3">
               <span className="flex items-center gap-1.5 font-medium">
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                <span>Eid &amp; Greater Day</span>
+                <span>{isUrdu ? 'عید و عظیم دن' : 'Eid & Greater Day'}</span>
               </span>
               <span className="flex items-center gap-1.5 font-medium">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                <span>Wiladat (Birth)</span>
+                <span>{isUrdu ? 'ولادت باسعادت' : 'Wiladat (Birth)'}</span>
               </span>
               <span className="flex items-center gap-1.5 font-medium">
                 <span className="w-2.5 h-2.5 rounded-full bg-purple-600" />
-                <span>Urs &amp; Shahadat</span>
+                <span>{isUrdu ? 'عرس و شہادت' : 'Urs & Shahadat'}</span>
               </span>
               <span className="flex items-center gap-1.5 font-medium">
                 <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
-                <span>Fasting &amp; Amaal</span>
+                <span>{isUrdu ? 'روزہ و اعمال' : 'Fasting & Amaal'}</span>
               </span>
             </div>
             <span className="text-slate-400">
-              Tap any date to inspect historical background &amp; deeds
+              {isUrdu ? 'تاریخی پس منظر اور اعمال دیکھنے کے لیے کسی بھی تاریخ پر ٹیپ کریں' : 'Tap any date to inspect historical background & deeds'}
             </span>
           </div>
         </section>
@@ -573,11 +599,11 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
               {[
-                { id: 'all', label: 'All Days' },
-                { id: 'eid', label: 'Eids' },
-                { id: 'celebration', label: 'Wiladats' },
-                { id: 'urs', label: 'Urs & Shahadats' },
-                { id: 'fasting', label: 'Fasting Days' }
+                { id: 'all', label: isUrdu ? 'تمام ایام' : 'All Days' },
+                { id: 'eid', label: isUrdu ? 'اعیاد' : 'Eids' },
+                { id: 'celebration', label: isUrdu ? 'ولادات' : 'Wiladats' },
+                { id: 'urs', label: isUrdu ? 'عرس و شہادت' : 'Urs & Shahadats' },
+                { id: 'fasting', label: isUrdu ? 'مستحب روزے' : 'Fasting Days' }
               ].map(f => (
                 <button
                   key={`filter-tab-${f.id}`}
@@ -598,7 +624,9 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
 
             {/* Sort Order Selector */}
             <div className="flex items-center gap-1 liquid-glass p-1 rounded-xl shrink-0 self-start sm:self-auto border border-white/40 dark:border-white/10 shadow-inner">
-              <span className="text-[10px] uppercase font-bold text-slate-400 px-1.5">Sort:</span>
+              <span className="text-[10px] uppercase font-bold text-slate-400 px-1.5">
+                {isUrdu ? 'ترتیب:' : 'Sort:'}
+              </span>
               <button
                 onClick={() => {
                   hapticImpact(ImpactStyle.Light);
@@ -609,9 +637,9 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                     ? 'glass-slab-tab-active font-bold'
                     : 'glass-slab-tab text-slate-500 dark:text-slate-400'
                 }`}
-                title="Sort chronologically starting from today"
+                title={isUrdu ? 'آج سے آنے والے ایام کے مطابق ترتیب' : 'Sort chronologically starting from today'}
               >
-                Upcoming
+                {isUrdu ? 'آنے والے' : 'Upcoming'}
               </button>
               <button
                 onClick={() => {
@@ -623,9 +651,9 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                     ? 'glass-slab-tab-active font-bold'
                     : 'glass-slab-tab text-slate-500 dark:text-slate-400'
                 }`}
-                title="Sort by Islamic month 1 to 12"
+                title={isUrdu ? 'محرم سے ذی الحجہ کے مطابق ترتیب' : 'Sort by Islamic month 1 to 12'}
               >
-                Hijri 1-12
+                {isUrdu ? 'ہجری ۱-۱۲' : 'Hijri 1-12'}
               </button>
               <button
                 onClick={() => {
@@ -637,24 +665,26 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                     ? 'glass-slab-tab-active font-bold'
                     : 'glass-slab-tab text-slate-500 dark:text-slate-400'
                 }`}
-                title="Sort alphabetically by event name"
+                title={isUrdu ? 'حروفِ تہجی کے مطابق ترتیب' : 'Sort alphabetically by event name'}
               >
-                A-Z
+                {isUrdu ? 'ا-ی' : 'A-Z'}
               </button>
             </div>
           </div>
 
           {filteredEvents.length === 0 ? (
-            <div className="text-center py-12 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+            <div className="text-center py-12 px-4 liquid-glass-card rounded-3xl border border-white/40 dark:border-white/10">
               <CalendarIcon size={32} className="mx-auto text-slate-400 mb-2" />
               <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                No Shia events found matching &ldquo;{searchQuery}&rdquo;
+                {isUrdu
+                  ? `“${searchQuery}” سے متعلق کوئی شیعہ تقویمی دن نہیں ملا`
+                  : `No Shia events found matching “${searchQuery}”`}
               </p>
               <button
                 onClick={() => { setSearchQuery(''); setFilterType('all'); }}
-                className="mt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline"
+                className="mt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
               >
-                Reset filters
+                {isUrdu ? 'فلٹر صاف کریں' : 'Reset filters'}
               </button>
             </div>
           ) : (
@@ -672,7 +702,7 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className={`text-[11px] font-semibold uppercase tracking-wider ${
+                        <span className={`text-[11px] font-semibold ${isUrdu ? '' : 'uppercase tracking-wider'} ${
                           ev.type === 'eid'
                             ? 'text-amber-600 dark:text-amber-400'
                             : ev.type === 'celebration'
@@ -681,11 +711,11 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                             ? 'text-purple-600 dark:text-purple-400'
                             : 'text-slate-600 dark:text-slate-400'
                         }`}>
-                          {ev.type === 'urs' ? 'Urs / Shahadat' : ev.type}
+                          {getEventTypeLabel(ev.type)}
                         </span>
 
                         <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 font-arabic">
-                          {ev.hijriDay} {monthInfo.nameEn}
+                          {ev.hijriDay} {isUrdu ? monthInfo.nameUr : monthInfo.nameEn}
                         </span>
                       </div>
 
@@ -704,25 +734,25 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
+                    <div className="mt-3 pt-3 border-t border-white/25 dark:border-white/10 flex items-center justify-between text-xs">
                       {ev.isFastingRecommended ? (
                         <span className="text-[11px] font-semibold text-sky-600 dark:text-sky-400 flex items-center gap-1">
                           <Star size={12} />
-                          <span>Recommended Fast</span>
+                          <span>{isUrdu ? 'مستحب روزہ' : 'Recommended Fast'}</span>
                         </span>
                       ) : ev.isFastingForbidden ? (
                         <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-                          Fasting Forbidden (Haram)
+                          {isUrdu ? 'روزہ حرام ہے' : 'Fasting Forbidden (Haram)'}
                         </span>
                       ) : (
                         <span className="text-[11px] text-slate-400">
-                          {monthInfo.isSacred ? 'Sacred Month' : ''}
+                          {monthInfo.isSacred ? (isUrdu ? 'حرمت والا مہینہ' : 'Sacred Month') : ''}
                         </span>
                       )}
 
-                      <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
-                        <span>Details</span>
-                        <ChevronRight size={14} />
+                      <span className="font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5 transition-transform">
+                        <span>{isUrdu ? 'تفصیلات' : 'Details'}</span>
+                        <ChevronRight size={14} className={isUrdu ? 'rotate-180' : ''} />
                       </span>
                     </div>
                   </div>
@@ -734,16 +764,16 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
       )}
 
       {/* Upcoming Events */}
-      <section className="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 shadow-2xs">
+      <section className="liquid-glass-card rounded-3xl p-5 border border-white/50 dark:border-white/10 shadow-xs">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <CalendarDays size={16} className="text-amber-500" />
             <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100">
-              Upcoming Holy Days (Next 60 Days)
+              {isUrdu ? 'آنے والے مقدس ایام (اگلے ۶۰ دن)' : 'Upcoming Holy Days (Next 60 Days)'}
             </h3>
           </div>
           <span className="text-xs text-slate-400 font-medium">
-            {upcomingList.length} events
+            {isUrdu ? `${upcomingList.length} ایام` : `${upcomingList.length} events`}
           </span>
         </div>
 
@@ -755,12 +785,12 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                 hapticImpact(ImpactStyle.Light);
                 setSelectedEvent(item.event);
               }}
-              className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 hover:bg-emerald-50 dark:hover:bg-slate-800 border border-slate-200/60 dark:border-slate-800 cursor-pointer transition-all"
+              className="flex items-center justify-between p-3 rounded-2xl liquid-glass hover:bg-emerald-500/10 border border-white/40 dark:border-white/10 cursor-pointer transition-all"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-col items-center justify-center shrink-0">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 leading-none">
-                    {item.hijri.monthNameEn.substring(0, 3)}
+                <div className="w-11 h-10 rounded-xl liquid-glass border border-white/40 dark:border-white/10 flex flex-col items-center justify-center shrink-0 px-1">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 leading-none truncate max-w-full">
+                    {isUrdu ? item.hijri.monthNameUr.split(' ')[0] : item.hijri.monthNameEn.substring(0, 3)}
                   </span>
                   <span className="text-xs font-extrabold text-slate-800 dark:text-slate-200 leading-none mt-0.5">
                     {item.hijri.day}
@@ -771,20 +801,24 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                     {item.event.name}
                   </h4>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                    {item.daysUntil === 0 ? 'Today' : item.daysUntil === 1 ? 'Tomorrow' : `In ${item.daysUntil} days`} • {item.date.toLocaleDateString('default', { month: 'short', day: 'numeric' })}
+                    {item.daysUntil === 0
+                      ? (isUrdu ? 'آج' : 'Today')
+                      : item.daysUntil === 1
+                      ? (isUrdu ? 'کل' : 'Tomorrow')
+                      : (isUrdu ? `${item.daysUntil} دن بعد` : `In ${item.daysUntil} days`)} • {item.date.toLocaleDateString(isUrdu ? 'ur-PK' : 'default', { month: 'short', day: 'numeric' })}
                   </p>
                 </div>
               </div>
 
-              <div className="text-right shrink-0">
-                <span className={`text-[11px] font-semibold capitalize ${
+              <div className={`${isUrdu ? 'text-left' : 'text-right'} shrink-0`}>
+                <span className={`text-[11px] font-semibold ${isUrdu ? '' : 'capitalize'} ${
                   item.event.type === 'eid'
                     ? 'text-amber-600 dark:text-amber-400'
                     : item.event.type === 'celebration'
                     ? 'text-emerald-600 dark:text-emerald-400'
                     : 'text-purple-600 dark:text-purple-400'
                 }`}>
-                  {item.event.type === 'urs' ? 'Urs' : item.event.type}
+                  {getEventTypeLabel(item.event.type)}
                 </span>
               </div>
             </div>
@@ -793,18 +827,18 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
       </section>
 
       {/* DAY INSPECTION SHEET / MODAL */}
-
-      {/* DAY INSPECTION SHEET / MODAL */}
       {selectedDay && !selectedEvent && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-md p-0 sm:p-4">
           <div className="liquid-glass-dock w-full max-w-lg rounded-t-3xl sm:rounded-3xl border border-white/60 dark:border-white/15 max-h-[85vh] flex flex-col overflow-hidden shadow-2xl animate-in slide-in-from-bottom duration-200">
             <div className="p-4 border-b border-white/20 dark:border-white/10 flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">
-                  {selectedDay.date.toLocaleDateString('default', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+                  {selectedDay.date.toLocaleDateString(isUrdu ? 'ur-PK' : 'default', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
                 </h3>
                 <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-arabic">
-                  {selectedDay.hijri.formatted}
+                  {isUrdu
+                    ? `${selectedDay.hijri.day} ${selectedDay.hijri.monthNameUr} ${selectedDay.hijri.year} ہجری`
+                    : selectedDay.hijri.formatted}
                 </p>
               </div>
               <button
@@ -819,8 +853,12 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               {selectedDay.events.length === 0 ? (
                 <div className="py-8 text-center text-slate-400 space-y-2">
                   <Moon size={28} className="mx-auto text-emerald-500/50" />
-                  <p className="text-sm font-medium">No major historical events recorded on this date.</p>
-                  <p className="text-xs">Enjoy peaceful reflection and recite the daily Tasbeeh of Fatima Zahra (s.a).</p>
+                  <p className="text-sm font-medium">
+                    {isUrdu ? 'اس تاریخ کو کوئی بڑا تاریخی واقعہ درج نہیں۔' : 'No major historical events recorded on this date.'}
+                  </p>
+                  <p className="text-xs">
+                    {isUrdu ? 'پرسکون غور و فکر کریں اور تسبیحِ حضرت فاطمہ زہراؑ پڑھیں۔' : 'Enjoy peaceful reflection and recite the daily Tasbeeh of Fatima Zahra (s.a).'}
+                  </p>
                 </div>
               ) : (
                 selectedDay.events.map((ev, evIdx) => (
@@ -830,12 +868,12 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                     className="p-4 rounded-2xl liquid-glass border border-white/40 dark:border-white/10 hover:border-emerald-500/60 cursor-pointer transition-all shadow-2xs"
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded liquid-glass border border-emerald-500/30 text-emerald-800 dark:text-emerald-300">
-                        {ev.type}
+                      <span className={`text-[10px] font-bold ${isUrdu ? '' : 'uppercase tracking-wider'} px-2 py-0.5 rounded liquid-glass border border-emerald-500/30 text-emerald-800 dark:text-emerald-300`}>
+                        {getEventTypeLabel(ev.type)}
                       </span>
                       {ev.isFastingRecommended && (
                         <span className="text-[10px] font-bold text-sky-600 dark:text-sky-400">
-                          Recommended Fast
+                          {isUrdu ? 'مستحب روزہ' : 'Recommended Fast'}
                         </span>
                       )}
                     </div>
@@ -851,8 +889,8 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                       {ev.shortDescription}
                     </p>
                     <div className="mt-2 text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                      <span>View Full Background &amp; Amaal</span>
-                      <ChevronRight size={14} />
+                      <span>{isUrdu ? 'پس منظر اور اعمال دیکھیں' : 'View Full Background & Amaal'}</span>
+                      <ChevronRight size={14} className={isUrdu ? 'rotate-180' : ''} />
                     </div>
                   </div>
                 ))
@@ -870,20 +908,20 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
             <div className="relative p-5 sm:p-6 bg-gradient-to-r from-emerald-900 to-teal-950 text-white border-b border-white/10">
               <button
                 onClick={() => setSelectedEvent(null)}
-                className="absolute top-4 right-4 p-2 rounded-xl bg-black/30 hover:bg-black/50 text-white transition-colors"
-                title="Close"
+                className={`absolute top-4 ${isUrdu ? 'left-4' : 'right-4'} p-2 rounded-xl bg-black/30 hover:bg-black/50 text-white transition-colors cursor-pointer`}
+                title={isUrdu ? 'بند کریں' : 'Close'}
               >
                 <X size={18} />
               </button>
 
-              <div className="space-y-1 pr-8">
+              <div className={`space-y-1 ${isUrdu ? 'pl-8' : 'pr-8'}`}>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
-                    {selectedEvent.type === 'urs' ? 'Urs / Commemoration' : selectedEvent.type}
+                  <span className={`text-[11px] font-semibold ${isUrdu ? '' : 'uppercase tracking-wider'} text-amber-300`}>
+                    {getEventTypeLabel(selectedEvent.type)}
                   </span>
                   <span className="text-amber-400/60" aria-hidden="true">·</span>
                   <span className="text-xs font-bold text-amber-200 font-arabic">
-                    {selectedEvent.hijriDay} {getHijriMonthInfo(selectedEvent.hijriMonth).nameEn}
+                    {selectedEvent.hijriDay} {isUrdu ? getHijriMonthInfo(selectedEvent.hijriMonth).nameUr : getHijriMonthInfo(selectedEvent.hijriMonth).nameEn}
                   </span>
                 </div>
 
@@ -903,28 +941,32 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
             <div className="p-5 sm:p-6 overflow-y-auto space-y-5 text-slate-800 dark:text-slate-200 text-sm">
               {/* Fasting Notice Banner */}
               {selectedEvent.isFastingRecommended && (
-                <div className="p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 flex items-start gap-3">
+                <div className="p-3.5 rounded-2xl bg-sky-50/90 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 flex items-start gap-3">
                   <Star size={18} className="text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-bold text-sky-900 dark:text-sky-300 text-xs">
-                      Highly Recommended Fasting (Mustahab)
+                      {isUrdu ? 'مستحب روزہ (فضیلت والا دن)' : 'Highly Recommended Fasting (Mustahab)'}
                     </h5>
                     <p className="text-xs text-sky-800/80 dark:text-sky-300/80 mt-0.5">
-                      Fasting on this day carries abundant spiritual rewards and forgiveness according to the traditions of the Ahlul Bayt (a.s).
+                      {isUrdu
+                        ? 'اہلِ بیت علیہم السلام کی روایات کے مطابق اس دن کا روزہ عظیم ثواب اور مغفرت کا باعث ہے۔'
+                        : 'Fasting on this day carries abundant spiritual rewards and forgiveness according to the traditions of the Ahlul Bayt (a.s).'}
                     </p>
                   </div>
                 </div>
               )}
 
               {selectedEvent.isFastingForbidden && (
-                <div className="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 flex items-start gap-3">
+                <div className="p-3.5 rounded-2xl bg-rose-50/90 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 flex items-start gap-3">
                   <Info size={18} className="text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   <div>
                     <h5 className="font-bold text-rose-900 dark:text-rose-300 text-xs">
-                      Fasting is Strictly Forbidden (Haram)
+                      {isUrdu ? 'اس دن روزہ رکھنا حرام ہے' : 'Fasting is Strictly Forbidden (Haram)'}
                     </h5>
                     <p className="text-xs text-rose-800/80 dark:text-rose-300/80 mt-0.5">
-                      It is religiously prohibited to fast on this Eid day. Celebrate with joy, family gatherings, and charity.
+                      {isUrdu
+                        ? 'عید کے اس دن روزہ رکھنا شرعاً ممنوع ہے۔ خوشی منائیں، صلہ رحمی اور صدقہ و خیرات کریں۔'
+                        : 'It is religiously prohibited to fast on this Eid day. Celebrate with joy, family gatherings, and charity.'}
                     </p>
                   </div>
                 </div>
@@ -932,8 +974,8 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
 
               {/* Comprehensive Description & History */}
               <div className="space-y-2">
-                <h4 className="font-bold text-xs uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                  Historical Significance &amp; Background
+                <h4 className={`font-bold text-xs ${isUrdu ? '' : 'uppercase tracking-wider'} text-slate-500 dark:text-slate-400`}>
+                  {isUrdu ? 'تاریخی اہمیت اور پس منظر' : 'Historical Significance & Background'}
                 </h4>
                 <div className="prose dark:prose-invert text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-line">
                   {selectedEvent.description || selectedEvent.shortDescription}
@@ -942,10 +984,10 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
 
               {/* Recommended Amaal (Deeds) */}
               {selectedEvent.recommendedAmaal && selectedEvent.recommendedAmaal.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                <div className="space-y-2 pt-2 border-t border-white/25 dark:border-white/10">
+                  <h4 className={`font-bold text-xs ${isUrdu ? '' : 'uppercase tracking-wider'} text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5`}>
                     <BookOpen size={14} />
-                    <span>Recommended Amaal &amp; Observances</span>
+                    <span>{isUrdu ? 'مستحب اعمال و عبادات' : 'Recommended Amaal & Observances'}</span>
                   </h4>
                   <ul className="space-y-2">
                     {selectedEvent.recommendedAmaal.map((amaal, aIdx) => (
@@ -960,8 +1002,8 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
 
               {/* Direct Links to Mafatih Duas */}
               {selectedEvent.recommendedDuas && selectedEvent.recommendedDuas.length > 0 && (
-                <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                  <h4 className="font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
+                <div className="space-y-2 pt-2 border-t border-white/25 dark:border-white/10">
+                  <h4 className={`font-bold text-xs ${isUrdu ? '' : 'uppercase tracking-wider'} text-amber-700 dark:text-amber-400 flex items-center gap-1.5`}>
                     <KeyRound size={14} />
                     <span>
                       {isUrdu ? 'مفاتیح الجنان سے مستحب ادعیہ و زیارات' : 'Recommended Supplications & Ziyarats in Mafatih'}
@@ -992,8 +1034,8 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
 
               {/* Citations & Source */}
               {selectedEvent.source && (
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                  <span>Source: {selectedEvent.source}</span>
+                <div className="pt-2 border-t border-white/25 dark:border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>{isUrdu ? `حوالہ: ${selectedEvent.source}` : `Source: ${selectedEvent.source}`}</span>
                   {selectedEvent.sourceLink && (
                     <a
                       href={selectedEvent.sourceLink}
@@ -1001,7 +1043,7 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                       rel="noopener noreferrer"
                       className="text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
                     >
-                      <span>Authentic Citation</span>
+                      <span>{isUrdu ? 'مستند حوالہ' : 'Authentic Citation'}</span>
                       <ExternalLink size={11} />
                     </a>
                   )}
@@ -1010,12 +1052,12 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
             </div>
 
             {/* Footer Action */}
-            <div className="p-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end">
+            <div className="p-4 border-t border-white/20 dark:border-white/10 flex items-center justify-end">
               <button
                 onClick={() => setSelectedEvent(null)}
-                className="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-bold cursor-pointer"
               >
-                Close
+                {isUrdu ? 'بند کریں' : 'Close'}
               </button>
             </div>
           </div>
@@ -1025,17 +1067,17 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
       {/* NOTIFICATION PREFERENCES DRAWER */}
       {isNotificationDrawerOpen && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4">
-          <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl animate-in slide-in-from-bottom duration-200">
-            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950/50">
+          <div className="liquid-glass-dock w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-white/60 dark:border-white/15 overflow-hidden shadow-2xl animate-in slide-in-from-bottom duration-200">
+            <div className="p-4 border-b border-white/20 dark:border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <BellRing size={18} className="text-emerald-600 dark:text-emerald-400" />
                 <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100">
-                  Calendar Notifications &amp; Alerts
+                  {isUrdu ? 'تقویم کی اطلاعات و یاددہانی' : 'Calendar Notifications & Alerts'}
                 </h3>
               </div>
               <button
                 onClick={() => setIsNotificationDrawerOpen(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -1045,17 +1087,19 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               {/* Permission Banner */}
               <div className={`p-3 rounded-2xl border flex items-center justify-between gap-2 ${
                 permissionState === 'granted'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 text-emerald-800 dark:text-emerald-300'
-                  : 'bg-amber-50 dark:bg-amber-950/40 border-amber-300 text-amber-800 dark:text-amber-300'
+                  ? 'bg-emerald-50/80 dark:bg-emerald-950/40 border-emerald-300 text-emerald-800 dark:text-emerald-300'
+                  : 'bg-amber-50/80 dark:bg-amber-950/40 border-amber-300 text-amber-800 dark:text-amber-300'
               }`}>
                 <div>
                   <p className="font-bold text-xs">
-                    {permissionState === 'granted' ? 'Notification Permission Granted' : 'Permission Required'}
+                    {permissionState === 'granted'
+                      ? (isUrdu ? 'اطلاعات کی اجازت فعال ہے' : 'Notification Permission Granted')
+                      : (isUrdu ? 'اطلاعات کی اجازت درکار ہے' : 'Permission Required')}
                   </p>
                   <p className="text-[11px] opacity-80 mt-0.5">
                     {permissionState === 'granted'
-                      ? 'The app will send notifications on holy Shia days.'
-                      : 'Grant browser permission to receive prayer and event alerts.'}
+                      ? (isUrdu ? 'ایپ مقدس شیعہ ایام پر خودکار یاددہانی بھیجے گی۔' : 'The app will send notifications on holy Shia days.')
+                      : (isUrdu ? 'ایام و نماز کی اطلاعات پانے کے لیے اجازت دیں۔' : 'Grant browser permission to receive prayer and event alerts.')}
                   </p>
                 </div>
                 {permissionState !== 'granted' && (
@@ -1068,18 +1112,22 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                         updateCalendarNotificationSettings({ enabled: true });
                       }
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-bold shrink-0 hover:bg-amber-700"
+                    className="px-3 py-1.5 rounded-xl bg-amber-600 text-white font-bold shrink-0 hover:bg-amber-700 cursor-pointer"
                   >
-                    Enable
+                    {isUrdu ? 'فعال کریں' : 'Enable'}
                   </button>
                 )}
               </div>
 
               {/* Master Switch */}
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-100 dark:bg-slate-800">
+              <div className="flex items-center justify-between p-3 rounded-2xl liquid-glass border border-white/40 dark:border-white/10">
                 <div>
-                  <span className="font-bold text-slate-900 dark:text-slate-100">Master Alerts</span>
-                  <p className="text-[11px] text-slate-500">Enable calendar notifications across app</p>
+                  <span className="font-bold text-slate-900 dark:text-slate-100">
+                    {isUrdu ? 'بنیادی اطلاعات' : 'Master Alerts'}
+                  </span>
+                  <p className="text-[11px] text-slate-500">
+                    {isUrdu ? 'ایپ بھر میں کیلنڈر کی یاددہانیاں فعال کریں' : 'Enable calendar notifications across app'}
+                  </p>
                 </div>
                 <input
                   type="checkbox"
@@ -1090,23 +1138,48 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               </div>
 
               {/* Granular Categories */}
-              <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Select Event Categories
+              <div className="space-y-2 pt-2 border-t border-white/25 dark:border-white/10">
+                <span className={`text-[11px] font-bold ${isUrdu ? '' : 'uppercase tracking-wider'} text-slate-400`}>
+                  {isUrdu ? 'مناسبتوں کے زمروں کا انتخاب' : 'Select Event Categories'}
                 </span>
 
                 {[
-                  { key: 'notifyOnEids', label: 'Holy Eids (Ghadir, Fitr, Adha, Mubahala, Mab\'ath)' },
-                  { key: 'notifyOnWiladats', label: 'Wiladats (Births of 14 Ma\'soomeen)' },
-                  { key: 'notifyOnShahadats', label: 'Shahadats & Urs (Ashura, Arbaeen, Ayyam-e-Fatimiyya)' },
-                  { key: 'notifyOnFastingDays', label: 'Recommended Fasting Days (Dahwul Ardh, Rajab, Sha\'ban)' },
-                  { key: 'notifyDayBefore', label: 'Advance Alert on the Eve / Day Before' }
+                  {
+                    key: 'notifyOnEids',
+                    label: isUrdu
+                      ? 'اعیادِ مقدسہ (غدیر، فطر، اضحیٰ، مباہلہ، مبعث)'
+                      : "Holy Eids (Ghadir, Fitr, Adha, Mubahala, Mab'ath)"
+                  },
+                  {
+                    key: 'notifyOnWiladats',
+                    label: isUrdu
+                      ? 'ایامِ ولادت (چودہ معصومین علیہم السلام)'
+                      : "Wiladats (Births of 14 Ma'soomeen)"
+                  },
+                  {
+                    key: 'notifyOnShahadats',
+                    label: isUrdu
+                      ? 'شہادات و عرس (عاشورہ، اربعین، ایامِ فاطمیہ)'
+                      : 'Shahadats & Urs (Ashura, Arbaeen, Ayyam-e-Fatimiyya)'
+                  },
+                  {
+                    key: 'notifyOnFastingDays',
+                    label: isUrdu
+                      ? 'مستحب روزوں کے ایام (دحوالارض، رجب، شعبان)'
+                      : "Recommended Fasting Days (Dahwul Ardh, Rajab, Sha'ban)"
+                  },
+                  {
+                    key: 'notifyDayBefore',
+                    label: isUrdu
+                      ? 'ایک دن پہلے پیشگی اطلاع'
+                      : 'Advance Alert on the Eve / Day Before'
+                  }
                 ].map(item => (
                   <label
                     key={`toggle-${item.key}`}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer"
+                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/40 dark:hover:bg-slate-800/50 cursor-pointer"
                   >
-                    <span className="text-slate-700 dark:text-slate-300 font-medium pr-2">
+                    <span className="text-slate-700 dark:text-slate-300 font-medium pe-2">
                       {item.label}
                     </span>
                     <input
@@ -1120,13 +1193,13 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               </div>
 
               {/* Test Notification Button */}
-              <div className="pt-3 border-t border-slate-200 dark:border-slate-800">
+              <div className="pt-3 border-t border-white/25 dark:border-white/10">
                 <button
                   onClick={handleTestNotification}
-                  className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-bold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl liquid-glass hover:bg-white/40 font-bold text-slate-800 dark:text-slate-200 flex items-center justify-center gap-2 transition-colors cursor-pointer border border-white/40 dark:border-white/10"
                 >
                   <Bell size={14} />
-                  <span>Send Test Notification Now</span>
+                  <span>{isUrdu ? 'ابھی ٹیسٹ اطلاع بھیجیں' : 'Send Test Notification Now'}</span>
                 </button>
                 {testNotificationStatus && (
                   <p className="mt-2 text-center text-xs font-semibold text-emerald-600 dark:text-emerald-400">
@@ -1142,28 +1215,30 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
       {/* MOON SIGHTING / HIJRI OFFSET MODAL */}
       {isOffsetModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-          <div className="bg-white dark:bg-slate-900 w-full max-w-sm rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl p-5 space-y-4">
+          <div className="liquid-glass-dock w-full max-w-sm rounded-3xl border border-white/60 dark:border-white/15 overflow-hidden shadow-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Moon size={18} className="text-amber-500" />
                 <h3 className="font-bold text-base text-slate-900 dark:text-slate-100">
-                  Local Moon Sighting
+                  {isUrdu ? 'مقامی رویتِ ہلال' : 'Local Moon Sighting'}
                 </h3>
               </div>
               <button
                 onClick={() => setIsOffsetModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600"
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Islamic lunar months depend on the naked-eye sighting of the crescent moon (Ru&rsquo;yat al-Hilal). If your local Shia religious authority (e.g., Ayatullah Sistani / Khamenei in your region) announced the month 1 day earlier or later, adjust the offset below:
+            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              {isUrdu
+                ? 'قمری مہینوں کا آغاز مقامی چاند نظر آنے (رویتِ ہلال) پر منحصر ہے۔ اگر آپ کے علاقے میں مجتہدِ اعلم (مثلاً آیت اللہ سیستانی / خامنہ ای) کے دفتر کے مطابق تاریخ ایک دن آگے یا پیچھے ہو تو نیچے سے ایڈجسٹ کریں:'
+                : "Islamic lunar months depend on the naked-eye sighting of the crescent moon (Ru'yat al-Hilal). If your local Shia religious authority (e.g., Ayatullah Sistani / Khamenei in your region) announced the month 1 day earlier or later, adjust the offset below:"}
             </p>
 
             {/* Offset Selector */}
-            <div className="grid grid-cols-5 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl">
+            <div dir="ltr" className="grid grid-cols-5 gap-1.5 liquid-glass p-1.5 rounded-2xl border border-white/40 dark:border-white/10">
               {[-2, -1, 0, 1, 2].map(offset => (
                 <button
                   key={`offset-${offset}`}
@@ -1171,10 +1246,10 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
                     hapticImpact(ImpactStyle.Light);
                     setHijriOffset(offset);
                   }}
-                  className={`py-2 rounded-xl text-xs font-bold transition-all ${
+                  className={`py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     hijriOffset === offset
                       ? 'bg-emerald-600 text-white shadow-xs'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                      : 'text-slate-700 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-slate-700'
                   }`}
                 >
                   {offset > 0 ? `+${offset}` : offset}
@@ -1182,20 +1257,22 @@ export default function CalendarView({ onSelectMafatihItem }: CalendarViewProps)
               ))}
             </div>
 
-            <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 text-center">
-              <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-400 block mb-0.5">
-                Current Adjusted Date:
+            <div className="p-3 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 text-center">
+              <span className={`text-[10px] ${isUrdu ? '' : 'uppercase'} font-bold text-emerald-700 dark:text-emerald-400 block mb-0.5`}>
+                {isUrdu ? 'موجودہ ایڈجسٹ شدہ تاریخ:' : 'Current Adjusted Date:'}
               </span>
               <span className="font-bold text-sm text-slate-900 dark:text-slate-100 font-arabic">
-                {todayHijri.formatted}
+                {isUrdu
+                  ? `${todayHijri.day} ${todayHijri.monthNameUr} ${todayHijri.year} ہجری`
+                  : todayHijri.formatted}
               </span>
             </div>
 
             <button
               onClick={() => setIsOffsetModalOpen(false)}
-              className="w-full py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-xs"
+              className="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs cursor-pointer"
             >
-              Done
+              {isUrdu ? 'مکمل' : 'Done'}
             </button>
           </div>
         </div>

@@ -5,12 +5,13 @@
  * 1. Quran Ayah-by-Ayah Reciter ('quran')
  * 2. Mafatih al-Jinan Supplications & Duas ('mafatih')
  * 3. Shia Ithna Ashari Adhan Player ('adhan')
+ * 4. Abdul Rahman Mossad Standalone Recitations ('mossad')
  * 
  * Prevents multiple religious audios from clashing simultaneously,
  * coordinates Screen WakeLock, and ensures clean lockscreen MediaSession transitions.
  */
 
-export type AudioSource = 'quran' | 'mafatih' | 'adhan';
+export type AudioSource = 'quran' | 'mafatih' | 'adhan' | 'mossad';
 
 class AudioFocusCoordinator {
   private currentFocus: AudioSource | null = null;
@@ -41,6 +42,13 @@ class AudioFocusCoordinator {
         }
       });
 
+      window.addEventListener('pause-mossad-audio', () => {
+        if (this.currentFocus === 'mossad') {
+          this.currentFocus = null;
+          this.notify();
+        }
+      });
+
       // Handle visibility changes for Screen WakeLock
       if (typeof document !== 'undefined') {
         document.addEventListener('visibilitychange', () => {
@@ -61,7 +69,6 @@ class AudioFocusCoordinator {
       return true;
     }
 
-    const previous = this.currentFocus;
     this.currentFocus = source;
 
     if (typeof window !== 'undefined') {
@@ -83,6 +90,13 @@ class AudioFocusCoordinator {
       if (source !== 'adhan') {
         try {
           window.dispatchEvent(new CustomEvent('pause-adhan-audio'));
+        } catch {}
+      }
+
+      // Pause standalone Mossad audio if another source requested focus
+      if (source !== 'mossad') {
+        try {
+          window.dispatchEvent(new CustomEvent('pause-mossad-audio'));
         } catch {}
       }
     }

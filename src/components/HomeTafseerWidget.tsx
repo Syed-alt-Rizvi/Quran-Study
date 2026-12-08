@@ -82,7 +82,7 @@ export default function HomeTafseerWidget({ onOpenSurahTafseer }: HomeTafseerWid
           }
         }}
         className="mb-3 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl liquid-glass-card glass-amber-fusion border border-amber-400/30 dark:border-amber-500/20 shadow-xs hover:border-amber-400/60 active:scale-[0.99] transition-all flex items-center justify-between gap-2 cursor-pointer select-none"
-        title="View Daily Tafseer"
+        title={isUrdu ? 'روزانہ کی تفسیر دیکھیں' : 'View Daily Tafseer'}
       >
         <div className="flex items-center gap-2.5 min-w-0">
           <BookOpen size={17} strokeWidth={1.6} className="text-amber-600 dark:text-amber-400 shrink-0" />
@@ -134,7 +134,7 @@ export default function HomeTafseerWidget({ onOpenSurahTafseer }: HomeTafseerWid
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
-              title="Tafseer Namoona (Ayatollah Naser Makarim Shirazi)"
+              title={isUrdu ? 'تفسیرِ نمونہ (آیت اللہ ناصر مکارم شیرازی)' : 'Tafseer Namoona (Ayatollah Naser Makarim Shirazi)'}
             >
               {isUrdu ? 'نمونہ' : 'Namoona'}
             </button>
@@ -148,7 +148,7 @@ export default function HomeTafseerWidget({ onOpenSurahTafseer }: HomeTafseerWid
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
-              title="Al-Kauthar fi Tafseer (Allama Mohsin Ali Najafi)"
+              title={isUrdu ? 'تفسیر الکوثر (علامہ محسن علی نجفی)' : 'Al-Kauthar fi Tafseer (Allama Mohsin Ali Najafi)'}
             >
               {isUrdu ? 'الکوثر' : 'Al-Kauthar'}
             </button>
@@ -161,8 +161,8 @@ export default function HomeTafseerWidget({ onOpenSurahTafseer }: HomeTafseerWid
               setIsExpanded(false);
             }}
             className="p-1.5 rounded-xl liquid-glass text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors cursor-pointer border border-white/30 dark:border-white/10"
-            title="Collapse Daily Tafseer"
-            aria-label="Collapse"
+            title={isUrdu ? 'روزانہ تفسیر بند کریں' : 'Collapse Daily Tafseer'}
+            aria-label={isUrdu ? 'بند کریں' : 'Collapse'}
           >
             <ChevronUp size={15} strokeWidth={1.6} />
           </button>
@@ -199,7 +199,7 @@ export default function HomeTafseerWidget({ onOpenSurahTafseer }: HomeTafseerWid
         {/* Clean Unboxed Key Themes with Typographic Separator */}
         {item.tafseerNamoona.keyThemes && item.tafseerNamoona.keyThemes.length > 0 && (
           <div className="flex items-center gap-1.5 flex-wrap mt-2.5 pt-2 border-t border-white/20 dark:border-white/10 text-[11px] text-slate-500 dark:text-slate-400">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Themes:</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-300">{isUrdu ? 'موضوعات:' : 'Themes:'}</span>
             {item.tafseerNamoona.keyThemes.map((theme, idx) => (
               <React.Fragment key={`theme-${idx}`}>
                 {idx > 0 && <span aria-hidden="true" className="text-slate-400/80">·</span>}
@@ -216,7 +216,7 @@ export default function HomeTafseerWidget({ onOpenSurahTafseer }: HomeTafseerWid
           <button
             onClick={handlePrev}
             className="px-2.5 py-1 rounded-xl text-xs font-medium liquid-glass border border-white/40 dark:border-white/10 hover:border-amber-400 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-            title="Previous Ayah"
+            title={isUrdu ? 'پچھلی آیت' : 'Previous Ayah'}
           >
             &larr;
           </button>
@@ -226,15 +226,15 @@ export default function HomeTafseerWidget({ onOpenSurahTafseer }: HomeTafseerWid
           <button
             onClick={handleNext}
             className="px-2.5 py-1 rounded-xl text-xs font-medium liquid-glass border border-white/40 dark:border-white/10 hover:border-amber-400 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
-            title="Next Ayah"
+            title={isUrdu ? 'اگلی آیت' : 'Next Ayah'}
           >
             &rarr;
           </button>
           <button
             onClick={handleShare}
-            className="p-1.5 rounded-xl liquid-glass border border-white/40 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors ml-1 cursor-pointer"
-            title="Copy Ayah and Tafseer text"
-            aria-label="Copy"
+            className="p-1.5 rounded-xl liquid-glass border border-white/40 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors ms-1 cursor-pointer"
+            title={isUrdu ? 'آیت اور تفسیر نقل کریں' : 'Copy Ayah and Tafseer text'}
+            aria-label={isUrdu ? 'نقل کریں' : 'Copy'}
           >
             {copied ? <Check size={14} className="text-emerald-500" /> : <Share2 size={14} />}
           </button>

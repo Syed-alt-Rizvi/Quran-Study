@@ -9,8 +9,6 @@
  *    gapless playback without 2-5 second network stall on every verse.
  */
 import { Ayah } from '../api';
-import { isMossadAudioAvailable, getMossadAudioForSurah } from '../data/abdulRahmanMossadAudio';
-import { useSettingsStore } from '../store';
 
 export interface ReciterProfile {
   id: string;
@@ -22,14 +20,6 @@ export interface ReciterProfile {
 }
 
 export const QURAN_RECITERS: Record<string, ReciterProfile> = {
-  'ar.mossad': {
-    id: 'ar.mossad',
-    name: 'Abdul Rahman Mossad',
-    arabicName: 'عبد الرحمن مسعد',
-    subfolder: 'Abdul_Rahman_Mossad',
-    bitrate: '128',
-    style: 'Egypt • Soothing & Melodic (36 Surahs)'
-  },
   'ar.alafasy': {
     id: 'ar.alafasy',
     name: 'Mishary Rashid Alafasy',
@@ -109,10 +99,6 @@ export interface AyahAudioSources {
   surahNumber: number;
   ayahInSurah: number;
   globalAyahNumber: number;
-  isMossadDirect?: boolean;
-  mossadPartIndex?: number;
-  mossadPartTitle?: string;
-  isFallbackForReciter?: boolean;
 }
 
 /**
@@ -123,8 +109,7 @@ export function resolveAyahAudio(
   ayah: Ayah | null | undefined,
   contextSurahId: number | null,
   reciterId: string,
-  forceMirrorFallback: boolean = false,
-  requestedPartIndex?: number
+  forceMirrorFallback: boolean = false
 ): AyahAudioSources {
   const profile = QURAN_RECITERS[reciterId] || QURAN_RECITERS['ar.alafasy'];
 
@@ -148,47 +133,6 @@ export function resolveAyahAudio(
   // Format 3-digit identifiers for EveryAyah mirror (e.g. 001007.mp3)
   const sStr = String(surahNumber).padStart(3, '0');
   const aStr = String(ayahInSurah).padStart(3, '0');
-
-  // Sheikh Abdul Rahman Mossad Custom Collection (36 Surahs)
-  if (reciterId === 'ar.mossad') {
-    if (isMossadAudioAvailable(surahNumber)) {
-      const partIdx = requestedPartIndex || useSettingsStore.getState().mossadSelectedParts?.[surahNumber] || 1;
-      const mossadTrack = getMossadAudioForSurah(surahNumber, partIdx);
-      if (mossadTrack) {
-        const mirrorFallbackUrl = `https://everyayah.com/data/Alafasy_128kbps/${sStr}${aStr}.mp3`;
-        return {
-          primaryUrl: mossadTrack.url,
-          backupUrl: mirrorFallbackUrl,
-          activeUrl: forceMirrorFallback ? mirrorFallbackUrl : mossadTrack.url,
-          isMirrorActive: !forceMirrorFallback,
-          surahNumber,
-          ayahInSurah,
-          globalAyahNumber,
-          isMossadDirect: !forceMirrorFallback,
-          mossadPartIndex: mossadTrack.partIndex,
-          mossadPartTitle: mossadTrack.title,
-          isFallbackForReciter: false
-        };
-      }
-    }
-
-    // Graceful fallback for surahs not in his 36-collection (e.g. Al-Fatiha, Al-Kahf)
-    const fallbackProfile = QURAN_RECITERS['ar.alafasy'];
-    const mirrorUrl = `https://everyayah.com/data/${fallbackProfile.subfolder}/${sStr}${aStr}.mp3`;
-    const cdnUrl = `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyahNumber}.mp3`;
-    const activeUrl = forceMirrorFallback || isCdnDegraded() ? cdnUrl : mirrorUrl;
-    return {
-      primaryUrl: mirrorUrl,
-      backupUrl: cdnUrl,
-      activeUrl,
-      isMirrorActive: activeUrl === mirrorUrl,
-      surahNumber,
-      ayahInSurah,
-      globalAyahNumber,
-      isMossadDirect: false,
-      isFallbackForReciter: true
-    };
-  }
 
   const mirrorUrl = `https://everyayah.com/data/${profile.subfolder}/${sStr}${aStr}.mp3`;
 
@@ -216,9 +160,7 @@ export function resolveAyahAudio(
     isMirrorActive: !shouldUseBackupCdn,
     surahNumber,
     ayahInSurah,
-    globalAyahNumber,
-    isMossadDirect: false,
-    isFallbackForReciter: false
+    globalAyahNumber
   };
 }
 

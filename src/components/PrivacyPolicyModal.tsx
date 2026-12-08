@@ -20,6 +20,8 @@ export default function PrivacyPolicyModal({
   const [activeTab, setActiveTab] = useState<'privacy' | 'terms' | 'deletion' | 'licenses'>(initialTab);
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false);
   const [dataDeleted, setDataDeleted] = useState(false);
+  const appLanguage = useSettingsStore((s) => s.appLanguage);
+  const isUrdu = appLanguage === 'ur';
 
   useEffect(() => {
     if (deleteConfirmOpen) {
@@ -66,6 +68,7 @@ export default function PrivacyPolicyModal({
             initial={{ opacity: 0, scale: 0.95, y: 15 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
+            dir={isUrdu ? 'rtl' : 'ltr'}
             className="relative w-full max-w-2xl max-h-[85vh] liquid-glass-dock rounded-3xl shadow-2xl border border-white/40 dark:border-white/10 flex flex-col overflow-hidden z-10 backdrop-blur-3xl"
           >
             {/* Header */}
@@ -73,58 +76,59 @@ export default function PrivacyPolicyModal({
               <div className="flex items-center gap-2">
                 <ShieldCheck className="text-emerald-600 dark:text-emerald-400" size={22} />
                 <h3 className="font-bold text-slate-800 dark:text-slate-100 text-base sm:text-lg">
-                  Legal & Data Safety
+                  {isUrdu ? 'قانونی شرائط اور ڈیٹا تحفظ' : 'Legal & Data Safety'}
                 </h3>
               </div>
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                aria-label={isUrdu ? 'بند کریں' : 'Close'}
               >
                 <X size={18} />
               </button>
             </div>
 
             {/* Navigation Tabs */}
-            <div className="flex border-b border-white/20 dark:border-white/10 liquid-glass px-4 text-xs font-semibold">
+            <div className="flex overflow-x-auto scrollbar-none border-b border-white/20 dark:border-white/10 liquid-glass px-4 text-xs font-semibold">
               <button
                 onClick={() => setActiveTab('privacy')}
-                className={`py-3 px-3 border-b-2 transition-colors ${
+                className={`py-3 px-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   activeTab === 'privacy'
                     ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold'
                     : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                 }`}
               >
-                Privacy Policy
+                {isUrdu ? 'رازداری کی پالیسی' : 'Privacy Policy'}
               </button>
               <button
                 onClick={() => setActiveTab('terms')}
-                className={`py-3 px-3 border-b-2 transition-colors ${
+                className={`py-3 px-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   activeTab === 'terms'
                     ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold'
                     : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                 }`}
               >
-                Terms & UGC
+                {isUrdu ? 'شرائط و ضوابط' : 'Terms & UGC'}
               </button>
               <button
                 onClick={() => setActiveTab('deletion')}
-                className={`py-3 px-3 border-b-2 transition-colors ${
+                className={`py-3 px-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   activeTab === 'deletion'
                     ? 'border-rose-600 text-rose-700 dark:text-rose-400 font-bold'
                     : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                 }`}
               >
-                Data Deletion
+                {isUrdu ? 'ڈیٹا حذف کریں' : 'Data Deletion'}
               </button>
               <button
                 onClick={() => setActiveTab('licenses')}
-                className={`py-3 px-3 border-b-2 transition-colors ${
+                className={`py-3 px-3 border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   activeTab === 'licenses'
                     ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold'
                     : 'border-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'
                 }`}
               >
-                Open Source
+                {isUrdu ? 'اوپن سورس لائسنس' : 'Open Source'}
               </button>
             </div>
 
@@ -132,41 +136,56 @@ export default function PrivacyPolicyModal({
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               {activeTab === 'privacy' && (
                 <div className="space-y-4">
-                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200/60 dark:border-emerald-800/40 text-xs text-emerald-900 dark:text-emerald-200">
-                    <strong>Zero Ads • Zero Trackers • 100% Free Islamic Resource</strong>
+                  <div className="p-3 bg-emerald-50/70 dark:bg-emerald-950/40 rounded-xl border border-emerald-200/60 dark:border-emerald-800/40 text-xs text-emerald-900 dark:text-emerald-200">
+                    <strong>
+                      {isUrdu ? 'اشتہارات سے پاک • کوئی ٹریکنگ نہیں • ۱۰۰٪ مفت اسلامی وسیلہ' : 'Zero Ads • Zero Trackers • 100% Free Islamic Resource'}
+                    </strong>
                     <p className="mt-1 text-[11px] opacity-90">
-                      Shia Quran does not sell your data, display commercial ads, or track you across apps.
+                      {isUrdu
+                        ? 'شیعہ مرکز آپ کا ذاتی ڈیٹا فروخت نہیں کرتا، اشتہارات نہیں دکھاتا، اور نہ ہی آپ کی نگرانی کرتا ہے۔'
+                        : 'Shia Quran does not sell your data, display commercial ads, or track you across apps.'}
                     </p>
                   </div>
 
                   <div>
                     <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">
-                      1. Information Collected
+                      {isUrdu ? '۱۔ محفوظ کی جانے والی معلومات' : '1. Information Collected'}
                     </h4>
                     <p>
-                      <strong>Local Storage:</strong> Your bookmarks, reading position, saved notes, custom Arabic font selections, and recitation speed are stored entirely on your local device.
+                      <strong>{isUrdu ? 'مقامی اسٹوریج:' : 'Local Storage:'}</strong>{' '}
+                      {isUrdu
+                        ? 'آپ کے بک مارکس، آخری تلاوت کا مقام، ذاتی نوٹس اور فونٹ سیٹنگز مکمل طور پر آپ کے اپنے آلے میں محفوظ رہتی ہیں۔'
+                        : 'Your bookmarks, reading position, saved notes, custom Arabic font selections, and recitation speed are stored entirely on your local device.'}
                     </p>
                     <p className="mt-1">
-                      <strong>Community Reflections:</strong> When you share an Ayah reflection, your chosen display name and comment text are stored securely in Google Cloud Firestore solely to render the community discussion feed.
+                      <strong>{isUrdu ? 'کمیونٹی تبصرے:' : 'Community Reflections:'}</strong>{' '}
+                      {isUrdu
+                        ? 'جب آپ کوئی تبصرہ یا سوال پوسٹ کرتے ہیں تو آپ کا منتخب نام اور متن محفوظ کلاؤڈ ڈیٹابیس میں کمیونٹی فیڈ کیلئے محفوظ ہوتا ہے۔'
+                        : 'When you share an Ayah reflection, your chosen display name and comment text are stored securely in Google Cloud Firestore solely to render the community discussion feed.'}
                     </p>
                   </div>
 
                   <div>
                     <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">
-                      2. Cloud Infrastructure & Third-Party APIs
+                      {isUrdu ? '۲۔ کلاؤڈ اور آڈیو سروسز' : '2. Cloud Infrastructure & Third-Party APIs'}
                     </h4>
                     <p>
-                      We utilize Google Firebase Firestore for storing reflections and moderation reports, and reputable Quran audio CDNs (EveryAyah, AlQuran Cloud) to stream recitations.
+                      {isUrdu
+                        ? 'تبادلۂ خیال اور رپورٹس کیلئے Google Firebase جبکہ قرآنی تلاوت اور تراجم کیلئے مستند سرورز (EveryAyah، AlQuran Cloud) استعمال کیے جاتے ہیں۔'
+                        : 'We utilize Google Firebase Firestore for storing reflections and moderation reports, and reputable Quran audio CDNs (EveryAyah, AlQuran Cloud) to stream recitations.'}
                     </p>
                   </div>
 
                   <div>
                     <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">
-                      3. Developer Contact
+                      {isUrdu ? '۳۔ ڈیولپر سے رابطہ' : '3. Developer Contact'}
                     </h4>
                     <p>
-                      Developer: <strong>Syed Murtaza Razavee</strong><br />
-                      Email: <a href="mailto:Syedmurtazarazavee@gmail.com" className="text-emerald-600 dark:text-emerald-400 underline">Syedmurtazarazavee@gmail.com</a>
+                      {isUrdu ? 'ڈیولپر:' : 'Developer:'} <strong>Syed Murtaza Razavee</strong><br />
+                      {isUrdu ? 'ای میل:' : 'Email:'}{' '}
+                      <a href="mailto:Syedmurtazarazavee@gmail.com" className="text-emerald-600 dark:text-emerald-400 underline" dir="ltr">
+                        Syedmurtazarazavee@gmail.com
+                      </a>
                     </p>
                   </div>
 
@@ -177,7 +196,7 @@ export default function PrivacyPolicyModal({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
                     >
-                      <span>Open Web Privacy Policy URL</span>
+                      <span>{isUrdu ? 'ویب پرائیویسی پالیسی دیکھیں' : 'Open Web Privacy Policy URL'}</span>
                       <ExternalLink size={14} />
                     </a>
                   </div>
@@ -188,28 +207,34 @@ export default function PrivacyPolicyModal({
                 <div className="space-y-4">
                   <div>
                     <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">
-                      Community Guidelines & User Conduct
+                      {isUrdu ? 'کمیونٹی اصول اور صارف کا طرزِ عمل' : 'Community Guidelines & User Conduct'}
                     </h4>
                     <p>
-                      This application is intended for reverent, peaceful study of the Quran and Tafseer.
+                      {isUrdu
+                        ? 'یہ ایپلیکیشن قرآن و تفسیر کے باادب اور پُرامن مطالعے کیلئے بنائی گئی ہے۔'
+                        : 'This application is intended for reverent, peaceful study of the Quran and Tafseer.'}
                     </p>
                   </div>
 
-                  <div className="p-3 bg-amber-50 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
-                    <strong className="block mb-1 font-semibold">Strict UGC Standards:</strong>
-                    <ul className="list-disc pl-4 space-y-1 text-[11px]">
-                      <li>No hate speech, bigotry, or sectarian provocation.</li>
-                      <li>No harassment, abusive commentary, or profane speech.</li>
-                      <li>No spam, scam links, or commercial solicitation.</li>
+                  <div className="p-3 bg-amber-50/70 dark:bg-amber-950/30 rounded-xl border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+                    <strong className="block mb-1 font-semibold">
+                      {isUrdu ? 'سخت کمیونٹی معیارات:' : 'Strict UGC Standards:'}
+                    </strong>
+                    <ul className="list-disc pl-4 pr-4 space-y-1 text-[11px]">
+                      <li>{isUrdu ? 'کسی قسم کی نفرت انگیزی، تعصب یا فرقہ وارانہ اشتعال انگیزی ممنوع ہے۔' : 'No hate speech, bigotry, or sectarian provocation.'}</li>
+                      <li>{isUrdu ? 'بدسلوکی، توہین آمیز گفتگو یا نازیبا الفاظ کی اجازت نہیں ہے۔' : 'No harassment, abusive commentary, or profane speech.'}</li>
+                      <li>{isUrdu ? 'اسپیم، مشکوک لنکس یا تجارتی تشہیر ممنوع ہے۔' : 'No spam, scam links, or commercial solicitation.'}</li>
                     </ul>
                   </div>
 
                   <div>
                     <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">
-                      Content Moderation & User Safety
+                      {isUrdu ? 'مواد کی نگرانی اور صارف تحفظ' : 'Content Moderation & User Safety'}
                     </h4>
                     <p>
-                      Every user has the right to report inappropriate comments and mute/block authors. Our moderation team reviews all flagged content within 24 hours and takes strict action including permanent device blocking.
+                      {isUrdu
+                        ? 'ہر صارف کو نامناسب تبصروں کو رپورٹ کرنے اور صارفین کو بلاک کرنے کا حق حاصل ہے۔ ہماری ٹیم ۲۴ گھنٹوں میں شکایات کا جائزہ لے کر سخت کارروائی کرتی ہے۔'
+                        : 'Every user has the right to report inappropriate comments and mute/block authors. Our moderation team reviews all flagged content within 24 hours and takes strict action including permanent device blocking.'}
                     </p>
                   </div>
 
@@ -220,7 +245,7 @@ export default function PrivacyPolicyModal({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
                     >
-                      <span>Open Web Terms URL</span>
+                      <span>{isUrdu ? 'ویب شرائط و ضوابط دیکھیں' : 'Open Web Terms URL'}</span>
                       <ExternalLink size={14} />
                     </a>
                   </div>
@@ -229,48 +254,52 @@ export default function PrivacyPolicyModal({
 
               {activeTab === 'deletion' && (
                 <div className="space-y-4">
-                  <div className="p-3 bg-rose-50 dark:bg-rose-950/30 rounded-xl border border-rose-200 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200">
-                    <strong>Google Play User Data Deletion Compliance</strong>
+                  <div className="p-3 bg-rose-50/70 dark:bg-rose-950/30 rounded-xl border border-rose-200 dark:border-rose-800 text-xs text-rose-900 dark:text-rose-200">
+                    <strong>{isUrdu ? 'صارف کے ڈیٹا کو حذف کرنے کا مکمل حق' : 'Google Play User Data Deletion Compliance'}</strong>
                     <p className="mt-1 text-[11px] opacity-90">
-                      You have full rights to erase all stored data, your guest account profile, and reset your reading records at any time.
+                      {isUrdu
+                        ? 'آپ کو کسی بھی وقت اپنا محفوظ ڈیٹا، پروفائل اور مطالعے کا ریکارڈ مکمل طور پر حذف کرنے کا اختیار حاصل ہے۔'
+                        : 'You have full rights to erase all stored data, your guest account profile, and reset your reading records at any time.'}
                     </p>
                   </div>
 
                   <div className="space-y-2">
                     <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm">
-                      Delete In-App Data & Profile
+                      {isUrdu ? 'ایپ کا مقامی ڈیٹا اور پروفائل حذف کریں' : 'Delete In-App Data & Profile'}
                     </h4>
                     <p className="text-xs text-slate-600 dark:text-slate-400">
-                      Pressing the button below will immediately wipe your guest profile ID, local bookmarks, reading progress, and personal Tafseer notes.
+                      {isUrdu
+                        ? 'نیچے دیا گیا بٹن دبانے سے آپ کی مہمان پروفائل، مقامی بک مارکس، مطالعے کی پیش رفت اور ذاتی نوٹس فوراً مٹ جائیں گے۔'
+                        : 'Pressing the button below will immediately wipe your guest profile ID, local bookmarks, reading progress, and personal Tafseer notes.'}
                     </p>
 
                     {!deleteConfirmOpen ? (
                       <button
                         onClick={() => setDeleteConfirmOpen(true)}
-                        className="mt-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-2 transition-all shadow-xs"
+                        className="mt-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center gap-2 transition-all shadow-xs cursor-pointer"
                       >
                         <Trash2 size={16} />
-                        <span>Delete My Profile & Local Data</span>
+                        <span>{isUrdu ? 'میرا پروفائل اور مقامی ڈیٹا حذف کریں' : 'Delete My Profile & Local Data'}</span>
                       </button>
                     ) : (
-                      <div className="p-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 space-y-3">
+                      <div className="p-4 rounded-xl liquid-glass border border-rose-300/60 dark:border-rose-700/60 space-y-3">
                         <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-xs">
                           <AlertTriangle size={18} />
-                          <span>Are you absolutely sure? This cannot be undone.</span>
+                          <span>{isUrdu ? 'کیا آپ کو یقین ہے؟ یہ عمل واپس نہیں ہو سکے گا۔' : 'Are you absolutely sure? This cannot be undone.'}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <button
                             onClick={handleDeleteAllData}
                             disabled={dataDeleted}
-                            className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs"
+                            className="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer"
                           >
-                            {dataDeleted ? 'Data Wiped!' : 'Yes, Delete Everything'}
+                            {dataDeleted ? (isUrdu ? 'ڈیٹا حذف ہو گیا!' : 'Data Wiped!') : (isUrdu ? 'جی ہاں، سب حذف کریں' : 'Yes, Delete Everything')}
                           </button>
                           <button
                             onClick={() => setDeleteConfirmOpen(false)}
-                            className="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold"
+                            className="px-4 py-2 rounded-lg liquid-glass text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer"
                           >
-                            Cancel
+                            {isUrdu ? 'منسوخ کریں' : 'Cancel'}
                           </button>
                         </div>
                       </div>
@@ -279,10 +308,14 @@ export default function PrivacyPolicyModal({
 
                   <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
                     <h4 className="font-bold text-slate-900 dark:text-slate-100 text-sm mb-1">
-                      Request Cloud Database Purge
+                      {isUrdu ? 'کلاؤڈ ڈیٹابیس سے ڈیٹا ہٹانے کی درخواست' : 'Request Cloud Database Purge'}
                     </h4>
                     <p className="text-xs text-slate-600 dark:text-slate-400">
-                      To delete cloud reflections you previously submitted, email us at <a href="mailto:Syedmurtazarazavee@gmail.com" className="text-emerald-600 dark:text-emerald-400 underline">Syedmurtazarazavee@gmail.com</a> or visit our online deletion portal:
+                      {isUrdu ? (
+                        <>اپنے پہلے سے پوسٹ کیے گئے کلاؤڈ تبصرے حذف کرانے کیلئے <a href="mailto:Syedmurtazarazavee@gmail.com" className="text-emerald-600 dark:text-emerald-400 underline" dir="ltr">Syedmurtazarazavee@gmail.com</a> پر ای میل کریں یا آن لائن پورٹل دیکھیں:</>
+                      ) : (
+                        <>To delete cloud reflections you previously submitted, email us at <a href="mailto:Syedmurtazarazavee@gmail.com" className="text-emerald-600 dark:text-emerald-400 underline">Syedmurtazarazavee@gmail.com</a> or visit our online deletion portal:</>
+                      )}
                     </p>
                     <a
                       href="/data-deletion"
@@ -290,7 +323,7 @@ export default function PrivacyPolicyModal({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline mt-2"
                     >
-                      <span>Web Account Deletion Portal</span>
+                      <span>{isUrdu ? 'ویب اکاؤنٹ ڈیلیشن پورٹل' : 'Web Account Deletion Portal'}</span>
                       <ExternalLink size={14} />
                     </a>
                   </div>
@@ -299,15 +332,17 @@ export default function PrivacyPolicyModal({
 
               {activeTab === 'licenses' && (
                 <div className="space-y-4">
-                  <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
-                    <strong>Open Source Software & Font Attributions</strong>
+                  <div className="p-3 liquid-glass rounded-xl border border-white/30 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">
+                    <strong>{isUrdu ? 'اوپن سورس سافٹ ویئر اور فونٹس کا اعتراف' : 'Open Source Software & Font Attributions'}</strong>
                     <p className="mt-1 text-[11px] opacity-90">
-                      Shia Quran proudly incorporates open-source software libraries and freely licensed Arabic typography in compliance with their respective licenses.
+                      {isUrdu
+                        ? 'شیعہ مرکز ان کے متعلقہ لائسنسز کے مطابق اوپن سورس لائبریریز اور آزاد عربی خطاطی فونٹس کا شکر گزار ہے۔'
+                        : 'Shia Quran proudly incorporates open-source software libraries and freely licensed Arabic typography in compliance with their respective licenses.'}
                     </p>
                   </div>
 
                   <div className="space-y-3">
-                    <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                    <div className="p-3 rounded-xl border border-white/40 dark:border-white/10 liquid-glass">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">React & Vite</span>
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">MIT License</span>
@@ -317,7 +352,7 @@ export default function PrivacyPolicyModal({
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                    <div className="p-3 rounded-xl border border-white/40 dark:border-white/10 liquid-glass">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">Capacitor (@capacitor/*)</span>
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">MIT License</span>
@@ -327,7 +362,7 @@ export default function PrivacyPolicyModal({
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                    <div className="p-3 rounded-xl border border-white/40 dark:border-white/10 liquid-glass">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">Lucide Icons</span>
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">ISC License</span>
@@ -337,7 +372,7 @@ export default function PrivacyPolicyModal({
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                    <div className="p-3 rounded-xl border border-white/40 dark:border-white/10 liquid-glass">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">Amiri & Amiri Quran Fonts</span>
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">SIL OFL 1.1</span>
@@ -347,7 +382,7 @@ export default function PrivacyPolicyModal({
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                    <div className="p-3 rounded-xl border border-white/40 dark:border-white/10 liquid-glass">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">Scheherazade New & Lateef Fonts</span>
                         <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">SIL OFL 1.1</span>
@@ -377,7 +412,7 @@ export default function PrivacyPolicyModal({
                 onClick={onClose}
                 className="px-5 py-2 rounded-xl liquid-glass border border-white/30 dark:border-white/10 hover:border-emerald-500/50 text-slate-800 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
               >
-                Close
+                {isUrdu ? 'بند کریں' : 'Close'}
               </button>
             </div>
           </motion.div>

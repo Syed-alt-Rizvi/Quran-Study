@@ -125,7 +125,11 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
       .catch(err => {
         console.error("Failed to fetch surahs:", err);
         if (surahs.length === 0) {
-          setError("Unable to load Quran chapters. Please check your internet connection.");
+          setError(
+            appLanguage === 'ur'
+              ? 'قرآن پاک کی سورتیں لوڈ نہیں ہو سکیں۔ براہ کرم اپنا انٹرنیٹ کنکشن چیک کریں۔'
+              : 'Unable to load Quran chapters. Please check your internet connection.'
+          );
         }
         setLoading(false);
       });
@@ -215,8 +219,8 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
                 onExit();
               }}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11px] font-bold rounded-full liquid-glass border border-slate-300/60 dark:border-white/15 text-slate-700 hover:text-emerald-700 dark:text-slate-200 dark:hover:text-amber-300 hover:border-emerald-500/40 dark:hover:border-amber-400/40 shadow-2xs transition-all active:scale-95 cursor-pointer shrink-0"
-              title="Exit App (Dua e Khatm e Quran)"
-              aria-label="Exit App and Recite Dua e Khatm e Quran"
+              title={isUrdu ? 'ایپ بند کریں (دعائے ختمِ قرآن)' : 'Exit App (Dua e Khatm e Quran)'}
+              aria-label={isUrdu ? 'ایپ بند کریں اور دعائے ختمِ قرآن پڑھیں' : 'Exit App and Recite Dua e Khatm e Quran'}
             >
               <LogOut size={13} strokeWidth={2.2} className="shrink-0" />
               <span className="hidden sm:inline font-bold">{t('exit', appLanguage)}</span>
@@ -228,7 +232,10 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
       <main className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4 pb-28 sm:pb-32 pb-safe overflow-x-hidden min-w-0">
         {/* Last Read Ayah Quick Resume (Clean, single-line bold pill) */}
         {lastRead && activeTab === 'quran' && typeof lastRead.surahId === 'number' && lastRead.surahId >= 1 && lastRead.surahId <= 114 && (
-          <div className="mb-3.5 px-3.5 py-2.5 rounded-2xl liquid-glass border border-emerald-500/30 dark:border-emerald-400/25 flex items-center justify-between gap-3 shadow-xs">
+          <div
+            dir={isUrdu ? 'rtl' : 'ltr'}
+            className="mb-3.5 px-3.5 py-2.5 rounded-2xl liquid-glass border border-emerald-500/30 dark:border-emerald-400/25 flex items-center justify-between gap-3 shadow-xs"
+          >
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-xl bg-emerald-600/15 dark:bg-emerald-400/15 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
                 <BookOpen size={16} strokeWidth={2.4} />
@@ -251,7 +258,7 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
               className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-extrabold text-xs rounded-xl transition-all shadow-xs flex items-center gap-1 cursor-pointer shrink-0"
             >
               <span>{appLanguage === 'ur' ? 'پڑھیں' : 'Resume'}</span>
-              <ChevronRight size={14} strokeWidth={2.6} />
+              <ChevronRight size={14} strokeWidth={2.6} className={isUrdu ? 'rotate-180' : ''} />
             </button>
           </div>
         )}
@@ -263,7 +270,9 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
               <Loader2 className="w-6 h-6 animate-spin" />
             </div>
             <p className="text-xs font-black text-slate-600 dark:text-slate-300 uppercase tracking-widest">
-              Loading {activeTab.toUpperCase()}...
+              {isUrdu
+                ? `${({ quran: 'قرآنِ پاک', mafatih: 'مفاتیح الجنان', adhan: 'اوقاتِ نماز', calendar: 'اسلامی تقویم', qibla: 'سمتِ قبلہ', discuss: 'تبادلۂ خیال' } as Record<string, string>)[activeTab] || ''} لوڈ ہو رہا ہے...`
+                : `Loading ${activeTab.toUpperCase()}...`}
             </p>
           </div>
         }>
@@ -280,8 +289,8 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
           ) : (
             <div>
               {/* Sleek, Bold Quran Search Input */}
-              <div className="relative mb-3 group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-emerald-700 dark:text-emerald-400">
+              <div className="relative mb-3 group" dir={isUrdu ? 'rtl' : 'ltr'}>
+                <div className={`absolute inset-y-0 ${isUrdu ? 'right-0 pr-3.5' : 'left-0 pl-3.5'} flex items-center pointer-events-none text-emerald-700 dark:text-emerald-400`}>
                   <Search size={18} strokeWidth={2.4} />
                 </div>
                 <input
@@ -295,9 +304,9 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
-                    title="Clear search"
-                    aria-label="Clear search"
+                    className={`absolute inset-y-0 ${isUrdu ? 'left-0 pl-3.5' : 'right-0 pr-3.5'} flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer`}
+                    title={isUrdu ? 'تلاش صاف کریں' : 'Clear search'}
+                    aria-label={isUrdu ? 'تلاش صاف کریں' : 'Clear search'}
                   >
                     <X size={16} strokeWidth={2.4} />
                   </button>
@@ -337,28 +346,32 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
                   ))}
                 </div>
               ) : error && surahs.length === 0 ? (
-                <div className="p-8 text-center liquid-glass-card border border-white/40 dark:border-white/10 rounded-2xl shadow-xs max-w-md mx-auto my-4">
+                <div dir={isUrdu ? 'rtl' : 'ltr'} className="p-8 text-center liquid-glass-card border border-white/40 dark:border-white/10 rounded-2xl shadow-xs max-w-md mx-auto my-4">
                   <AlertTriangle size={24} className="text-rose-500 mx-auto mb-2" />
-                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-sm mb-1">Failed to Load</h3>
+                  <h3 className="font-extrabold text-slate-900 dark:text-slate-100 text-sm mb-1">
+                    {isUrdu ? 'لوڈ کرنے میں دشواری' : 'Failed to Load'}
+                  </h3>
                   <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-3">{error}</p>
                   <button
                     onClick={loadSurahs}
                     className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer"
                   >
-                    Retry
+                    {isUrdu ? 'دوبارہ کوشش کریں' : 'Retry'}
                   </button>
                 </div>
               ) : quranMode === 'surah' ? (
                 filteredSurahs.length === 0 ? (
-                  <div className="text-center py-10 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/60 dark:border-slate-800">
+                  <div dir={isUrdu ? 'rtl' : 'ltr'} className="text-center py-10 px-4 liquid-glass-card rounded-2xl border border-white/40 dark:border-white/10">
                     <p className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">
-                      No Surahs found matching &ldquo;{searchQuery}&rdquo;
+                      {isUrdu
+                        ? `"${searchQuery}" کے مطابق کوئی سورۃ نہیں ملی`
+                        : `No Surahs found matching "${searchQuery}"`}
                     </p>
                     <button
                       onClick={() => setSearchQuery('')}
                       className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
                     >
-                      Clear search
+                      {t('clear', appLanguage)}
                     </button>
                   </div>
                 ) : (
@@ -477,9 +490,9 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
         </Suspense>
 
         {/* Standardized Global Footer */}
-        <footer className="mt-12 pt-6 pb-8 border-t border-white/20 dark:border-white/10 text-center">
+        <footer className="mt-12 pt-6 pb-8 border-t border-white/20 dark:border-white/10 text-center" dir={isUrdu ? 'rtl' : 'ltr'}>
           <p className="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-wide">
-            &copy; 2026 Shia Markaz. All Rights Reserved.
+            &copy; {isUrdu ? '۲۰۲۶ شیعہ مرکز۔ جملہ حقوق محفوظ ہیں۔' : '2026 Shia Markaz. All Rights Reserved.'}
           </p>
         </footer>
       </main>

@@ -498,6 +498,7 @@ export interface NextPrayerInfo {
   key: ShiaPrayerKey;
   nameEn: string;
   nameAr: string;
+  nameUr: string;
   timeStr: string;
   time12: string;
   isAdhanTime: boolean; // True for Fajr, Dhuhr, Maghrib
@@ -505,20 +506,30 @@ export interface NextPrayerInfo {
   formattedCountdown: string;
 }
 
-export const SHIA_PRAYER_NAMES: Record<ShiaPrayerKey, { en: string; ar: string; isAdhan: boolean }> = {
-  fajr: { en: 'Fajr (Subh)', ar: 'الفجر', isAdhan: true },
-  sunrise: { en: 'Sunrise (Tulu)', ar: 'الشروق', isAdhan: false },
-  dhuhr: { en: 'Dhuhr (Zuhr)', ar: 'الظهر', isAdhan: true },
-  asr: { en: 'Asr', ar: 'العصر', isAdhan: false },
-  sunset: { en: 'Sunset (Ghurub)', ar: 'الغروب', isAdhan: false },
-  maghrib: { en: 'Maghrib', ar: 'المغرب', isAdhan: true },
-  isha: { en: 'Isha', ar: 'العشاء', isAdhan: false },
-  midnight: { en: 'Midnight (Nisf al-Layl)', ar: 'منتصف الليل', isAdhan: false }
+export const SHIA_PRAYER_NAMES: Record<ShiaPrayerKey, { en: string; ar: string; ur: string; isAdhan: boolean }> = {
+  fajr: { en: 'Fajr (Subh)', ar: 'الفجر', ur: 'فجر (صبح)', isAdhan: true },
+  sunrise: { en: 'Sunrise (Tulu)', ar: 'الشروق', ur: 'طلوعِ آفتاب', isAdhan: false },
+  dhuhr: { en: 'Dhuhr (Zuhr)', ar: 'الظهر', ur: 'ظہر', isAdhan: true },
+  asr: { en: 'Asr', ar: 'العصر', ur: 'عصر', isAdhan: false },
+  sunset: { en: 'Sunset (Ghurub)', ar: 'الغروب', ur: 'غروبِ آفتاب', isAdhan: false },
+  maghrib: { en: 'Maghrib', ar: 'المغرب', ur: 'مغرب', isAdhan: true },
+  isha: { en: 'Isha', ar: 'العشاء', ur: 'عشاء', isAdhan: false },
+  midnight: { en: 'Midnight (Nisf al-Layl)', ar: 'منتصف الليل', ur: 'نیمۂ شب', isAdhan: false }
 };
+
+export function formatCountdownLocalized(remainingSeconds: number, isUrdu: boolean): string {
+  const safe = Math.max(0, Math.floor(remainingSeconds));
+  const hours = Math.floor(safe / 3600);
+  const mins = Math.floor((safe % 3600) / 60);
+  const secs = safe % 60;
+  if (isUrdu) {
+    return `${hours}گھ ${mins.toString().padStart(2, '0')}م ${secs.toString().padStart(2, '0')}س`;
+  }
+  return `${hours}h ${mins.toString().padStart(2, '0')}m ${secs.toString().padStart(2, '0')}s`;
+}
 
 // Calculate next upcoming Shia prayer and remaining countdown
 export function getNextShiaPrayer(timings: ShiaPrayerTimings, now: Date = new Date()): NextPrayerInfo {
-  const currentMinutes = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
   const currentSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
 
   const orderedPrayers: ShiaPrayerKey[] = ['fajr', 'sunrise', 'dhuhr', 'asr', 'sunset', 'maghrib', 'isha', 'midnight'];
@@ -531,20 +542,17 @@ export function getNextShiaPrayer(timings: ShiaPrayerTimings, now: Date = new Da
 
     if (targetSeconds > currentSeconds) {
       const remainingSeconds = targetSeconds - currentSeconds;
-      const hours = Math.floor(remainingSeconds / 3600);
-      const mins = Math.floor((remainingSeconds % 3600) / 60);
-      const secs = Math.floor(remainingSeconds % 60);
-      const formattedCountdown = `${hours}h ${mins.toString().padStart(2, '0')}m ${secs.toString().padStart(2, '0')}s`;
 
       return {
         key,
         nameEn: SHIA_PRAYER_NAMES[key].en,
         nameAr: SHIA_PRAYER_NAMES[key].ar,
+        nameUr: SHIA_PRAYER_NAMES[key].ur,
         timeStr,
         time12: format12Hour(timeStr),
         isAdhanTime: SHIA_PRAYER_NAMES[key].isAdhan,
         remainingSeconds,
-        formattedCountdown
+        formattedCountdown: formatCountdownLocalized(remainingSeconds, false)
       };
     }
   }
@@ -553,19 +561,17 @@ export function getNextShiaPrayer(timings: ShiaPrayerTimings, now: Date = new Da
   const [fajrH, fajrM] = timings.fajr.split(':').map((n) => parseInt(n, 10));
   const tomorrowFajrSeconds = 24 * 3600 + fajrH * 3600 + fajrM * 60;
   const remainingSeconds = tomorrowFajrSeconds - currentSeconds;
-  const hours = Math.floor(remainingSeconds / 3600);
-  const mins = Math.floor((remainingSeconds % 3600) / 60);
-  const secs = Math.floor(remainingSeconds % 60);
 
   return {
     key: 'fajr',
     nameEn: SHIA_PRAYER_NAMES.fajr.en,
     nameAr: SHIA_PRAYER_NAMES.fajr.ar,
+    nameUr: SHIA_PRAYER_NAMES.fajr.ur,
     timeStr: timings.fajr,
     time12: format12Hour(timings.fajr),
     isAdhanTime: true,
     remainingSeconds,
-    formattedCountdown: `${hours}h ${mins.toString().padStart(2, '0')}m ${secs.toString().padStart(2, '0')}s`
+    formattedCountdown: formatCountdownLocalized(remainingSeconds, false)
   };
 }
 

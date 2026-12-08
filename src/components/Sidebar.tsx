@@ -110,7 +110,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
       }
 
       if (serverVer && serverVer !== bundled && bundled !== 'dev') {
-        setUpdateMessage('New published version found! Reloading latest build...');
+        setUpdateMessage(appLanguage === 'ur' ? 'نیا ورژن مل گیا ہے! تازہ ترین ایپ لوڈ ہو رہی ہے...' : 'New published version found! Reloading latest build...');
         if ('caches' in window) {
           try {
             const keys = await caches.keys();
@@ -132,11 +132,11 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
           window.location.href = window.location.pathname + '?_v=' + Date.now();
         }, 500);
       } else {
-        setUpdateMessage('App is on the latest published build!');
+        setUpdateMessage(appLanguage === 'ur' ? 'ایپ تازہ ترین ورژن پر ہے!' : 'App is on the latest published build!');
         setTimeout(() => setUpdateMessage(null), 3500);
       }
     } catch {
-      setUpdateMessage('Could not verify server version. Please check connection.');
+      setUpdateMessage(appLanguage === 'ur' ? 'سرور ورژن کی تصدیق نہیں ہو سکی۔ براہ کرم انٹرنیٹ چیک کریں۔' : 'Could not verify server version. Please check connection.');
       setTimeout(() => setUpdateMessage(null), 3000);
     } finally {
       setIsCheckingUpdate(false);
@@ -245,12 +245,29 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
     }
   };
 
+  const isUrdu = appLanguage === 'ur';
+
   const reciters = [
-    { name: 'Abdul Rahman Mossad', value: 'ar.mossad', desc: 'Egypt • Soothing & Melodic (36 Surahs)' },
-    { name: 'Mishary Rashid Alafasy', value: 'ar.alafasy', desc: 'Kuwait • Clear & Melodic' },
-    { name: 'Abdul Basit (Murattal)', value: 'ar.abdulbasitmurattal', desc: 'Egypt • Master Reciter' },
-    { name: 'Abdur-Rahman as-Sudais', value: 'ar.abdurrahmaansudais', desc: 'Makkah • Reverent Pace' },
-    { name: 'Mohamed Siddiq al-Minshawi', value: 'ar.minshawi', desc: 'Egypt • Emotional & Soulful' }
+    {
+      name: isUrdu ? 'مشاري راشد العفاسی' : 'Mishary Rashid Alafasy',
+      value: 'ar.alafasy',
+      desc: isUrdu ? 'کویت • واضح اور دلکش تلاوت' : 'Kuwait • Clear & Melodic'
+    },
+    {
+      name: isUrdu ? 'عبدالباسط (مرتل)' : 'Abdul Basit (Murattal)',
+      value: 'ar.abdulbasitmurattal',
+      desc: isUrdu ? 'مصر • استاد القراء' : 'Egypt • Master Reciter'
+    },
+    {
+      name: isUrdu ? 'عبدالرحمٰن السدیس' : 'Abdur-Rahman as-Sudais',
+      value: 'ar.abdurrahmaansudais',
+      desc: isUrdu ? 'مکہ • باوقار اندازِ تلاوت' : 'Makkah • Reverent Pace'
+    },
+    {
+      name: isUrdu ? 'محمد صدیق المنشاوی' : 'Mohamed Siddiq al-Minshawi',
+      value: 'ar.minshawi',
+      desc: isUrdu ? 'مصر • رقت انگیز اور روح پرور' : 'Egypt • Emotional & Soulful'
+    }
   ];
 
 
@@ -269,8 +286,6 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
         return a.ayahNumber - b.ayahNumber;
       });
   }, [bookmarks]);
-
-  const isUrdu = appLanguage === 'ur';
 
   const tabs: { id: TabCategory; label: string; icon: any; badge?: number }[] = [
     { id: 'display', label: isUrdu ? 'ترتیبات' : 'App', icon: Sliders },
@@ -302,6 +317,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
           animate={{ x: 0 }}
           exit={{ x: '100%' }}
           transition={{ type: 'spring', damping: 30, stiffness: 280 }}
+          dir={isUrdu ? 'rtl' : 'ltr'}
           className="fixed inset-y-0 right-0 z-[65] w-full max-w-md liquid-glass-dock shadow-[-20px_0_60px_-4px_rgba(0,0,0,0.6)] flex flex-col border-l border-white/40 dark:border-white/10 pb-safe backdrop-blur-3xl"
         >
           {/* Top Header */}
@@ -324,8 +340,8 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       onExitApp();
                     }}
                     className="p-2 rounded-xl text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-400 hover:bg-white/40 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
-                    title="Exit App (Dua e Khatm e Quran)"
-                    aria-label="Exit App and Recite Dua e Khatm e Quran"
+                    title={isUrdu ? 'ایپ بند کریں (دعائے ختمِ قرآن)' : 'Exit App (Dua e Khatm e Quran)'}
+                    aria-label={isUrdu ? 'ایپ بند کریں اور دعائے ختمِ قرآن پڑھیں' : 'Exit App and Recite Dua e Khatm e Quran'}
                   >
                     <LogOut size={18} strokeWidth={1.6} />
                   </button>
@@ -334,7 +350,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                   id="sidebar-close-btn"
                   onClick={() => { hapticImpact(ImpactStyle.Light); onClose(); }}
                   className="p-2 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-white/40 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
-                  aria-label="Close settings"
+                  aria-label={isUrdu ? 'ترتیبات بند کریں' : 'Close settings'}
                 >
                   <X size={18} strokeWidth={1.6} />
                 </button>
@@ -343,7 +359,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
 
             {/* User Profile & Greeting Bar */}
             <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl liquid-glass border border-white/35 dark:border-white/10 text-xs mb-3 shadow-2xs">
-              <div className="flex items-center gap-2 flex-1 mr-2 min-w-0">
+              <div className="flex items-center gap-2 flex-1 min-w-0">
                 <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-[10px] flex-shrink-0 shadow-xs">
                   {userName ? userName.charAt(0).toUpperCase() : <User size={12} />}
                 </div>
@@ -358,7 +374,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                         if (e.key === 'Enter') handleSaveName();
                         if (e.key === 'Escape') handleCancelName();
                       }}
-                      placeholder="Enter your name"
+                      placeholder={isUrdu ? 'اپنا نام درج کریں' : 'Enter your name'}
                       className="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-emerald-500 text-slate-800 dark:text-slate-100 text-xs w-full focus:outline-none focus:ring-1 focus:ring-emerald-500"
                       autoFocus
                     />
@@ -366,7 +382,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       id="sidebar-user-name-save"
                       onClick={handleSaveName}
                       className="p-1 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950 rounded-lg transition-colors cursor-pointer"
-                      title="Save name"
+                      title={isUrdu ? 'نام محفوظ کریں' : 'Save name'}
                     >
                       <Check size={14} />
                     </button>
@@ -374,7 +390,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       id="sidebar-user-name-cancel"
                       onClick={handleCancelName}
                       className="p-1 text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
-                      title="Cancel"
+                      title={isUrdu ? 'منسوخ کریں' : 'Cancel'}
                     >
                       <X size={14} />
                     </button>
@@ -386,10 +402,12 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       setIsEditingName(true);
                     }}
                     className="cursor-pointer group flex items-center gap-1.5 truncate"
-                    title="Click to change your name"
+                    title={isUrdu ? 'نام تبدیل کرنے کیلئے کلک کریں' : 'Click to change your name'}
                   >
                     <span className="font-semibold text-slate-800 dark:text-slate-200 truncate">
-                      {userName ? `Salam, ${userName}` : 'Salam alaykum'}
+                      {userName
+                        ? (isUrdu ? `سلام، ${userName}` : `Salam, ${userName}`)
+                        : (isUrdu ? 'سلام علیکم' : 'Salam alaykum')}
                     </span>
                     <FileEdit size={12} className="text-slate-400 group-hover:text-emerald-500 transition-colors flex-shrink-0" />
                   </div>
@@ -398,7 +416,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
 
               <div className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 flex-shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
-                <span>Offline Ready</span>
+                <span>{isUrdu ? 'آف لائن دستیاب' : 'Offline Ready'}</span>
               </div>
             </div>
 
@@ -477,7 +495,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                         {appLanguage === 'en' && <Check size={13} className="text-emerald-600 dark:text-emerald-400" />}
                       </div>
                       <span className="text-[10px] text-slate-500 dark:text-slate-400 block leading-tight">
-                        Latin script &amp; translations
+                        {isUrdu ? 'انگریزی رسم الخط اور تراجم' : 'Latin script & translations'}
                       </span>
                     </button>
 
@@ -507,7 +525,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                 {/* Theme Mode Segmented Picker */}
                 <div className="space-y-2">
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    Appearance & Theme
+                    {isUrdu ? 'ظاہری انداز و تھیم' : 'Appearance & Theme'}
                   </span>
                   <div className="grid grid-cols-2 gap-2.5">
                     <button
@@ -522,9 +540,9 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                           : 'liquid-glass border-white/30 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-amber-400/40'
                       }`}
                     >
-                      <Sun size={17} className="text-amber-500" />
-                      <span className="font-semibold">Light Mode</span>
-                      {!isDarkMode && <CheckCircle2 size={14} className="text-amber-600 ml-auto" />}
+                      <Sun size={17} className="text-amber-500 shrink-0" />
+                      <span className="font-semibold">{isUrdu ? 'روشن تھیم' : 'Light Mode'}</span>
+                      {!isDarkMode && <CheckCircle2 size={14} className="text-amber-600 shrink-0" />}
                     </button>
 
                     <button
@@ -539,31 +557,36 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                           : 'liquid-glass border-white/30 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-emerald-400/40'
                       }`}
                     >
-                      <Moon size={17} className="text-emerald-400" />
-                      <span className="font-semibold">Dark Mode</span>
-                      {isDarkMode && <CheckCircle2 size={14} className="text-emerald-400 ml-auto" />}
+                      <Moon size={17} className="text-emerald-400 shrink-0" />
+                      <span className="font-semibold">{isUrdu ? 'تاریک تھیم' : 'Dark Mode'}</span>
+                      {isDarkMode && <CheckCircle2 size={14} className="text-emerald-400 shrink-0" />}
                     </button>
                   </div>
                 </div>
 
                 {/* Haptic Vibration Feedback Toggle */}
                 <div className="p-4 rounded-2xl border border-white/40 dark:border-white/10 liquid-glass-card space-y-2 shadow-xs">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <Vibrate size={17} className="text-emerald-600 dark:text-emerald-400" />
+                      <Vibrate size={17} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <div>
-                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">Haptic Vibration Feedback</span>
-                        <span className="text-[11px] text-slate-400">Native physical feedback on interactions</span>
+                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">
+                          {isUrdu ? 'لمسی ارتعاش (ہپٹکس)' : 'Haptic Vibration Feedback'}
+                        </span>
+                        <span className="text-[11px] text-slate-400">
+                          {isUrdu ? 'بٹن دبانے پر ہلکی تھرتھراہٹ' : 'Native physical feedback on interactions'}
+                        </span>
                       </div>
                     </div>
                     <button
                       id="toggle-haptics-btn"
+                      dir="ltr"
                       onClick={() => {
                         toggleHaptics();
                         hapticSelection();
                       }}
-                      className={`w-11 h-6 rounded-full transition-colors relative border border-white/30 ${hapticsEnabled ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'}`}
-                      aria-label="Toggle haptic vibration"
+                      className={`w-11 h-6 rounded-full transition-colors relative border border-white/30 shrink-0 ${hapticsEnabled ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'}`}
+                      aria-label={isUrdu ? 'لمسی ارتعاش تبدیل کریں' : 'Toggle haptic vibration'}
                     >
                       <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${hapticsEnabled ? 'translate-x-6 left-0' : 'translate-x-1 left-0'}`} />
                     </button>
@@ -581,14 +604,16 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Type size={16} className="text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Quran Verse Text Size</span>
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                        {isUrdu ? 'قرآنی آیات کا فونٹ سائز' : 'Quran Verse Text Size'}
+                      </span>
                     </div>
                     <span className="px-2 py-0.5 rounded-md liquid-glass border border-emerald-500/30 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
                       {fontSize}px
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3" dir="ltr">
                     <span className="text-xs font-bold text-slate-400">22px</span>
                     <input
                       id="arabic-font-size-slider"
@@ -615,19 +640,24 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
 
                 {/* Translation Display Toggle */}
                 <div className="p-4 rounded-2xl border border-white/40 dark:border-white/10 liquid-glass-card space-y-3 shadow-xs">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <BookOpen size={17} className="text-emerald-600 dark:text-emerald-400" />
+                      <BookOpen size={17} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <div>
-                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">Show Verse Translations</span>
-                        <span className="text-[11px] text-slate-400">Display alongside Arabic verses</span>
+                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">
+                          {isUrdu ? 'آیات کا ترجمہ دکھائیں' : 'Show Verse Translations'}
+                        </span>
+                        <span className="text-[11px] text-slate-400">
+                          {isUrdu ? 'عربی آیات کے ساتھ ترجمہ دکھائیں' : 'Display alongside Arabic verses'}
+                        </span>
                       </div>
                     </div>
                     <button
                       id="toggle-show-translation-btn"
+                      dir="ltr"
                       onClick={() => { hapticSelection(); toggleShowTranslation(); }}
-                      className={`w-11 h-6 rounded-full transition-colors relative border border-white/30 ${showTranslation ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'}`}
-                      aria-label="Toggle verse translation"
+                      className={`w-11 h-6 rounded-full transition-colors relative border border-white/30 shrink-0 ${showTranslation ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'}`}
+                      aria-label={isUrdu ? 'ترجمہ تبدیل کریں' : 'Toggle verse translation'}
                     >
                       <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${showTranslation ? 'translate-x-6 left-0' : 'translate-x-1 left-0'}`} />
                     </button>
@@ -655,7 +685,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                             : 'liquid-glass border-white/30 dark:border-white/10 text-slate-500 hover:border-white/50'
                         }`}
                       >
-                        English Translation
+                        {isUrdu ? 'انگریزی ترجمہ' : 'English Translation'}
                       </button>
                     </div>
                   )}
@@ -663,7 +693,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
 
                 <div className="space-y-2">
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                    Select Shia Exegesis Provider
+                    {isUrdu ? 'مستند شیعہ تفسیر منتخب کریں' : 'Select Shia Exegesis Provider'}
                   </span>
 
                   <div className="space-y-2.5">
@@ -674,23 +704,29 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                         hapticSelection();
                         setTafseerProvider('namoona');
                       }}
-                      className={`w-full p-4 rounded-2xl border text-left transition-all relative overflow-hidden ${
+                      className={`w-full p-4 rounded-2xl border ${isUrdu ? 'text-right' : 'text-left'} transition-all relative overflow-hidden ${
                         tafseerProvider === 'namoona'
                           ? 'liquid-glass-card glass-emerald-fusion border-emerald-500 text-emerald-950 dark:text-emerald-100 shadow-xs ring-1 ring-emerald-500/30'
                           : 'liquid-glass-card border-white/40 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       <div className="flex items-start justify-between">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-slate-900 dark:text-slate-100">Tafseer-e-Namoona</span>
+                        <div className="w-full">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
+                              {isUrdu ? 'تفسیرِ نمونہ' : 'Tafseer-e-Namoona'}
+                            </span>
                             {tafseerProvider === 'namoona' && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-xs">Selected</span>
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-xs">
+                                {isUrdu ? 'منتخب' : 'Selected'}
+                              </span>
                             )}
                           </div>
                           <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">تفسیرِ نمونہ • جامع و تفصیلی</p>
                           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            By Grand Ayatollah Naser Makarim Shirazi. Renowned 15-volume contemporary Shia commentary.
+                            {isUrdu
+                              ? 'تالیف: آیت اللہ العظمیٰ ناصر مکارم شیرازی۔ ۱۵ جلدوں پر مشتمل شہرۂ آفاق عصری شیعہ تفسیر۔'
+                              : 'By Grand Ayatollah Naser Makarim Shirazi. Renowned 15-volume contemporary Shia commentary.'}
                           </p>
                         </div>
                       </div>
@@ -703,27 +739,33 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                         hapticSelection();
                         setTafseerProvider('kauthar');
                       }}
-                      className={`w-full p-4 rounded-2xl border text-left transition-all relative overflow-hidden ${
+                      className={`w-full p-4 rounded-2xl border ${isUrdu ? 'text-right' : 'text-left'} transition-all relative overflow-hidden ${
                         tafseerProvider === 'kauthar'
                           ? 'liquid-glass-card glass-emerald-fusion border-emerald-500 text-emerald-950 dark:text-emerald-100 shadow-xs ring-1 ring-emerald-500/30'
                           : 'liquid-glass-card border-white/40 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-400/40'
                       }`}
                     >
                       <div className="flex items-start justify-between">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-slate-900 dark:text-slate-100">Tafseer Al-Kauthar</span>
+                        <div className="w-full">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-bold text-sm text-slate-900 dark:text-slate-100">
+                              {isUrdu ? 'تفسیر الکوثر' : 'Tafseer Al-Kauthar'}
+                            </span>
                             <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 border border-emerald-500/30">
                               <Check size={10} />
-                              Digital Edition
+                              {isUrdu ? 'ڈیجیٹل ایڈیشن' : 'Digital Edition'}
                             </span>
                             {tafseerProvider === 'kauthar' && (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white ml-auto shadow-xs">Selected</span>
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-600 text-white shadow-xs">
+                                {isUrdu ? 'منتخب' : 'Selected'}
+                              </span>
                             )}
                           </div>
                           <p className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold mt-0.5">تفسیر الکوثر • علامہ شیخ محسن علی نجفی</p>
                           <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            By Allama Sheikh Mohsin Ali Najafi. Direct authentic digital exegesis from Balaghul Quran (balaghulquran.com).
+                            {isUrdu
+                              ? 'تالیف: علامہ شیخ محسن علی نجفی۔ بلاغ القرآن سے مستند اردو شیعہ تفسیر۔'
+                              : 'By Allama Sheikh Mohsin Ali Najafi. Direct authentic digital exegesis from Balaghul Quran (balaghulquran.com).'}
                           </p>
                         </div>
                       </div>
@@ -736,7 +778,9 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <ZoomIn size={16} className="text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Tafseer Zoom & Readability</span>
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                        {isUrdu ? 'تفسیر کا زوم اور پڑھنے کی آسانی' : 'Tafseer Zoom & Readability'}
+                      </span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <button
@@ -748,7 +792,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                         }}
                         className="text-[10px] text-slate-600 dark:text-slate-400 hover:text-emerald-600 px-2 py-0.5 rounded-lg liquid-glass border border-white/20 transition-colors"
                       >
-                        Reset (100%)
+                        {isUrdu ? 'ری سیٹ (100%)' : 'Reset (100%)'}
                       </button>
                       <span className="px-2 py-0.5 rounded-md liquid-glass border border-emerald-500/30 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
                         {tafseerZoom}%
@@ -756,7 +800,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3" dir="ltr">
                     <span className="text-xs font-bold text-slate-400">70%</span>
                     <input
                       id="tafseer-zoom-slider"
@@ -783,7 +827,9 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
 
                 {/* Commentary Language Selectors */}
                 <div className="p-4 rounded-2xl border border-white/40 dark:border-white/10 liquid-glass-card space-y-2.5 shadow-xs">
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">Exegesis Language Display</span>
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
+                    {isUrdu ? 'تفسیر کی زبان منتخب کریں' : 'Exegesis Language Display'}
+                  </span>
                   <div className="flex gap-2">
                     <button
                       id="tafseer-lang-ur-btn"
@@ -805,7 +851,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                           : 'liquid-glass border-white/30 dark:border-white/10 text-slate-500 hover:border-white/50'
                       }`}
                     >
-                      English Commentary
+                      {isUrdu ? 'انگریزی تفسیر' : 'English Commentary'}
                     </button>
                   </div>
                 </div>
@@ -978,7 +1024,9 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                 <div className="p-4 rounded-2xl border border-white/40 dark:border-white/10 liquid-glass-card space-y-3 shadow-xs">
                   <div className="flex items-center gap-2">
                     <Headphones size={16} className="text-emerald-600 dark:text-emerald-400" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Featured Qari / Reciter</span>
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                      {isUrdu ? 'ممتاز قاری منتخب کریں' : 'Featured Qari / Reciter'}
+                    </span>
                   </div>
 
                   <div className="space-y-2">
@@ -992,7 +1040,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                             hapticSelection();
                             setReciter(r.value);
                           }}
-                          className={`w-full p-3 rounded-xl border text-left transition-all flex items-center justify-between ${
+                          className={`w-full p-3 rounded-xl border ${isUrdu ? 'text-right' : 'text-left'} transition-all flex items-center justify-between ${
                             isSelected
                               ? 'liquid-glass border-emerald-500 text-emerald-800 dark:text-emerald-200 font-semibold shadow-xs ring-1 ring-emerald-500/30'
                               : 'liquid-glass border-white/30 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-400/40'
@@ -1002,27 +1050,38 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                             <span className="text-xs font-bold block">{r.name}</span>
                             <span className="text-[11px] text-slate-400 font-normal">{r.desc}</span>
                           </div>
-                          {isSelected && <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400" />}
+                          {isSelected && <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" />}
                         </button>
                       );
                     })}
                   </div>
+
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-1">
+                    {isUrdu
+                      ? 'نوٹ: شیخ عبد الرحمن مسعد کی ۳۶ سورتوں کی علیحدہ آڈیو تلاوت قرآن آڈیو پلیئر میں دستیاب ہے۔'
+                      : "Note: Abdul Rahman Mossad's 36 audio-only recitations are available separately in the Qur'an Audio Player."}
+                  </p>
                 </div>
 
                 {/* Follow Recitation Switch */}
-                <div className="flex items-center justify-between p-4 rounded-2xl border border-white/40 dark:border-white/10 liquid-glass-card shadow-xs">
+                <div className="flex items-center justify-between gap-2 p-4 rounded-2xl border border-white/40 dark:border-white/10 liquid-glass-card shadow-xs">
                   <div className="flex items-center gap-3">
-                    <Volume2 size={18} className="text-emerald-600 dark:text-emerald-400" />
+                    <Volume2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                     <div>
-                      <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">Follow Recitation</span>
-                      <span className="text-[11px] text-slate-400">Auto-scroll viewport to the active verse</span>
+                      <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">
+                        {isUrdu ? 'تلاوت کے ساتھ اسکرول کریں' : 'Follow Recitation'}
+                      </span>
+                      <span className="text-[11px] text-slate-400">
+                        {isUrdu ? 'جاری آیت پر اسکرین خودکار منتقل ہو' : 'Auto-scroll viewport to the active verse'}
+                      </span>
                     </div>
                   </div>
                   <button
                     id="toggle-auto-scroll-audio-btn"
+                    dir="ltr"
                     onClick={() => { hapticSelection(); toggleAutoScrollAudio(); }}
-                    className={`w-11 h-6 rounded-full transition-colors relative border border-white/30 ${autoScrollAudio ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'}`}
-                    aria-label="Toggle follow recitation"
+                    className={`w-11 h-6 rounded-full transition-colors relative border border-white/30 shrink-0 ${autoScrollAudio ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'}`}
+                    aria-label={isUrdu ? 'تلاوت کے ساتھ اسکرول تبدیل کریں' : 'Toggle follow recitation'}
                   >
                     <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${autoScrollAudio ? 'translate-x-6 left-0' : 'translate-x-1 left-0'}`} />
                   </button>
@@ -1123,20 +1182,20 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                         <Activity size={16} />
                       </div>
                       <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                        Daily Study Activity
+                        {isUrdu ? 'روزانہ مطالعہ کی کارکردگی' : 'Daily Study Activity'}
                       </span>
                     </div>
-                    <span className="text-[11px] font-medium text-slate-500">Today</span>
+                    <span className="text-[11px] font-medium text-slate-500">{isUrdu ? 'آج' : 'Today'}</span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="p-3 rounded-xl liquid-glass border border-white/40 dark:border-white/10 text-center">
                       <span className="block text-2xl font-bold text-slate-800 dark:text-slate-100">{todayAyahs}</span>
-                      <span className="text-[11px] text-slate-500 font-medium">Ayahs Read</span>
+                      <span className="text-[11px] text-slate-500 font-medium">{isUrdu ? 'تلاوت شدہ آیات' : 'Ayahs Read'}</span>
                     </div>
                     <div className="p-3 rounded-xl liquid-glass border border-white/40 dark:border-white/10 text-center">
                       <span className="block text-2xl font-bold text-emerald-600 dark:text-emerald-400">{todayTafseer}</span>
-                      <span className="text-[11px] text-slate-500 font-medium">Tafseer Studies</span>
+                      <span className="text-[11px] text-slate-500 font-medium">{isUrdu ? 'مطالعۂ تفسیر' : 'Tafseer Studies'}</span>
                     </div>
                   </div>
 
@@ -1150,11 +1209,15 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       }}
                       className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs shadow-md border border-white/20 transition-all group"
                     >
-                      <div className="flex items-center gap-2">
-                        <BookOpen size={15} />
-                        <span>Resume Last Read: Surah {lastRead.surahId}, Ayah {lastRead.ayahNumber}</span>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <BookOpen size={15} className="shrink-0" />
+                        <span className="truncate">
+                          {isUrdu
+                            ? `آخری مطالعہ جاری رکھیں: سورۃ ${SURAH_URDU_MAP[lastRead.surahId]?.urduName || lastRead.surahId}، آیت ${lastRead.ayahNumber}`
+                            : `Resume Last Read: Surah ${lastRead.surahId}, Ayah ${lastRead.ayahNumber}`}
+                        </span>
                       </div>
-                      <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                      <ArrowRight size={14} className={`shrink-0 transition-transform ${isUrdu ? 'rotate-180 group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5'}`} />
                     </button>
                   )}
                 </div>
@@ -1163,7 +1226,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                      Saved Verses ({bookmarks.length})
+                      {isUrdu ? `محفوظ آیات (${bookmarks.length})` : `Saved Verses (${bookmarks.length})`}
                     </span>
                   </div>
 
@@ -1181,7 +1244,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                               onSelectSurah?.(b.surahId, b.ayahNumber);
                               onClose();
                             }}
-                            className="flex items-center gap-2.5 text-left flex-1 mr-2"
+                            className={`flex items-center gap-2.5 ${isUrdu ? 'text-right' : 'text-left'} flex-1 min-w-0`}
                           >
                             <div className="w-8 h-8 rounded-xl liquid-glass text-emerald-700 dark:text-emerald-400 font-bold text-xs flex items-center justify-center border border-emerald-400/40 shrink-0">
                               {b.surahId}
@@ -1212,8 +1275,8 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                               hapticImpact(ImpactStyle.Light);
                               removeBookmark(b.surahId, b.ayahNumber);
                             }}
-                            className="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
-                            title="Remove bookmark"
+                            className="p-2 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors shrink-0"
+                            title={isUrdu ? 'بک مارک ہٹائیں' : 'Remove bookmark'}
                           >
                             <Trash2 size={15} />
                           </button>
@@ -1223,8 +1286,12 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                   ) : (
                     <div className="p-6 rounded-2xl border border-dashed border-white/30 dark:border-white/10 text-center space-y-1.5 liquid-glass">
                       <Bookmark size={22} className="mx-auto text-slate-300 dark:text-slate-600" />
-                      <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">No bookmarked Ayahs yet</p>
-                      <p className="text-[11px] text-slate-400">Tap the bookmark icon on any verse while reading to save it here.</p>
+                      <p className="text-xs font-semibold text-slate-600 dark:text-slate-400">
+                        {isUrdu ? 'ابھی تک کوئی آیت محفوظ نہیں کی گئی' : 'No bookmarked Ayahs yet'}
+                      </p>
+                      <p className="text-[11px] text-slate-400">
+                        {isUrdu ? 'تلاوت کے دوران کسی بھی آیت کو محفوظ کرنے کیلئے بک مارک آئیکن دبائیں۔' : 'Tap the bookmark icon on any verse while reading to save it here.'}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -1233,7 +1300,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                 {notesList.length > 0 && (
                   <div className="space-y-3">
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                      Personal Reflections & Notes ({notesList.length})
+                      {isUrdu ? `ذاتی نوٹس و تاثرات (${notesList.length})` : `Personal Reflections & Notes (${notesList.length})`}
                     </span>
                     <div className="space-y-2 max-h-52 overflow-y-auto pr-1 custom-scrollbar">
                       {notesList.map(([key, note], nIdx) => {
@@ -1254,7 +1321,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                           >
                             <div className="flex items-center justify-between mb-1">
                               <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                                Surah {sId}, Ayah {aId}
+                                {isUrdu ? `سورۃ ${SURAH_URDU_MAP[sId]?.urduName || sId}، آیت ${aId}` : `Surah ${sId}, Ayah ${aId}`}
                               </span>
                               <FileEdit size={12} className="text-slate-400" />
                             </div>
@@ -1270,21 +1337,26 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
 
                 {/* Daily Reading Reminder */}
                 <div className="p-4 rounded-2xl border border-white/40 dark:border-white/10 liquid-glass-card space-y-3 shadow-xs">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <Bell size={17} className="text-emerald-600 dark:text-emerald-400" />
+                      <Bell size={17} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <div>
-                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">Daily Quran Alert</span>
+                        <span className="font-bold text-xs text-slate-800 dark:text-slate-200 block">
+                          {isUrdu ? 'تلاوتِ قرآن کی روزانہ یاددہانی' : 'Daily Quran Alert'}
+                        </span>
                         <span className="text-[11px] text-slate-400">
-                          {reminderTime ? `Scheduled daily for ${reminderTime}` : 'Disabled'}
+                          {reminderTime
+                            ? (isUrdu ? `روزانہ ${reminderTime} پر مقرر` : `Scheduled daily for ${reminderTime}`)
+                            : (isUrdu ? 'غیر فعال' : 'Disabled')}
                         </span>
                       </div>
                     </div>
                     <button
                       id="toggle-reminder-btn"
+                      dir="ltr"
                       onClick={handleToggleReminder}
-                      className={`w-11 h-6 rounded-full transition-colors relative border border-white/30 ${reminderTime ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'}`}
-                      aria-label="Toggle daily reminder"
+                      className={`w-11 h-6 rounded-full transition-colors relative border border-white/30 shrink-0 ${reminderTime ? 'bg-emerald-600' : 'bg-slate-300 dark:bg-slate-700'}`}
+                      aria-label={isUrdu ? 'روزانہ یاددہانی تبدیل کریں' : 'Toggle daily reminder'}
                     >
                       <div className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow-xs transition-transform ${reminderTime ? 'translate-x-6 left-0' : 'translate-x-1 left-0'}`} />
                     </button>
@@ -1308,14 +1380,14 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
 
                       <div className="grid grid-cols-4 gap-1.5">
                         {[
-                          { label: 'Fajr', time: '05:30' },
-                          { label: 'Dhuhr', time: '13:00' },
-                          { label: 'Maghrib', time: '19:00' },
-                          { label: 'Isha', time: '21:30' }
+                          { label: isUrdu ? 'فجر' : 'Fajr', key: 'fajr', time: '05:30' },
+                          { label: isUrdu ? 'ظہر' : 'Dhuhr', key: 'dhuhr', time: '13:00' },
+                          { label: isUrdu ? 'مغرب' : 'Maghrib', key: 'maghrib', time: '19:00' },
+                          { label: isUrdu ? 'عشاء' : 'Isha', key: 'isha', time: '21:30' }
                         ].map((preset) => (
                           <button
-                            key={`reminder-preset-${preset.label}`}
-                            id={`reminder-preset-btn-${preset.label.toLowerCase()}`}
+                            key={`reminder-preset-${preset.key}`}
+                            id={`reminder-preset-btn-${preset.key}`}
                             onClick={() => {
                               setReminderTime(preset.time);
                               hapticSelection();
@@ -1347,7 +1419,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       hapticSelection();
                       setIsFatihaExpanded(prev => !prev);
                     }}
-                    className="w-full flex items-center justify-between gap-3 text-left cursor-pointer group"
+                    className={`w-full flex items-center justify-between gap-3 ${isUrdu ? 'text-right' : 'text-left'} cursor-pointer group`}
                     aria-expanded={isFatihaExpanded}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -1356,10 +1428,10 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       </div>
                       <div className="truncate">
                         <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
-                          <span>Iltemas e Surah Fatiha</span>
+                          <span>{isUrdu ? 'التماسِ سورۂ فاتحہ' : 'Iltemas e Surah Fatiha'}</span>
                         </h4>
                         <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                          Memorial dedication & supplication
+                          {isUrdu ? 'مرحومین کے ایصالِ ثواب کیلئے خصوصی دعا' : 'Memorial dedication & supplication'}
                         </p>
                       </div>
                     </div>
@@ -1379,20 +1451,24 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       >
                         <div className="p-3.5 rounded-xl liquid-glass border border-amber-300/40 dark:border-amber-500/20 space-y-2.5 text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
                           <p className="font-bold text-amber-800 dark:text-amber-300">
-                            Iltemas e Surah Fatiha:
+                            {isUrdu ? 'التماسِ سورۂ فاتحہ:' : 'Iltemas e Surah Fatiha:'}
                           </p>
                           <ul className="space-y-1.5 pl-1">
                             <li className="flex items-start gap-2">
                               <span className="text-amber-600 dark:text-amber-400 font-bold">•</span>
-                              <span className="font-medium">Madar e Aziz Sakina Banoo D/O Akhoon Mohd Kazim</span>
+                              <span className="font-medium">
+                                {isUrdu ? 'مادرِ عزیز سکینہ بانو بنتِ آخون محمد کاظم' : 'Madar e Aziz Sakina Banoo D/O Akhoon Mohd Kazim'}
+                              </span>
                             </li>
                             <li className="flex items-start gap-2">
                               <span className="text-amber-600 dark:text-amber-400 font-bold">•</span>
-                              <span className="font-medium">Dada Jaan Syed Abbas Rizvi S/O Syed Hassan Rizvi</span>
+                              <span className="font-medium">
+                                {isUrdu ? 'دادا جان سید عباس رضوی بن سید حسن رضوی' : 'Dada Jaan Syed Abbas Rizvi S/O Syed Hassan Rizvi'}
+                              </span>
                             </li>
                           </ul>
                           <div className="pt-2 border-t border-amber-200/30 dark:border-white/10 text-[11px] text-slate-600 dark:text-slate-400 italic">
-                            Iltemas e Dua- Syed Murtaza Rizvi(Developer)
+                            {isUrdu ? 'التماسِ دعا — سید مرتضیٰ رضوی (ڈیولپر)' : 'Iltemas e Dua- Syed Murtaza Rizvi(Developer)'}
                           </div>
                         </div>
                       </motion.div>
@@ -1403,24 +1479,30 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                 {/* Voluntary Support via UPI */}
                 <div className="rounded-2xl border border-rose-300/40 dark:border-rose-800/40 liquid-glass-card p-4 space-y-3.5 shadow-xs">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-xl liquid-glass border border-rose-400/30 text-rose-600 dark:text-rose-400 flex items-center justify-center shadow-xs">
+                    <div className="w-8 h-8 rounded-xl liquid-glass border border-rose-400/30 text-rose-600 dark:text-rose-400 flex items-center justify-center shadow-xs shrink-0">
                       <Heart size={17} className="fill-rose-500/20" />
                     </div>
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                          Support Project (Sadaqah Jariyah)
+                          {isUrdu ? 'تعاون برائے ایپ (صدقۂ جاریہ)' : 'Support Project (Sadaqah Jariyah)'}
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        Voluntary contributions towards cloud hosting & servers
+                        {isUrdu ? 'کلاؤڈ ہوسٹنگ اور سرور اخراجات کیلئے رضاکارانہ تعاون' : 'Voluntary contributions towards cloud hosting & servers'}
                       </p>
                     </div>
                   </div>
 
                   <div className="p-2.5 rounded-xl liquid-glass border border-emerald-400/30 text-emerald-900 dark:text-emerald-200 text-[11px] flex items-center gap-2">
                     <ShieldCheck size={16} className="text-emerald-600 flex-shrink-0" />
-                    <span><strong>100% Free Resource:</strong> No features require payment. Contributions are strictly voluntary.</span>
+                    <span>
+                      {isUrdu ? (
+                        <><strong>۱۰۰٪ مفت وسیلہ:</strong> تمام خصوصیات بالکل مفت ہیں، تعاون خالصتاً اختیاری ہے۔</>
+                      ) : (
+                        <><strong>100% Free Resource:</strong> No features require payment. Contributions are strictly voluntary.</>
+                      )}
+                    </span>
                   </div>
 
                   <div className="space-y-2">
@@ -1439,20 +1521,20 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                     >
                       <div className="flex items-center gap-2">
                         <span className="px-1.5 py-0.5 rounded bg-white/20 text-[10px] tracking-wider">UPI</span>
-                        <span>Contribute via UPI App</span>
+                        <span>{isUrdu ? 'UPI ایپ سے تعاون کریں' : 'Contribute via UPI App'}</span>
                       </div>
                       <div className="flex items-center gap-1 opacity-90 text-[11px]">
-                        <span>Pay via UPI</span>
-                        <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                        <span>{isUrdu ? 'ادائیگی' : 'Pay via UPI'}</span>
+                        <ArrowRight size={13} className={`transition-transform ${isUrdu ? 'rotate-180 group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5'}`} />
                       </div>
                     </button>
 
                     <div className="p-2.5 rounded-xl liquid-glass border border-white/35 dark:border-white/10 flex items-center justify-between gap-2">
                       <div className="min-w-0 flex-1">
                         <div className="text-[10px] uppercase tracking-wider font-bold text-slate-400">
-                          UPI ID
+                          {isUrdu ? 'UPI آئی ڈی' : 'UPI ID'}
                         </div>
-                        <div className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200 truncate">
+                        <div className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200 truncate" dir="ltr">
                           {upiId}
                         </div>
                       </div>
@@ -1464,12 +1546,12 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                         {copiedUpi ? (
                           <>
                             <Check size={13} className="text-emerald-600 dark:text-emerald-400" />
-                            <span>Copied!</span>
+                            <span>{isUrdu ? 'کاپی ہو گیا!' : 'Copied!'}</span>
                           </>
                         ) : (
                           <>
                             <Copy size={13} />
-                            <span>Copy</span>
+                            <span>{isUrdu ? 'کاپی کریں' : 'Copy'}</span>
                           </>
                         )}
                       </button>
@@ -1488,23 +1570,23 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                     </div>
                     <div className="min-w-0 flex-1">
                       <h4 className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                        Share Shia Markaz App
+                        {isUrdu ? 'شیعہ مرکز ایپ شیئر کریں' : 'Share Shia Markaz App'}
                       </h4>
                       <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
-                        Transfer via Bluetooth, Hotspot, Quick Share, WhatsApp, or any app
+                        {isUrdu ? 'بلوٹوتھ، ہاٹ اسپاٹ، کوئیک شیئر یا واٹس ایپ کے ذریعے بھیجیں' : 'Transfer via Bluetooth, Hotspot, Quick Share, WhatsApp, or any app'}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 flex-wrap text-[10px] text-slate-600 dark:text-slate-300">
                     <span className="px-2 py-0.5 rounded-lg liquid-glass border border-white/40 dark:border-white/10 flex items-center gap-1">
-                      <Bluetooth size={11} className="text-sky-600 dark:text-sky-400" /> Bluetooth
+                      <Bluetooth size={11} className="text-sky-600 dark:text-sky-400" /> {isUrdu ? 'بلوٹوتھ' : 'Bluetooth'}
                     </span>
                     <span className="px-2 py-0.5 rounded-lg liquid-glass border border-white/40 dark:border-white/10 flex items-center gap-1">
-                      <Wifi size={11} className="text-emerald-600 dark:text-emerald-400" /> Hotspot / Quick Share
+                      <Wifi size={11} className="text-emerald-600 dark:text-emerald-400" /> {isUrdu ? 'ہاٹ اسپاٹ / کوئیک شیئر' : 'Hotspot / Quick Share'}
                     </span>
                     <span className="px-2 py-0.5 rounded-lg liquid-glass border border-white/40 dark:border-white/10">
-                      WhatsApp &amp; Telegram
+                      {isUrdu ? 'واٹس ایپ اور ٹیلیگرام' : 'WhatsApp & Telegram'}
                     </span>
                   </div>
 
@@ -1517,12 +1599,12 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                     {shareSuccess ? (
                       <>
                         <Check size={15} className="text-emerald-200" />
-                        <span>Share Sheet Opened / Link Copied!</span>
+                        <span>{isUrdu ? 'شیئر مینیو کھل گیا / لنک کاپی ہو گیا!' : 'Share Sheet Opened / Link Copied!'}</span>
                       </>
                     ) : (
                       <>
                         <Share2 size={15} />
-                        <span>Share App via Bluetooth / Hotspot / Social</span>
+                        <span>{isUrdu ? 'بلوٹوتھ / ہاٹ اسپاٹ / سوشل ایپس سے شیئر کریں' : 'Share App via Bluetooth / Hotspot / Social'}</span>
                       </>
                     )}
                   </button>
@@ -1532,11 +1614,11 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                 <div className="p-3 rounded-2xl liquid-glass border border-white/35 dark:border-white/10 flex items-center justify-between gap-2 shadow-2xs">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200">
-                      <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
-                      <span>Device Permissions &amp; Hardware</span>
+                      <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+                      <span>{isUrdu ? 'ڈیوائس کی اجازتیں اور ہارڈویئر' : 'Device Permissions & Hardware'}</span>
                     </div>
                     <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                      GPS Location (Adhan &amp; Qibla) • Notifications • Background Alarms
+                      {isUrdu ? 'GPS لوکیشن (اذان و قبلہ) • اطلاعات • پس منظر الارم' : 'GPS Location (Adhan & Qibla) • Notifications • Background Alarms'}
                     </p>
                   </div>
                   <button
@@ -1548,7 +1630,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                     }}
                     className="px-2.5 py-1.5 rounded-lg liquid-glass border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-500/10 transition-colors shrink-0 cursor-pointer"
                   >
-                    Recheck
+                    {isUrdu ? 'دوبارہ چیک' : 'Recheck'}
                   </button>
                 </div>
 
@@ -1557,7 +1639,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="text-emerald-600 dark:text-emerald-400" size={17} />
                     <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                      Privacy & Data Safety
+                      {isUrdu ? 'رازداری اور ڈیٹا کا تحفظ' : 'Privacy & Data Safety'}
                     </h4>
                   </div>
 
@@ -1571,8 +1653,8 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       }}
                       className="p-2 rounded-xl liquid-glass hover:border-emerald-500/50 border border-white/30 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs flex items-center justify-center gap-1 transition-colors min-h-[44px]"
                     >
-                      <Shield size={12} className="text-emerald-600" />
-                      <span>Privacy</span>
+                      <Shield size={12} className="text-emerald-600 shrink-0" />
+                      <span>{isUrdu ? 'رازداری' : 'Privacy'}</span>
                     </button>
 
                     <button
@@ -1584,8 +1666,8 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       }}
                       className="p-2 rounded-xl liquid-glass hover:border-emerald-500/50 border border-white/30 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs flex items-center justify-center gap-1 transition-colors min-h-[44px]"
                     >
-                      <FileText size={12} className="text-emerald-600" />
-                      <span>Terms</span>
+                      <FileText size={12} className="text-emerald-600 shrink-0" />
+                      <span>{isUrdu ? 'شرائط' : 'Terms'}</span>
                     </button>
 
                     <button
@@ -1597,8 +1679,8 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       }}
                       className="p-2 rounded-xl liquid-glass hover:border-emerald-500/50 border border-white/30 dark:border-white/10 text-slate-700 dark:text-slate-300 font-semibold text-xs flex items-center justify-center gap-1 transition-colors min-h-[44px]"
                     >
-                      <Code size={12} className="text-emerald-600" />
-                      <span>Licenses</span>
+                      <Code size={12} className="text-emerald-600 shrink-0" />
+                      <span>{isUrdu ? 'لائسنس' : 'Licenses'}</span>
                     </button>
 
                     <button
@@ -1610,21 +1692,25 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       }}
                       className="p-2 rounded-xl liquid-glass hover:border-rose-500/50 border border-rose-300/40 dark:border-rose-800/40 text-rose-700 dark:text-rose-300 font-semibold text-xs flex items-center justify-center gap-1 transition-colors min-h-[44px]"
                     >
-                      <Trash2 size={12} className="text-rose-600" />
-                      <span>Delete</span>
+                      <Trash2 size={12} className="text-rose-600 shrink-0" />
+                      <span>{isUrdu ? 'ڈیٹا حذف' : 'Delete'}</span>
                     </button>
                   </div>
                 </div>
 
                 {/* App Information & Version */}
                 <div className="p-3.5 rounded-2xl liquid-glass-card border border-white/40 dark:border-white/10 text-center space-y-2">
-                  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">Shia Quran & Tafseer</p>
+                  <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                    {isUrdu ? 'شیعہ قرآن و تفسیر' : 'Shia Quran & Tafseer'}
+                  </p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Tafseer-e-Namoona & Tafseer Al-Kauthar
+                    {isUrdu ? 'تفسیرِ نمونہ اور تفسیر الکوثر' : 'Tafseer-e-Namoona & Tafseer Al-Kauthar'}
                   </p>
                   <div>
                     <p className="text-[10px] text-slate-400">
-                      Build {typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : '1.2.0'} • Offline Ready
+                      {isUrdu
+                        ? `بلڈ ${typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : '1.2.0'} • آف لائن دستیاب`
+                        : `Build ${typeof __APP_BUILD_ID__ !== 'undefined' ? __APP_BUILD_ID__ : '1.2.0'} • Offline Ready`}
                     </p>
                   </div>
 
@@ -1635,7 +1721,11 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                     className="w-full mt-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-semibold text-xs border border-white/20 flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-md disabled:opacity-60"
                   >
                     <RefreshCw size={13} className={isCheckingUpdate ? 'animate-spin' : ''} />
-                    <span>{isCheckingUpdate ? 'Checking for updates...' : 'Check for Published Updates'}</span>
+                    <span>
+                      {isCheckingUpdate
+                        ? (isUrdu ? 'اپ ڈیٹس چیک ہو رہی ہیں...' : 'Checking for updates...')
+                        : (isUrdu ? 'تازہ ترین اپ ڈیٹس چیک کریں' : 'Check for Published Updates')}
+                    </span>
                   </button>
 
                   {updateMessage && (
@@ -1655,7 +1745,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                       className="w-full mt-2 py-2.5 px-3 rounded-xl liquid-glass hover:border-emerald-400/50 text-slate-700 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 border border-white/40 dark:border-white/10 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <LogOut size={15} />
-                      <span>Exit App (Dua e Khatm e Quraan)</span>
+                      <span>{isUrdu ? 'ایپ بند کریں (دعائے ختمِ قرآن)' : 'Exit App (Dua e Khatm e Quraan)'}</span>
                     </button>
                   )}
                 </div>
@@ -1663,7 +1753,7 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                 {/* Standardized Global Footer */}
                 <div className="pt-4 pb-2 text-center border-t border-white/20 dark:border-white/10">
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    &copy; 2026 Shia Markaz. All Rights Reserved.
+                    &copy; {isUrdu ? '۲۰۲۶ شیعہ مرکز۔ جملہ حقوق محفوظ ہیں۔' : '2026 Shia Markaz. All Rights Reserved.'}
                   </p>
                 </div>
               </div>

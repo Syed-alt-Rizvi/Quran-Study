@@ -181,7 +181,11 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
                   ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-100/60 dark:bg-emerald-950/60' 
                   : 'text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
-              title={isActivePlaying && isAudioPlaying ? "Pause Audio" : "Play from this Ayah"}
+              title={
+                appLanguage === 'ur'
+                  ? (isActivePlaying && isAudioPlaying ? 'آڈیو روکیں' : 'اس آیت سے سنیں')
+                  : (isActivePlaying && isAudioPlaying ? 'Pause Audio' : 'Play from this Ayah')
+              }
             >
               {isActivePlaying && isAudioPlaying ? <PauseCircle size={22} fill="currentColor" /> : <PlayCircle size={22} />}
             </button>
@@ -189,14 +193,16 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
               <BookmarkCheck size={20} className="text-emerald-500" />
             )}
             {isLastRead && (
-              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400">Last Read</span>
+              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400">
+                {appLanguage === 'ur' ? 'آخری مطالعہ' : 'Last Read'}
+              </span>
             )}
           </div>
           <div className="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
             <button 
               onClick={toggleBookmark}
               className="w-10 h-10 min-w-[40px] min-h-[40px] sm:w-9 sm:h-9 flex items-center justify-center text-slate-400 hover:text-emerald-500 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/20 active:scale-95 transition-all cursor-pointer"
-              title="Bookmark (or Long Press)"
+              title={appLanguage === 'ur' ? 'محفوظ کریں' : 'Bookmark (or Long Press)'}
             >
               {bookmarked ? <BookmarkCheck size={18} className="text-emerald-500" /> : <Bookmark size={18} />}
             </button>
@@ -212,7 +218,7 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
               exit={{ opacity: 0 }}
               className="absolute top-0 right-1/2 translate-x-1/2 -mt-12 bg-emerald-600 text-white text-xs px-3 py-1.5 rounded-lg shadow-lg z-10 font-bold"
             >
-              Bookmarked!
+              {appLanguage === 'ur' ? 'محفوظ ہو گیا!' : 'Bookmarked!'}
             </motion.div>
           )}
         </AnimatePresence>
@@ -272,7 +278,9 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
               <div className="py-4 space-y-4">
                 {translationLanguages.includes('en') && (
                   <div className="relative pt-2">
-                    <span className="block text-[10px] font-bold text-emerald-600/70 dark:text-emerald-400/70 uppercase tracking-widest mb-1">English</span>
+                    <span className="block text-[10px] font-bold text-emerald-600/70 dark:text-emerald-400/70 uppercase tracking-widest mb-1">
+                      {appLanguage === 'ur' ? 'انگریزی' : 'English'}
+                    </span>
                     <p 
                       className="leading-relaxed text-slate-700 dark:text-slate-300 font-normal"
                       style={{
@@ -322,7 +330,7 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
                     <button
                       id={`juz-zoom-out-btn-${ayah.surahNumber}-${ayah.numberInSurah}`}
                       type="button"
-                      title="Zoom Out / کم زوم"
+                      title={appLanguage === 'ur' ? 'کم زوم' : 'Zoom Out'}
                       onClick={() => setTafseerZoom(tafseerZoom - 20)}
                       disabled={tafseerZoom <= 70}
                       className="p-1 rounded text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
@@ -332,7 +340,7 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
                     <button
                       id={`juz-zoom-reset-btn-${ayah.surahNumber}-${ayah.numberInSurah}`}
                       type="button"
-                      title="Reset Zoom / اصل سائز"
+                      title={appLanguage === 'ur' ? 'اصل سائز' : 'Reset Zoom'}
                       onClick={() => setTafseerZoom(130)}
                       className="px-1.5 py-0.5 text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:text-emerald-600 transition-colors"
                     >
@@ -341,7 +349,7 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
                     <button
                       id={`juz-zoom-in-btn-${ayah.surahNumber}-${ayah.numberInSurah}`}
                       type="button"
-                      title="Zoom In / زیادہ زوم (بزرگوں اور کمزور نظر کے لیے)"
+                      title={appLanguage === 'ur' ? 'زیادہ زوم (بزرگوں اور کمزور نظر کے لیے)' : 'Zoom In'}
                       onClick={() => setTafseerZoom(tafseerZoom + 20)}
                       disabled={tafseerZoom >= 400}
                       className="p-1 rounded text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
@@ -360,7 +368,9 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
                   {lazyLoading ? (
                     <div className="py-8 flex flex-col items-center justify-center text-center">
                       <Loader2 className="w-5 h-5 text-emerald-600 animate-spin mb-3" />
-                      <p className="text-slate-400 text-xs uppercase tracking-widest">Loading Tafseer Content...</p>
+                      <p className="text-slate-400 text-xs uppercase tracking-widest">
+                        {appLanguage === 'ur' ? 'تفسیر لوڈ ہو رہی ہے...' : 'Loading Tafseer Content...'}
+                      </p>
                     </div>
                   ) : typeof lazyTafseer === 'string' ? (
                     <div className="py-4 text-center">
@@ -374,14 +384,16 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition-colors cursor-pointer"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
-                        دوبارہ کوشش کریں (Retry)
+                        {appLanguage === 'ur' ? 'دوبارہ کوشش کریں' : 'Retry'}
                       </button>
                     </div>
                   ) : (
                     <div>
                       {tafseerLanguages.includes('en') && lazyTafseer?.en && (
                          <div className="mb-2">
-                           <h5 className="font-semibold text-slate-800 dark:text-slate-200 mb-2">English</h5>
+                           <h5 className="font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                             {appLanguage === 'ur' ? 'انگریزی' : 'English'}
+                           </h5>
                            <Markdown>{lazyTafseer.en}</Markdown>
                          </div>
                       )}
@@ -403,15 +415,25 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
                             lineHeight: 2.2
                           }}
                         >
-                          <h5 dir="ltr" className="font-semibold text-slate-800 dark:text-slate-200 mb-2 text-left">Urdu</h5>
+                          <h5 dir={appLanguage === 'ur' ? 'rtl' : 'ltr'} className={`font-semibold text-slate-800 dark:text-slate-200 mb-2 ${appLanguage === 'ur' ? 'text-right' : 'text-left'}`}>
+                            {appLanguage === 'ur' ? 'اردو' : 'Urdu'}
+                          </h5>
                           <Markdown>{lazyTafseer.ur}</Markdown>
                         </div>
                       ) : null}
                       {tafseerLanguages.length === 0 && (
-                        <p className="text-amber-600 dark:text-amber-400 italic text-sm">Please enable Urdu or English in Tafseer Settings (sidebar) to view commentary.</p>
+                        <p className="text-amber-600 dark:text-amber-400 italic text-sm">
+                          {appLanguage === 'ur'
+                            ? 'تفسیر پڑھنے کے لیے براہِ کرم سیٹنگز میں اردو یا انگریزی زبان منتخب کریں۔'
+                            : 'Please enable Urdu or English in Tafseer Settings (sidebar) to view commentary.'}
+                        </p>
                       )}
                       {tafseerLanguages.length > 0 && !lazyTafseer?.en && !lazyTafseer?.ur && !lazyTafseer?.tafseer_text && (
-                        <p className="text-slate-500 italic text-sm">No tafseer content available for this ayah in the selected provider.</p>
+                        <p className="text-slate-500 italic text-sm">
+                          {appLanguage === 'ur'
+                            ? 'منتخب تفسیر میں اس آیت کا مواد دستیاب نہیں ہے۔'
+                            : 'No tafseer content available for this ayah in the selected provider.'}
+                        </p>
                       )}
                     </div>
                   )}
@@ -579,22 +601,24 @@ export default function JuzView({ juzId, targetAyah, targetSurah, onBack }: JuzV
           <div className="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
             <AlertTriangle size={32} />
           </div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">Could Not Load Juz</h2>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2">
+            {appLanguage === 'ur' ? 'پارہ لوڈ نہیں ہو سکا' : 'Could Not Load Juz'}
+          </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-            {error || "An unexpected error occurred while fetching the Juz verses."}
+            {error || (appLanguage === 'ur' ? 'پارے کی آیات حاصل کرنے میں غیر متوقع خرابی پیش آگئی۔' : 'An unexpected error occurred while fetching the Juz verses.')}
           </p>
           <div className="flex gap-3">
             <button
               onClick={onBack}
               className="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors"
             >
-              Go Back
+              {appLanguage === 'ur' ? 'واپس جائیں' : 'Go Back'}
             </button>
             <button
               onClick={loadJuz}
               className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-md transition-colors"
             >
-              Retry
+              {appLanguage === 'ur' ? 'دوبارہ کوشش کریں' : 'Retry'}
             </button>
           </div>
         </div>
@@ -609,13 +633,13 @@ export default function JuzView({ juzId, targetAyah, targetSurah, onBack }: JuzV
           <div className="flex items-center gap-2">
             <button 
               onClick={onBack}
-              className="p-2 -ml-2 text-slate-600 hover:text-emerald-600 dark:text-slate-400 rounded-full hover:bg-white/40 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
-              title="Return to Quran List"
-              aria-label="Back"
+              className="p-2 -ms-2 text-slate-600 hover:text-emerald-600 dark:text-slate-400 rounded-full hover:bg-white/40 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+              title={appLanguage === 'ur' ? 'قرآن فہرست پر واپس جائیں' : 'Return to Quran List'}
+              aria-label={appLanguage === 'ur' ? 'واپس' : 'Back'}
             >
-              <ArrowLeft size={22} />
+              <ArrowLeft size={22} className={appLanguage === 'ur' ? 'rotate-180' : ''} />
             </button>
-            <div className="min-w-0 text-left">
+            <div className={`min-w-0 ${appLanguage === 'ur' ? 'text-right' : 'text-left'}`}>
               <h1 className="font-black text-base sm:text-lg text-slate-950 dark:text-white leading-tight truncate">
                 {appLanguage === 'ur' ? `پارہ ${juz.number}` : `Juz ${juz.number}`}
               </h1>
@@ -635,7 +659,7 @@ export default function JuzView({ juzId, targetAyah, targetSurah, onBack }: JuzV
                   setFontSize(Math.max(fontSize - 3, 28));
                 }}
                 disabled={fontSize <= 28}
-                title="Decrease Verse Text Size"
+                title={appLanguage === 'ur' ? 'عربی متن کا سائز کم کریں' : 'Decrease Verse Text Size'}
                 className="px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-30 cursor-pointer"
               >
                 A-
@@ -650,7 +674,7 @@ export default function JuzView({ juzId, targetAyah, targetSurah, onBack }: JuzV
                   setFontSize(Math.min(fontSize + 3, 96));
                 }}
                 disabled={fontSize >= 96}
-                title="Increase Verse Text Size (Extra Big for Older People)"
+                title={appLanguage === 'ur' ? 'عربی متن کا سائز بڑھائیں' : 'Increase Verse Text Size (Extra Big for Older People)'}
                 className="px-2.5 py-1 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 disabled:opacity-30 cursor-pointer"
               >
                 A+
@@ -659,7 +683,7 @@ export default function JuzView({ juzId, targetAyah, targetSurah, onBack }: JuzV
 
             <button 
               onClick={handlePlayJuz}
-              className={`p-2 rounded-full transition-colors flex items-center gap-1.5 text-xs sm:text-sm font-medium pr-3.5 cursor-pointer ${
+              className={`p-2 rounded-full transition-colors flex items-center gap-1.5 text-xs sm:text-sm font-medium pe-3.5 cursor-pointer ${
                 isThisJuzPlaying 
                   ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400' 
                   : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs'
@@ -668,12 +692,12 @@ export default function JuzView({ juzId, targetAyah, targetSurah, onBack }: JuzV
               {isThisJuzPlaying ? (
                 <>
                   <PauseCircle size={18} fill="currentColor" />
-                  <span>Pause</span>
+                  <span>{appLanguage === 'ur' ? 'روکیں' : 'Pause'}</span>
                 </>
               ) : (
                 <>
-                  <PlayCircle size={18} fill="currentColor" className="ml-0.5" />
-                  <span>Play</span>
+                  <PlayCircle size={18} fill="currentColor" className="ms-0.5" />
+                  <span>{appLanguage === 'ur' ? 'سنیں' : 'Play'}</span>
                 </>
               )}
             </button>

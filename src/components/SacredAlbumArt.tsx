@@ -3,6 +3,8 @@ import { getArabicFontFamily } from '../utils/arabicFonts';
 import { SURAH_LIST } from '../data/quranMetadata';
 import { SURAH_URDU_MAP } from '../data/surahUrduNames';
 import { getMafatihArabicTitle, getMafatihEnglishTitle } from '../utils/mafatihArabic';
+import { getMafatihUrduTitle, getMafatihUrduCategory, toUrduNumerals } from '../utils/mafatihUrdu';
+import { useSettingsStore } from '../store';
 
 export interface QuranAlbumArtProps {
   type: 'quran';
@@ -336,6 +338,8 @@ function getMafatihPalette(itemId: string, title: string, category?: string): Sa
 
 export const SacredAlbumArt: React.FC<SacredAlbumArtProps> = (props) => {
   const { type, isPlaying = false, size = 'lg', className = '' } = props;
+  const appLanguage = useSettingsStore((s) => s.appLanguage);
+  const isUrdu = appLanguage === 'ur';
 
   // Dimensional sizes with strict aspect ratio preservation and phone-ratio safety
   const sizeClasses = {
@@ -368,15 +372,44 @@ export const SacredAlbumArt: React.FC<SacredAlbumArtProps> = (props) => {
     return getMafatihPalette(props.itemId, props.title, props.category);
   }, [isQuran, props, surahMeta]);
 
+  const localizedBadge = useMemo(() => {
+    if (!isUrdu) return palette.archetypeBadge;
+    const badge = palette.archetypeBadge;
+    if (badge.includes('UMM AL-KITAB')) return 'فاتحۃ الکتاب • امّ القرآن';
+    if (badge.includes('PINNACLE')) return 'سنام القرآن';
+    if (badge.includes('HEART')) return 'قلبِ قرآن';
+    if (badge.includes('BRIDE')) return 'عروس القرآن';
+    if (badge.includes('INEVITABLE')) return 'واقع ہونے والی گھڑی';
+    if (badge.includes('GRAVE')) return 'محافظِ قبر';
+    if (badge.includes('TAWHID')) return 'توحیدِ خالص';
+    if (badge.includes('MECCAN')) return 'مکی سورۃ';
+    if (badge.includes('MEDINAN')) return 'مدنی سورۃ';
+    if (badge.includes('KARBALA')) return 'کربلا • سید الشہداء (ع)';
+    if (badge.includes('NAJAF')) return 'نجف • امیر المؤمنین (ع)';
+    if (badge.includes('MAHD')) return 'بقیۃ اللہ • امام مہدی (عج)';
+    if (badge.includes('KISA')) return 'اہلِ کسا • تطہیر';
+    if (badge.includes('FOURTEEN')) return 'چودہ معصومین (ع)';
+    if (badge.includes('MUNAJAAT')) return 'صحیفہ سجادیہ • مناجات';
+    if (badge.includes('RAMADAN')) return 'رمضان و شب ہائے قدر';
+    return 'مفاتیح الجنان • شیخ عباس قمی';
+  }, [isUrdu, palette.archetypeBadge]);
+
   // Titles for display
   const arabicText = isQuran 
     ? (surahMeta?.name || 'القرآن الكريم') 
     : (props.arabicTitle || getMafatihArabicTitle(props.itemId, props.title, props.category));
+  const surahUrduMeta = isQuran ? SURAH_URDU_MAP[props.surahNumber || 1] : null;
   const englishTitle = isQuran 
-    ? (surahMeta?.transliteration || `Surah ${props.surahNumber}`) 
-    : getMafatihEnglishTitle(props.itemId, props.title);
-  const subtitle = isQuran ? `${surahMeta?.totalVerses} Ayahs • ${surahMeta?.type}` : (props.category || 'Supplication');
-  const numberBadge = isQuran ? `№ ${String(props.surahNumber).padStart(3, '0')}` : 'مَفَاتِيحُ';
+    ? (isUrdu && surahUrduMeta ? `سورۃ ${surahUrduMeta.urduName}` : (surahMeta?.transliteration || `Surah ${props.surahNumber}`)) 
+    : (isUrdu ? getMafatihUrduTitle(props.itemId, props.title) : getMafatihEnglishTitle(props.itemId, props.title));
+  const subtitle = isQuran
+    ? (isUrdu
+        ? `${toUrduNumerals(surahMeta?.totalVerses || 0)} آیات • ${surahUrduMeta?.typeUrdu || (surahMeta?.type === 'Medinan' ? 'مدنی' : 'مکی')}`
+        : `${surahMeta?.totalVerses} Ayahs • ${surahMeta?.type}`)
+    : (isUrdu ? getMafatihUrduCategory(props.category) : (props.category || 'Supplication'));
+  const numberBadge = isQuran
+    ? (isUrdu ? `سورۃ ${toUrduNumerals(props.surahNumber)}` : `№ ${String(props.surahNumber).padStart(3, '0')}`)
+    : 'مَفَاتِيحُ';
 
   // Fluid font size for central Arabic calligraphy based on text length to prevent clipping
   const arabicFontSize = useMemo(() => {
@@ -499,7 +532,7 @@ export const SacredAlbumArt: React.FC<SacredAlbumArtProps> = (props) => {
 
         {!isCompact && (
           <span className="text-[9px] sm:text-[10px] tracking-wider uppercase font-semibold px-2 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white/80 truncate max-w-[150px]">
-            {palette.archetypeBadge}
+            {localizedBadge}
           </span>
         )}
       </div>

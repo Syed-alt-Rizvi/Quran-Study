@@ -20,6 +20,7 @@ import SignInModal from './SignInModal';
 import ReportModal from './ReportModal';
 import ThreadReplyModal, { DiscussionRow } from './ThreadReplyModal';
 import { getApiUrl } from '../utils/apiBase';
+import { useSettingsStore } from '../store';
 
 interface Discussion {
   id: string;
@@ -142,6 +143,8 @@ const DEFAULT_COMMUNITY_DISCUSSIONS: DBRow[] = [
 ];
 
 export default function GlobalDiscussions() {
+  const { appLanguage } = useSettingsStore();
+  const isUrdu = appLanguage === 'ur';
   const [discussions, setDiscussions] = useState<DBRow[]>(DEFAULT_COMMUNITY_DISCUSSIONS);
   const [loading, setLoading] = useState(true);
   const [currentUser, setCurrentUser] = useState<GuestProfile | null>(getGuestProfile());
@@ -481,30 +484,33 @@ export default function GlobalDiscussions() {
   const replies = visibleDiscussions.filter(d => d.discussion.replyToId);
 
   return (
-    <div className="space-y-6">
+    <div dir={isUrdu ? 'rtl' : 'ltr'} className="space-y-6">
       {/* Community Guidelines Banner */}
       <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-800/40 flex items-start gap-3">
         <ShieldCheck className="text-emerald-700 dark:text-emerald-400 mt-0.5 flex-shrink-0" size={20} />
         <div className="text-xs text-slate-700 dark:text-slate-300">
           <strong className="text-emerald-900 dark:text-emerald-200 font-semibold block mb-0.5">
-            Community Guidelines & Zero Tolerance for Harassment
+            {isUrdu ? 'کمیونٹی کے اصول و ضوابط اور احترام' : 'Community Guidelines & Zero Tolerance for Harassment'}
           </strong>
           <p className="leading-relaxed text-[11px]">
-            This space is reserved for authentic Quran study. Abusive, derogatory, sectarian, or inappropriate content is strictly prohibited and removed. You can report comments and block users instantly.
+            {isUrdu
+              ? 'یہ جگہ قرآنِ کریم کے علمی مطالعہ و تدبر کے لیے ہے۔ نازیبا، فرقہ وارانہ یا دل آزار مواد سختی سے ممنوع ہے۔ آپ کسی بھی تبصرے کی اطلاع دے سکتے یا صارف کو بلاک کر سکتے ہیں۔'
+              : 'This space is reserved for authentic Quran study. Abusive, derogatory, sectarian, or inappropriate content is strictly prohibited and removed. You can report comments and block users instantly.'}
           </p>
         </div>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border-[0.5px] border-slate-200/60 dark:border-slate-800 shadow-xs">
-        <div className="flex justify-between items-center mb-4">
+      <div className="liquid-glass-card rounded-3xl p-6 border border-white/60 dark:border-white/10 shadow-xs">
+        <div className="flex justify-between items-center mb-4 gap-2 flex-wrap">
           <h3 className="font-black text-xl flex items-center gap-2.5 text-slate-950 dark:text-white">
             <MessageCircle size={22} className="text-emerald-600 dark:text-emerald-400" />
-            Start a Reflection
+            <span>{isUrdu ? 'نیا غور و فکر شروع کریں' : 'Start a Reflection'}</span>
           </h3>
           {currentUser ? (
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
-                Posting as <strong className="text-emerald-700 dark:text-emerald-300 font-black">{currentUser.displayName}</strong>
+                {isUrdu ? 'نام:' : 'Posting as'}{' '}
+                <strong className="text-emerald-700 dark:text-emerald-300 font-black">{currentUser.displayName}</strong>
               </span>
               <button
                 onClick={() => {
@@ -512,9 +518,9 @@ export default function GlobalDiscussions() {
                   setCurrentUser(null);
                   hapticSelection();
                 }}
-                className="text-xs font-bold text-slate-400 hover:text-rose-500 ml-2 cursor-pointer"
+                className="text-xs font-bold text-slate-400 hover:text-rose-500 ms-2 cursor-pointer"
               >
-                Sign Out
+                {isUrdu ? 'لاگ آؤٹ' : 'Sign Out'}
               </button>
             </div>
           ) : null}
@@ -524,31 +530,37 @@ export default function GlobalDiscussions() {
           <div className="py-6 flex flex-col items-center justify-center text-center">
             <MessageCircle size={36} className="text-emerald-500/40 dark:text-emerald-400/40 mb-3" />
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-4 max-w-sm">
-              Choose a display name and agree to the Community Guidelines to post reflections, questions, and notes.
+              {isUrdu
+                ? 'اپنے خیالات، سوالات اور علمی نکات شائع کرنے کے لیے اپنا نام منتخب کریں اور کمیونٹی کے اصولوں سے اتفاق کریں۔'
+                : 'Choose a display name and agree to the Community Guidelines to post reflections, questions, and notes.'}
             </p>
             <button
               onClick={handleSignIn}
               className="bg-emerald-600 hover:bg-emerald-500 text-white px-7 py-3 rounded-2xl text-sm font-black flex items-center gap-2 transition-all shadow-md active:scale-95 cursor-pointer"
             >
               <LogIn size={18} strokeWidth={2.4} />
-              <span>Join Discussion</span>
+              <span>{isUrdu ? 'گفتگو میں شامل ہوں' : 'Join Discussion'}</span>
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
+                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                  {isUrdu ? 'نام' : 'Name'}
+                </label>
                 <input 
                   type="text" 
-                  placeholder="Your name" 
+                  placeholder={isUrdu ? 'آپ کا نام' : 'Your name'} 
                   value={author}
                   onChange={e => setAuthor(e.target.value)}
                   className="w-full p-3 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 shadow-2xs"
                 />
               </div>
               <div>
-                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Email (Optional)</label>
+                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                  {isUrdu ? 'ای میل (اختیاری)' : 'Email (Optional)'}
+                </label>
                 <input 
                   type="email" 
                   placeholder="your@email.com" 
@@ -558,22 +570,26 @@ export default function GlobalDiscussions() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Surah Number (Optional Citation)</label>
+                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                  {isUrdu ? 'سورۃ نمبر (اختیاری حوالہ)' : 'Surah Number (Optional Citation)'}
+                </label>
                 <input 
                   type="number" 
-                  placeholder="e.g. 2" 
+                  placeholder={isUrdu ? 'مثلاً 2' : 'e.g. 2'} 
                   value={citationSurah}
                   onChange={e => setCitationSurah(e.target.value)}
                   className="w-full p-3 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 shadow-2xs"
                 />
               </div>
               <div>
-                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Ayah Number (Optional Citation)</label>
+                <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                  {isUrdu ? 'آیت نمبر (اختیاری حوالہ)' : 'Ayah Number (Optional Citation)'}
+                </label>
                 <input 
                   type="number" 
-                  placeholder="e.g. 255" 
+                  placeholder={isUrdu ? 'مثلاً 255' : 'e.g. 255'} 
                   value={citationAyah}
                   onChange={e => setCitationAyah(e.target.value)}
                   className="w-full p-3 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 text-sm font-bold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 shadow-2xs"
@@ -582,18 +598,22 @@ export default function GlobalDiscussions() {
             </div>
             {replyTo && (
               <div className="flex items-center justify-between text-xs font-black text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 p-3 rounded-2xl border-2 border-emerald-500/30">
-                <span>Replying to a discussion</span>
-                <button type="button" onClick={() => setReplyTo(null)} className="hover:underline font-bold">Cancel reply</button>
+                <span>{isUrdu ? 'ایک گفتگو کا جواب دیا جا رہا ہے' : 'Replying to a discussion'}</span>
+                <button type="button" onClick={() => setReplyTo(null)} className="hover:underline font-bold cursor-pointer">
+                  {isUrdu ? 'جواب منسوخ کریں' : 'Cancel reply'}
+                </button>
               </div>
             )}
             <div>
-              <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">Discussion / Question</label>
+              <label className="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">
+                {isUrdu ? 'تبصرہ / سوال' : 'Discussion / Question'}
+              </label>
               <div className="flex gap-2.5">
                 <textarea
                   ref={textareaRef}
                   value={content}
                   onChange={e => setContent(e.target.value)}
-                  placeholder="Share your thoughts, reflections, or questions..."
+                  placeholder={isUrdu ? 'اپنے خیالات، تدبر یا سوالات بیان کریں...' : 'Share your thoughts, reflections, or questions...'}
                   className="flex-1 p-3.5 rounded-2xl border-2 border-white/60 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 focus:outline-none focus:border-emerald-600 resize-y min-h-[100px] text-sm font-semibold text-slate-900 dark:text-slate-100 placeholder:text-slate-400 shadow-2xs"
                 />
                 <button 
@@ -611,13 +631,17 @@ export default function GlobalDiscussions() {
 
       <div className="space-y-6 mt-8">
         <h3 className="font-black text-xl flex items-center gap-2.5 text-slate-950 dark:text-white">
-          Community Discussions
+          {isUrdu ? 'اجتماعی علمی گفتگو' : 'Community Discussions'}
         </h3>
         
         {loading ? (
-          <p className="text-slate-500 font-bold text-center py-8">Loading discussions...</p>
+          <p className="text-slate-500 font-bold text-center py-8">
+            {isUrdu ? 'گفتگو لوڈ ہو رہی ہے...' : 'Loading discussions...'}
+          </p>
         ) : topLevelDiscussions.length === 0 ? (
-          <p className="text-slate-500 font-bold text-center py-8">No discussions yet. Be the first to start one!</p>
+          <p className="text-slate-500 font-bold text-center py-8">
+            {isUrdu ? 'ابھی تک کوئی گفتگو نہیں۔ پہلا علمی نکتہ آپ شروع کریں!' : 'No discussions yet. Be the first to start one!'}
+          </p>
         ) : (
           topLevelDiscussions.map((row, rowIdx) => {
             const threadReplies = replies.filter(r => r.discussion.replyToId === row.discussion.id).reverse();
@@ -627,7 +651,11 @@ export default function GlobalDiscussions() {
                 {row.ayahRef && (
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 dark:bg-emerald-400/15 border border-emerald-500/30 dark:border-emerald-400/20 text-emerald-800 dark:text-emerald-300 text-xs font-black mb-3.5 shadow-2xs">
                     <BookOpen size={14} strokeWidth={2.4} />
-                    <span>Qur'an {row.ayahRef.surahNumber}:{row.ayahRef.ayahNumber}</span>
+                    <span>
+                      {isUrdu
+                        ? `قرآنِ کریم ${row.ayahRef.surahNumber}:${row.ayahRef.ayahNumber}`
+                        : `Qur'an ${row.ayahRef.surahNumber}:${row.ayahRef.ayahNumber}`}
+                    </span>
                   </div>
                 )}
                 
@@ -637,15 +665,17 @@ export default function GlobalDiscussions() {
                       <User size={18} strokeWidth={2.4} />
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-black block text-slate-950 dark:text-white text-sm sm:text-base">{row.discussion.author}</span>
                         {row.discussion.isOfficialAnswer && (
                           <span className="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-black shadow-xs flex items-center gap-1">
-                            <CheckCircle2 size={12} strokeWidth={2.6} /> Official Answer
+                            <CheckCircle2 size={12} strokeWidth={2.6} /> {isUrdu ? 'مستند جواب' : 'Official Answer'}
                           </span>
                         )}
                       </div>
-                      <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{new Date(row.discussion.createdAt).toLocaleString()}</span>
+                      <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                        {new Date(row.discussion.createdAt).toLocaleString(isUrdu ? 'ur-PK' : undefined)}
+                      </span>
                     </div>
                   </div>
 
@@ -657,16 +687,16 @@ export default function GlobalDiscussions() {
                         discussionId: row.discussion.id,
                         authorName: row.discussion.author,
                       })}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition-colors"
-                      title="Report comment"
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 dark:hover:text-rose-400 transition-colors cursor-pointer"
+                      title={isUrdu ? 'رپورٹ کریں' : 'Report comment'}
                     >
                       <Flag size={14} />
                     </button>
                     {row.discussion.userId && currentUser?.userId !== row.discussion.userId && (
                       <button
                         onClick={() => handleBlockAuthor(row.discussion.userId, row.discussion.author)}
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
-                        title="Block this user"
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                        title={isUrdu ? 'صارف کو بلاک کریں' : 'Block this user'}
                       >
                         <UserX size={14} />
                       </button>
@@ -679,16 +709,16 @@ export default function GlobalDiscussions() {
                 </p>
                 
                 {/* Discussion Action Bar: Reply button visible to all users + Collapsible replies count */}
-                <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800/80">
+                <div className="flex items-center justify-between pt-3 border-t border-white/25 dark:border-white/10">
                   <div className="flex items-center gap-2">
                     <button 
                       type="button"
                       onClick={() => openThreadModal(row, row.discussion.author)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-semibold transition-colors cursor-pointer active:scale-95 shadow-2xs"
-                      title={`Reply to ${row.discussion.author}`}
+                      title={isUrdu ? `${row.discussion.author} کو جواب دیں` : `Reply to ${row.discussion.author}`}
                     >
                       <Reply size={14} className="text-emerald-600 dark:text-emerald-400" />
-                      <span>Reply</span>
+                      <span>{isUrdu ? 'جواب دیں' : 'Reply'}</span>
                     </button>
                   </div>
 
@@ -696,11 +726,13 @@ export default function GlobalDiscussions() {
                     <button
                       type="button"
                       onClick={() => toggleThreadExpanded(row.discussion.id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white/40 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       <MessageCircle size={13} className="text-emerald-600 dark:text-emerald-400" />
                       <span>
-                        {threadReplies.length} {threadReplies.length === 1 ? 'reply' : 'replies'}
+                        {isUrdu
+                          ? `${threadReplies.length} جوابات`
+                          : `${threadReplies.length} ${threadReplies.length === 1 ? 'reply' : 'replies'}`}
                       </span>
                       {expandedThreads.has(row.discussion.id) ? (
                         <ChevronUp size={14} className="text-slate-400" />
@@ -719,12 +751,12 @@ export default function GlobalDiscussions() {
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
                       transition={{ duration: 0.2, ease: 'easeInOut' }}
-                      className="mt-4 pl-3 sm:pl-5 border-l-2 border-emerald-500/20 dark:border-emerald-500/30 space-y-3 overflow-hidden"
+                      className={`mt-4 ${isUrdu ? 'pr-3 sm:pr-5 border-r-2' : 'pl-3 sm:pl-5 border-l-2'} border-emerald-500/20 dark:border-emerald-500/30 space-y-3 overflow-hidden`}
                     >
                       {threadReplies.map((replyRow, replyIdx) => (
                         <div 
                           key={`reply-${row.discussion.id}-${replyRow.discussion.id || replyIdx}-${replyIdx}`} 
-                          className="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-3.5 border border-slate-200/50 dark:border-slate-800"
+                          className="liquid-glass rounded-xl p-3.5 border border-white/40 dark:border-white/10"
                         >
                           <div className="flex items-center justify-between mb-1.5">
                             <div className="flex items-center gap-2 min-w-0">
@@ -736,7 +768,7 @@ export default function GlobalDiscussions() {
                                   {replyRow.discussion.author}
                                 </span>
                                 <span className="text-[10px] text-slate-400">
-                                  {new Date(replyRow.discussion.createdAt).toLocaleString()}
+                                  {new Date(replyRow.discussion.createdAt).toLocaleString(isUrdu ? 'ur-PK' : undefined)}
                                 </span>
                               </div>
                             </div>
@@ -747,10 +779,10 @@ export default function GlobalDiscussions() {
                                 type="button"
                                 onClick={() => openThreadModal(row, replyRow.discussion.author)}
                                 className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100/60 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer"
-                                title={`Reply to ${replyRow.discussion.author}`}
+                                title={isUrdu ? `${replyRow.discussion.author} کو جواب دیں` : `Reply to ${replyRow.discussion.author}`}
                               >
                                 <CornerDownRight size={11} />
-                                <span>Reply</span>
+                                <span>{isUrdu ? 'جواب' : 'Reply'}</span>
                               </button>
 
                               <button
@@ -761,7 +793,7 @@ export default function GlobalDiscussions() {
                                   authorName: replyRow.discussion.author,
                                 })}
                                 className="p-1 text-slate-400 hover:text-rose-500 transition-colors cursor-pointer"
-                                title="Report reply"
+                                title={isUrdu ? 'رپورٹ کریں' : 'Report reply'}
                               >
                                 <Flag size={12} />
                               </button>
@@ -770,7 +802,7 @@ export default function GlobalDiscussions() {
                                   type="button"
                                   onClick={() => handleBlockAuthor(replyRow.discussion.userId, replyRow.discussion.author)}
                                   className="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer"
-                                  title="Block user"
+                                  title={isUrdu ? 'صارف کو بلاک کریں' : 'Block user'}
                                 >
                                   <UserX size={12} />
                                 </button>
@@ -791,7 +823,7 @@ export default function GlobalDiscussions() {
                         className="w-full py-2 px-3 text-center text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-50/50 hover:bg-emerald-50 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/40 border border-dashed border-emerald-200 dark:border-emerald-800/50 rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <Reply size={13} />
-                        <span>Add reply to this thread...</span>
+                        <span>{isUrdu ? 'اس گفتگو میں نیا جواب شامل کریں...' : 'Add reply to this thread...'}</span>
                       </button>
                     </motion.div>
                   )}
@@ -852,30 +884,32 @@ export default function GlobalDiscussions() {
       {/* In-app Block Confirmation Dialog */}
       {blockConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-800 text-center">
+          <div className="liquid-glass-dock rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-white/60 dark:border-white/15 text-center">
             <div className="w-12 h-12 rounded-full bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 mx-auto flex items-center justify-center mb-3">
               <UserX size={22} />
             </div>
             <h4 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-1">
-              Block {blockConfirm.authorName}?
+              {isUrdu ? `${blockConfirm.authorName} کو بلاک کریں؟` : `Block ${blockConfirm.authorName}?`}
             </h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 mb-5 leading-relaxed">
-              You will no longer see reflections or comments posted by this user.
+              {isUrdu
+                ? 'آپ کو آئندہ اس صارف کے تبصرے یا نکات نظر نہیں آئیں گے۔'
+                : 'You will no longer see reflections or comments posted by this user.'}
             </p>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => setBlockConfirm(null)}
-                className="flex-1 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="flex-1 py-2.5 px-4 rounded-xl border border-white/40 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-white/40 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
-                Cancel
+                {isUrdu ? 'منسوخ' : 'Cancel'}
               </button>
               <button
                 type="button"
                 onClick={confirmBlock}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-md shadow-rose-600/20 transition-colors"
+                className="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-md shadow-rose-600/20 transition-colors cursor-pointer"
               >
-                Block User
+                {isUrdu ? 'صارف کو بلاک کریں' : 'Block User'}
               </button>
             </div>
           </div>

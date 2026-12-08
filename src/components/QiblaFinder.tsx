@@ -79,7 +79,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
         longitude: liveGPS.longitude,
         accuracy: liveGPS.accuracy,
         isGPS: true,
-        displayName: userLocation.name || 'Live GPS Position',
+        displayName: userLocation.name || (isUrdu ? 'براہِ راست GPS مقام' : 'Live GPS Position'),
         displayCountry: userLocation.country || ''
       };
     }
@@ -91,7 +91,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
       displayName: userLocation.name,
       displayCountry: userLocation.country
     };
-  }, [isLiveGPSActive, liveGPS, userLocation]);
+  }, [isLiveGPSActive, liveGPS, userLocation, isUrdu]);
 
   // 1. Pure Local Spherical Geodesy (Pillars App Great-Circle Azimuth to Mecca)
   // Evaluated directly against the user's live physical GPS coordinates
@@ -141,7 +141,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
   const startLiveGPSWatch = useCallback(() => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       setGpsPermissionState('denied');
-      setGpsErrorMsg('Geolocation is not supported by your browser.');
+      setGpsErrorMsg(isUrdu ? 'آپ کا براؤزر لوکیشن (GPS) کی سہولت فراہم نہیں کرتا۔' : 'Geolocation is not supported by your browser.');
       return;
     }
 
@@ -188,11 +188,11 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
         setIsAcquiringGPS(false);
         if (err.code === err.PERMISSION_DENIED) {
           setGpsPermissionState('denied');
-          setGpsErrorMsg('Location permission was denied. Tap "Allow GPS" or check browser settings.');
+          setGpsErrorMsg(isUrdu ? 'مقام (GPS) کی اجازت مسترد کر دی گئی۔ براہ کرم GPS کی اجازت دیں یا براؤزر سیٹنگز چیک کریں۔' : 'Location permission was denied. Tap "Allow GPS" or check browser settings.');
         } else if (err.code === err.POSITION_UNAVAILABLE) {
-          setGpsErrorMsg('GPS satellite signal unavailable. Using city preset.');
+          setGpsErrorMsg(isUrdu ? 'سیٹلائٹ سگنل دستیاب نہیں ہے۔ منتخب شہر استعمال ہو رہا ہے۔' : 'GPS satellite signal unavailable. Using city preset.');
         } else if (err.code === err.TIMEOUT) {
-          setGpsErrorMsg('GPS request timed out. Retrying...');
+          setGpsErrorMsg(isUrdu ? 'GPS درخواست کا وقت ختم ہو گیا۔ دوبارہ کوشش کی جا رہی ہے...' : 'GPS request timed out. Retrying...');
         }
       },
       {
@@ -201,7 +201,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
         maximumAge: 0
       }
     );
-  }, [setUserLocation]);
+  }, [setUserLocation, isUrdu]);
 
   // Request explicit GPS permission on tap
   const handleRequestGPSPermission = useCallback(() => {
@@ -211,7 +211,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
 
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       setGpsPermissionState('denied');
-      setGpsErrorMsg('Geolocation is not supported on this device.');
+      setGpsErrorMsg(isUrdu ? 'اس آلے پر لوکیشن (GPS) دستیاب نہیں ہے۔' : 'Geolocation is not supported on this device.');
       setIsAcquiringGPS(false);
       return;
     }
@@ -251,9 +251,9 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
         setIsAcquiringGPS(false);
         if (err.code === err.PERMISSION_DENIED) {
           setGpsPermissionState('denied');
-          setGpsErrorMsg('Location permission was denied. Please allow location access in your device/browser settings.');
+          setGpsErrorMsg(isUrdu ? 'مقام کی اجازت نہیں ملی۔ براہ کرم فون یا براؤزر سیٹنگز میں لوکیشن فعال کریں۔' : 'Location permission was denied. Please allow location access in your device/browser settings.');
         } else {
-          setGpsErrorMsg('Could not acquire GPS fix. Please ensure device location is enabled.');
+          setGpsErrorMsg(isUrdu ? 'GPS مقام حاصل نہیں ہو سکا۔ یقینی بنائیں کہ آلے کی لوکیشن آن ہے۔' : 'Could not acquire GPS fix. Please ensure device location is enabled.');
         }
       },
       {
@@ -262,7 +262,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
         maximumAge: 0
       }
     );
-  }, [startLiveGPSWatch, setUserLocation]);
+  }, [startLiveGPSWatch, setUserLocation, isUrdu]);
 
   // Switch back to phone GPS from manual city search
   const handleSwitchToLiveGPS = useCallback(() => {
@@ -588,7 +588,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
         <div className="flex items-center gap-2">
           {/* Search bar asking for location */}
           <div className="relative flex-1 min-w-0 group">
-            <Search size={18} strokeWidth={2.4} className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-700 dark:text-emerald-400 pointer-events-none" />
+            <Search size={18} strokeWidth={2.4} className={`absolute ${isUrdu ? 'right-3' : 'left-3'} top-1/2 -translate-y-1/2 text-emerald-700 dark:text-emerald-400 pointer-events-none`} />
             <input
               ref={searchInputRef}
               type="text"
@@ -605,19 +605,19 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
                   ? `Search location (${activeCoordinates.displayName})`
                   : 'Search location or city...'
               }
-              className="w-full pl-10 pr-9 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-2xl liquid-glass border-2 border-white/60 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/20 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-semibold shadow-xs"
+              className="w-full pl-10 pr-10 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-2xl liquid-glass border-2 border-white/60 dark:border-white/10 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 focus:outline-none focus:border-emerald-600 dark:focus:border-emerald-400 focus:ring-4 focus:ring-emerald-500/20 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-semibold shadow-xs"
             />
             {searchQuery ? (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className={`absolute ${isUrdu ? 'left-2.5' : 'right-2.5'} top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer`}
               >
                 <X size={15} strokeWidth={2.4} />
               </button>
             ) : isSearching ? (
               <button
                 onClick={() => setIsSearching(false)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-black cursor-pointer"
+                className={`absolute ${isUrdu ? 'left-2.5' : 'right-2.5'} top-1/2 -translate-y-1/2 text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-black cursor-pointer`}
               >
                 {isUrdu ? 'بند' : 'Close'}
               </button>
@@ -694,7 +694,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
                   <button
                     key={`${city.name}-${city.country}-${city.latitude}-${city.longitude}`}
                     onClick={() => handleSelectCity(city)}
-                    className={`w-full text-left p-2.5 flex items-center justify-between gap-2 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer ${
+                    className={`w-full ${isUrdu ? 'text-right' : 'text-left'} p-2.5 flex items-center justify-between gap-2 hover:bg-white/50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer ${
                       isSelected ? 'bg-emerald-500/15 dark:bg-emerald-500/20 font-bold' : ''
                     }`}
                   >
@@ -713,7 +713,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
                         </span>
                       </div>
                       <div className="text-[10px] font-mono text-slate-400 dark:text-slate-500 mt-0.5 tabular-nums">
-                        Lat: {city.latitude.toFixed(4)}° • Lng: {city.longitude.toFixed(4)}°
+                        {isUrdu ? 'عرضِ بلد' : 'Lat'}: {city.latitude.toFixed(4)}° • {isUrdu ? 'طولِ بلد' : 'Lng'}: {city.longitude.toFixed(4)}°
                       </div>
                     </div>
 
@@ -732,7 +732,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
 
               {!isSearchingOnline && searchResults.length === 0 && searchQuery && (
                 <div className="py-4 text-center text-xs text-slate-400">
-                  No places found matching &ldquo;{searchQuery}&rdquo;
+                  {isUrdu ? `"${searchQuery}" کے مطابق کوئی مقام نہیں ملا` : `No places found matching "${searchQuery}"`}
                 </div>
               )}
             </div>
@@ -779,7 +779,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
           {/* Top Gold Alignment Needle (Pointing Forward at 12 O'clock) */}
           <div 
             className={`compass-top-needle ${isAligned ? 'compass-top-needle-aligned' : ''}`}
-            title="Point your phone forward until the Kaaba aligns with this needle"
+            title={isUrdu ? 'فون کو اس طرف گھمائیں جب تک کعبہ کا نشان اس سوئی کے برابر نہ آ جائے' : 'Point your phone forward until the Kaaba aligns with this needle'}
           />
 
           {/* Outer 3D Beveled Ring Housing */}
@@ -912,7 +912,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
               {isUrdu ? 'فاصلہ' : 'Distance'}
             </span>
             <span className="text-base font-mono font-black text-slate-800 dark:text-slate-200 mt-0.5 tabular-nums">
-              {qiblaData.distanceKm.toLocaleString()} <span className="text-[10px] font-sans font-medium text-slate-500">km</span>
+              {qiblaData.distanceKm.toLocaleString()} <span className="text-[10px] font-sans font-medium text-slate-500">{isUrdu ? 'کلومیٹر' : 'km'}</span>
             </span>
           </div>
         </div>
@@ -954,7 +954,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
             <button
               onClick={() => handleCycleOffset(0)}
               className="px-2 py-1 rounded-lg text-[10px] font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/25 cursor-pointer"
-              title="Reset offset to 0°"
+              title={isUrdu ? 'زاویہ 0° پر ری سیٹ کریں' : 'Reset offset to 0°'}
             >
               {isUrdu ? '0°' : 'Reset 0°'}
             </button>
@@ -962,7 +962,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
           <button
             onClick={() => handleCycleOffset((qiblaCalibrationOffset + 90) % 360)}
             className="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 cursor-pointer flex items-center gap-1"
-            title="Rotate compass alignment by 90°"
+            title={isUrdu ? 'قطب نما کی سمت 90° گھمائیں' : 'Rotate compass alignment by 90°'}
           >
             <span>⟳</span>
             <span>{qiblaCalibrationOffset > 0 ? `+${qiblaCalibrationOffset}°` : isUrdu ? '90° رخ' : '90° Align'}</span>

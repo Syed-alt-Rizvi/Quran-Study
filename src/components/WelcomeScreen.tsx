@@ -4,7 +4,8 @@ import { useSettingsStore } from '../store';
 import { ArrowRight, BookOpen } from 'lucide-react';
 
 export default function WelcomeScreen({ onComplete }: { key?: string; onComplete: () => void }) {
-  const { userName, setUserName } = useSettingsStore();
+  const { userName, setUserName, appLanguage } = useSettingsStore();
+  const isUrdu = appLanguage === 'ur';
   const [step, setStep] = useState(0); // 0: greeting, 1: ask name
   const [inputName, setInputName] = useState(userName || '');
 
@@ -32,6 +33,7 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
+      dir={isUrdu ? 'rtl' : 'ltr'}
       className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-950 text-amber-50 p-6 pt-safe pb-safe select-none"
     >
       <div className="flex flex-col items-center space-y-8 w-full max-w-md text-center">
@@ -54,7 +56,9 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
                 بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
               </h1>
               <p className="mt-4 text-emerald-200/90 tracking-widest uppercase text-xs font-semibold px-4 max-w-sm">
-                In the name of Allah, the Most Gracious, the Most Merciful
+                {isUrdu
+                  ? 'اللہ کے نام سے شروع جو بڑا مہربان نہایت رحم والا ہے'
+                  : 'In the name of Allah, the Most Gracious, the Most Merciful'}
               </p>
 
               <div className="mt-10 flex flex-col sm:flex-row items-center gap-3 w-full max-w-xs">
@@ -67,8 +71,8 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
                   }}
                   className="w-full py-3.5 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-emerald-950 font-bold text-sm shadow-xl shadow-amber-500/20 transition-all flex items-center justify-center gap-2"
                 >
-                  <span>Enter Shia Markaz</span>
-                  <ArrowRight size={18} />
+                  <span>{isUrdu ? 'شیعہ مرکز میں داخل ہوں' : 'Enter Shia Markaz'}</span>
+                  <ArrowRight size={18} className={isUrdu ? 'rotate-180' : ''} />
                 </button>
                 <button
                   type="button"
@@ -78,7 +82,7 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
                   }}
                   className="text-xs text-emerald-300/80 hover:text-emerald-100 py-2 transition-colors"
                 >
-                  Personalize App
+                  {isUrdu ? 'ایپ کو ذاتی بنائیں' : 'Personalize App'}
                 </button>
               </div>
             </motion.div>
@@ -98,10 +102,12 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
               <div className="w-full bg-emerald-900/60 backdrop-blur-xl border border-emerald-700/60 rounded-3xl p-6 sm:p-8 shadow-2xl">
                 <div className="flex items-center justify-center gap-2 text-amber-400 mb-2">
                   <BookOpen size={18} />
-                  <h3 className="text-lg font-bold text-amber-100">Welcome to Shia Markaz</h3>
+                  <h3 className="text-lg font-bold text-amber-100">
+                    {isUrdu ? 'شیعہ مرکز میں خوش آمدید' : 'Welcome to Shia Markaz'}
+                  </h3>
                 </div>
                 <p className="text-emerald-200/80 text-xs sm:text-sm mb-6">
-                  What is your name? (Optional)
+                  {isUrdu ? 'آپ کا اسمِ گرامی؟ (اختیاری)' : 'What is your name? (Optional)'}
                 </p>
                 
                 <form 
@@ -114,7 +120,7 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
                       type="text"
                       value={inputName}
                       onChange={(e) => setInputName(e.target.value)}
-                      placeholder="Enter your name..."
+                      placeholder={isUrdu ? 'اپنا نام درج کریں...' : 'Enter your name...'}
                       className="flex-1 bg-emerald-950/70 border border-emerald-700/70 rounded-xl px-4 py-3 text-amber-50 placeholder-emerald-500/80 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50 transition-all text-sm"
                       autoFocus
                     />
@@ -122,9 +128,9 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
                       id="welcome-submit-name-btn"
                       type="submit"
                       className="bg-amber-500 hover:bg-amber-400 active:scale-95 text-emerald-950 px-4 py-3 rounded-xl transition-all font-bold flex items-center justify-center shadow-lg shadow-amber-500/20"
-                      title="Continue"
+                      title={isUrdu ? 'آگے بڑھیں' : 'Continue'}
                     >
-                      <ArrowRight size={20} />
+                      <ArrowRight size={20} className={isUrdu ? 'rotate-180' : ''} />
                     </button>
                   </div>
 
@@ -135,7 +141,7 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
                     className="w-full mt-2 py-3 rounded-xl bg-emerald-700/60 hover:bg-emerald-700 active:scale-95 border border-emerald-600/50 text-emerald-100 font-semibold text-sm transition-all flex items-center justify-center gap-2"
                   >
                     <BookOpen size={16} />
-                    <span>Enter Shia Markaz</span>
+                    <span>{isUrdu ? 'شیعہ مرکز میں داخل ہوں' : 'Enter Shia Markaz'}</span>
                   </button>
                 </form>
                 
@@ -146,7 +152,7 @@ export default function WelcomeScreen({ onComplete }: { key?: string; onComplete
                     onClick={handleNext}
                     className="text-xs text-emerald-400 hover:text-emerald-200 transition-colors"
                   >
-                    Skip and start reading
+                    {isUrdu ? 'اس مرحلے کو چھوڑیں اور تلاوت شروع کریں' : 'Skip and start reading'}
                   </button>
                 </div>
               </div>
