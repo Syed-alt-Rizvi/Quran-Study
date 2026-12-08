@@ -775,7 +775,7 @@ export default function QiblaFinder({ onBack }: QiblaFinderProps) {
         </div>
 
         {/* 3D COMPASS HOUSING & DIAL (The Pillars App Tech) */}
-        <div className="relative w-72 h-72 sm:w-80 sm:h-80 select-none flex items-center justify-center my-2">
+        <div className="relative w-60 h-60 xs:w-72 xs:h-72 sm:w-80 sm:h-80 max-w-[85vw] max-h-[42vh] aspect-square select-none flex items-center justify-center my-2">
           {/* Top Gold Alignment Needle (Pointing Forward at 12 O'clock) */}
           <div 
             className={`compass-top-needle ${isAligned ? 'compass-top-needle-aligned' : ''}`}

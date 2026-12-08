@@ -127,6 +127,7 @@ interface SettingsState {
   globalAudioSpeed: number; // Reimagined unified global playback speed (0.5x, 0.75x, 1x, 1.25x, 1.5x, 1.75x, 2x)
   mafatihBookmarks: string[];
   mafatihRecentIds: string[];
+  mossadSelectedParts: Record<number, number>; // surahNumber -> partIndex
 
   // Shia Calendar & Notifications Settings
   hijriOffset: number; // -2 to +2 days for local moon sighting adjustment
@@ -179,6 +180,7 @@ interface SettingsState {
   isMafatihBookmarked: (id: string) => boolean;
   addMafatihRecent: (id: string) => void;
   clearMafatihRecents: () => void;
+  setMossadPart: (surahNumber: number, partIndex: number) => void;
 
   setHijriOffset: (offset: number) => void;
   updateCalendarNotificationSettings: (partial: Partial<CalendarNotificationSettings>) => void;
@@ -192,7 +194,7 @@ export const useSettingsStore = create<SettingsState>()(
         : false,
       fontSize: 38, // Comfortable large natural default for effortless reading
       arabicFont: 'Amiri',
-      englishFont: 'Inter',
+      englishFont: "'Playfair Display', 'Cormorant Garamond', Georgia, serif",
       hasSeenWelcome: true,
       bookmarks: [],
       lastRead: null,
@@ -218,6 +220,10 @@ export const useSettingsStore = create<SettingsState>()(
       globalAudioSpeed: 1,
       mafatihBookmarks: [],
       mafatihRecentIds: ['maf_dua46b', 'maf_dua40', 'maf_ziy86'],
+      mossadSelectedParts: {},
+      setMossadPart: (surahNumber, partIndex) => set((s) => ({
+        mossadSelectedParts: { ...s.mossadSelectedParts, [surahNumber]: partIndex }
+      })),
 
       hijriOffset: 0,
       calendarNotificationSettings: {
@@ -444,6 +450,7 @@ export const useSettingsStore = create<SettingsState>()(
         globalAudioSpeed: state.globalAudioSpeed,
         mafatihBookmarks: state.mafatihBookmarks,
         mafatihRecentIds: state.mafatihRecentIds,
+        mossadSelectedParts: state.mossadSelectedParts,
         hijriOffset: state.hijriOffset,
         calendarNotificationSettings: state.calendarNotificationSettings,
         userLocation: state.userLocation,

@@ -225,7 +225,7 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
         </div>
       </header>
 
-      <main className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4 overflow-x-hidden min-w-0">
+      <main className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-3 sm:py-4 pb-28 sm:pb-32 pb-safe overflow-x-hidden min-w-0">
         {/* Last Read Ayah Quick Resume (Clean, single-line bold pill) */}
         {lastRead && activeTab === 'quran' && typeof lastRead.surahId === 'number' && lastRead.surahId >= 1 && lastRead.surahId <= 114 && (
           <div className="mb-3.5 px-3.5 py-2.5 rounded-2xl liquid-glass border border-emerald-500/30 dark:border-emerald-400/25 flex items-center justify-between gap-3 shadow-xs">
@@ -485,96 +485,99 @@ export default function Home({ onSelectSurah, onSelectJuz, onSelectMafatihItem, 
       </main>
 
       {/* Floating Liquid Glass Dock - VisionOS Native Mobile Touch Bar */}
-      <nav className="fixed bottom-2.5 sm:bottom-4 inset-x-2.5 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 max-w-lg w-auto sm:w-full z-40 liquid-glass-dock rounded-3xl p-1.5 sm:p-2 shadow-[0_20px_50px_-8px_rgba(0,0,0,0.65)] gpu-layer">
-        <div className="grid grid-cols-7 gap-1 sm:gap-1.5 items-center">
+      <nav 
+        className="fixed inset-x-2 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 max-w-lg w-auto sm:w-full z-40 liquid-glass-dock rounded-3xl p-1 sm:p-2 shadow-[0_20px_50px_-8px_rgba(0,0,0,0.65)] gpu-layer"
+        style={{ bottom: 'max(0.5rem, env(safe-area-inset-bottom, 0px))' }}
+      >
+        <div className="grid grid-cols-7 gap-0.5 sm:gap-1.5 items-center">
           <button
             onClick={() => { hapticImpact(ImpactStyle.Light); setActiveTab('quran'); }}
-            className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
+            className={`flex flex-col items-center justify-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
               activeTab === 'quran'
                 ? 'glass-slab-tab-active font-black'
                 : 'glass-slab-tab text-slate-600 dark:text-slate-300 font-bold'
             }`}
           >
-            <BookOpen size={18} strokeWidth={2.2} className="shrink-0" />
-            <span className="text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_quran', appLanguage)}</span>
+            <BookOpen size={17} strokeWidth={2.2} className="shrink-0" />
+            <span className="text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_quran', appLanguage)}</span>
           </button>
 
           <button
             onClick={() => { hapticImpact(ImpactStyle.Light); setActiveTab('mafatih'); }}
             onMouseEnter={prefetchMafatihView}
             onTouchStart={prefetchMafatihView}
-            className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
+            className={`flex flex-col items-center justify-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
               activeTab === 'mafatih'
                 ? 'glass-slab-tab-active font-black'
                 : 'glass-slab-tab text-slate-600 dark:text-slate-300 font-bold'
             }`}
           >
-            <KeyRound size={18} strokeWidth={2.2} className="shrink-0" />
-            <span className="text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_mafatih', appLanguage)}</span>
+            <KeyRound size={17} strokeWidth={2.2} className="shrink-0" />
+            <span className="text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_mafatih', appLanguage)}</span>
           </button>
 
           <button
             onClick={() => { hapticImpact(ImpactStyle.Light); setActiveTab('adhan'); }}
             onMouseEnter={prefetchAdhanMapScreen}
             onTouchStart={prefetchAdhanMapScreen}
-            className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
+            className={`flex flex-col items-center justify-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
               activeTab === 'adhan'
                 ? 'glass-slab-tab-active font-black'
                 : 'glass-slab-tab text-slate-600 dark:text-slate-300 font-bold'
             }`}
           >
-            <Clock size={18} strokeWidth={2.2} className="shrink-0" />
-            <span className="text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_adhan', appLanguage)}</span>
+            <Clock size={17} strokeWidth={2.2} className="shrink-0" />
+            <span className="text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_adhan', appLanguage)}</span>
           </button>
 
           <button
             onClick={() => { hapticImpact(ImpactStyle.Light); setActiveTab('calendar'); }}
             onMouseEnter={prefetchCalendarView}
             onTouchStart={prefetchCalendarView}
-            className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
+            className={`flex flex-col items-center justify-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
               activeTab === 'calendar'
                 ? 'glass-slab-tab-active font-black'
                 : 'glass-slab-tab text-slate-600 dark:text-slate-300 font-bold'
             }`}
           >
-            <CalendarIcon size={18} strokeWidth={2.2} className="shrink-0" />
-            <span className="text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_calendar', appLanguage)}</span>
+            <CalendarIcon size={17} strokeWidth={2.2} className="shrink-0" />
+            <span className="text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_calendar', appLanguage)}</span>
           </button>
 
           <button
             onClick={() => { hapticImpact(ImpactStyle.Light); setActiveTab('qibla'); }}
             onMouseEnter={prefetchQiblaFinder}
             onTouchStart={prefetchQiblaFinder}
-            className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
+            className={`flex flex-col items-center justify-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
               activeTab === 'qibla'
                 ? 'glass-slab-tab-active font-black'
                 : 'glass-slab-tab text-slate-600 dark:text-slate-300 font-bold'
             }`}
           >
-            <Compass size={18} strokeWidth={2.2} className="shrink-0" />
-            <span className="text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_qibla', appLanguage)}</span>
+            <Compass size={17} strokeWidth={2.2} className="shrink-0" />
+            <span className="text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_qibla', appLanguage)}</span>
           </button>
 
           <button
             onClick={() => { hapticImpact(ImpactStyle.Light); setActiveTab('discuss'); }}
             onMouseEnter={prefetchGlobalDiscussions}
             onTouchStart={prefetchGlobalDiscussions}
-            className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
+            className={`flex flex-col items-center justify-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-2xl transition-all duration-200 min-w-0 cursor-pointer ${
               activeTab === 'discuss'
                 ? 'glass-slab-tab-active font-black'
                 : 'glass-slab-tab text-slate-600 dark:text-slate-300 font-bold'
             }`}
           >
-            <MessageCircle size={18} strokeWidth={2.2} className="shrink-0" />
-            <span className="text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_discuss', appLanguage)}</span>
+            <MessageCircle size={17} strokeWidth={2.2} className="shrink-0" />
+            <span className="text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_discuss', appLanguage)}</span>
           </button>
 
           <button
             onClick={() => { hapticImpact(ImpactStyle.Light); onOpenSettings(); }}
-            className="flex flex-col items-center justify-center py-2 px-1 rounded-2xl glass-slab-tab text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 font-bold transition-all min-w-0 cursor-pointer"
+            className="flex flex-col items-center justify-center py-1.5 sm:py-2 px-0.5 sm:px-1 rounded-2xl glass-slab-tab text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 font-bold transition-all min-w-0 cursor-pointer"
           >
-            <Settings size={18} strokeWidth={2.2} className="shrink-0" />
-            <span className="text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_settings', appLanguage)}</span>
+            <Settings size={17} strokeWidth={2.2} className="shrink-0" />
+            <span className="text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-black leading-tight truncate max-w-full text-center mt-0.5">{t('tab_settings', appLanguage)}</span>
           </button>
         </div>
       </nav>

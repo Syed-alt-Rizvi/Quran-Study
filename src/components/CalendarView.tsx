@@ -50,7 +50,7 @@ const CalendarDayCell = React.memo(function CalendarDayCell({
   return (
     <button
       onClick={() => onSelect(day)}
-      className={`min-h-[74px] sm:min-h-[92px] p-1.5 sm:p-2 flex flex-col justify-between text-left transition-all relative group gpu-layer border border-white/40 dark:border-white/10 ${
+      className={`min-h-[58px] xs:min-h-[68px] sm:min-h-[86px] p-1 sm:p-2 flex flex-col justify-between text-left transition-all relative group gpu-layer border border-white/40 dark:border-white/10 ${
         isCurrentMonth
           ? 'bg-white/50 dark:bg-slate-900/60 hover:bg-emerald-500/20 dark:hover:bg-emerald-500/25 hover:border-emerald-500/60'
           : 'bg-white/15 dark:bg-slate-950/30 text-slate-400 dark:text-slate-600'

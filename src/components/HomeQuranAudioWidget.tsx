@@ -8,6 +8,8 @@ import { hapticImpact, ImpactStyle } from '../utils/haptics';
 import { SURAH_URDU_MAP } from '../data/surahUrduNames';
 import { getArabicFontFamily } from '../utils/arabicFonts';
 import { SacredAlbumArt } from './SacredAlbumArt';
+import { isMossadAudioAvailable } from '../data/abdulRahmanMossadAudio';
+import { MossadUnavailableModal } from './MossadUnavailableModal';
 
 interface HomeQuranAudioWidgetProps {
   onSelectSurah: (surahId: number, targetAyah?: number) => void;
@@ -23,6 +25,7 @@ const POPULAR_SURAHS = [
 ];
 
 const RECITERS = [
+  { id: 'ar.mossad', name: 'Abdul Rahman Mossad (36 Surahs)' },
   { id: 'ar.alafasy', name: 'Mishary Alafasy' },
   { id: 'ar.abdulbasitmurattal', name: 'Abdul Basit' },
   { id: 'ar.minshawi', name: 'Mohamed Al-Minshawi' },
@@ -37,6 +40,7 @@ export default function HomeQuranAudioWidget({ onSelectSurah }: HomeQuranAudioWi
   const [selectedSurahId, setSelectedSurahId] = useState<number>(surahId && surahId > 0 ? surahId : 1);
   const [loadingAudio, setLoadingAudio] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [showMossadModal, setShowMossadModal] = useState(false);
 
   // Sync selectedSurahId when global playback switches surahs
   React.useEffect(() => {
@@ -199,7 +203,12 @@ export default function HomeQuranAudioWidget({ onSelectSurah }: HomeQuranAudioWi
             value={reciter}
             onChange={(e) => {
               hapticImpact(ImpactStyle.Light);
-              setReciter(e.target.value);
+              const val = e.target.value;
+              if (val === 'ar.mossad' && !isMossadAudioAvailable(selectedSurahId)) {
+                setShowMossadModal(true);
+                return;
+              }
+              setReciter(val);
               // If already playing, refresh audio
               if (surahId) {
                 fetchSurahDetail(surahId).then((data) => {
@@ -210,11 +219,15 @@ export default function HomeQuranAudioWidget({ onSelectSurah }: HomeQuranAudioWi
             className="liquid-glass text-slate-800 dark:text-emerald-200 text-[11px] font-medium rounded-xl px-2.5 py-1.5 border border-emerald-500/30 dark:border-emerald-800/60 focus:outline-none focus:border-emerald-500 transition-colors cursor-pointer"
             title="Select Reciter"
           >
-            {RECITERS.map((r) => (
-              <option key={r.id} value={r.id} className="bg-slate-900 text-white">
-                {r.name}
-              </option>
-            ))}
+            {RECITERS.map((r) => {
+              const isMossad = r.id === 'ar.mossad';
+              const isAvailable = isMossad ? isMossadAudioAvailable(selectedSurahId) : true;
+              return (
+                <option key={r.id} value={r.id} className="bg-slate-900 text-white">
+                  {r.name}{isMossad && !isAvailable ? ' (36 Surahs)' : ''}
+                </option>
+              );
+            })}
           </select>
 
           <button
@@ -320,11 +333,14 @@ export default function HomeQuranAudioWidget({ onSelectSurah }: HomeQuranAudioWi
           className="flex-1 liquid-glass text-slate-800 dark:text-slate-200 text-xs rounded-xl px-2.5 py-1.5 border border-emerald-500/25 dark:border-emerald-800/50 focus:outline-none focus:border-emerald-500 transition-colors truncate cursor-pointer"
         >
           {Array.isArray(staticSurahs) &&
-            staticSurahs.map((s: any) => (
-              <option key={`surah-opt-${s.number}`} value={s.number} className="bg-slate-900 text-white">
-                {s.number}. {s.englishName} ({s.name})
-              </option>
-            ))}
+            staticSurahs.map((s: any) => {
+              const isMossadSurah = reciter === 'ar.mossad' && isMossadAudioAvailable(s.number);
+              return (
+                <option key={`surah-opt-${s.number}`} value={s.number} className="bg-slate-900 text-white">
+                  {s.number}. {s.englishName} ({s.name}){isMossadSurah ? ' • ♫ Available' : ''}
+                </option>
+              );
+            })}
         </select>
 
         <button
@@ -338,6 +354,12 @@ export default function HomeQuranAudioWidget({ onSelectSurah }: HomeQuranAudioWi
           <ExternalLink size={15} />
         </button>
       </div>
+
+      {reciter === 'ar.mossad' && !isMossadAudioAvailable(selectedSurahId) && (
+        <div className="mt-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-800 dark:text-amber-300 flex items-center justify-between gap-2">
+          <span>{isUrdu ? 'اس سورہ کی تلاوت شیخ عبد الرحمن مسعد نے ریکارڈ نہیں کی۔ مشاری العفاسی کی تلاوت جاری ہے۔' : 'Surah not in Abdul Rahman Mossad\'s 36 recordings. Playing via Mishary Alafasy.'}</span>
+        </div>
+      )}
 
       {/* Quick Play Beloved Surah Chips */}
       <div className="mt-3 pt-2.5 border-t border-emerald-500/20 dark:border-emerald-800/50 relative z-10">
@@ -364,6 +386,21 @@ export default function HomeQuranAudioWidget({ onSelectSurah }: HomeQuranAudioWi
           })}
         </div>
       </div>
+
+      {/* Abdul Rahman Mossad Notification Modal */}
+      <MossadUnavailableModal
+        isOpen={showMossadModal}
+        onClose={() => setShowMossadModal(false)}
+        targetSurahNumber={selectedSurahId}
+        targetSurahName={currentSurahMeta?.englishName}
+        onSwitchToAlafasy={() => {
+          setReciter('ar.alafasy');
+        }}
+        onSelectMossadSurah={(sNum) => {
+          setReciter('ar.mossad');
+          onSelectSurah(sNum);
+        }}
+      />
     </div>
   );
 }

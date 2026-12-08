@@ -65,7 +65,11 @@ const AyahCard = memo(function AyahCard({ ayah, surah, isLast }: { key?: string 
 
   useEffect(() => {
     if (autoScrollAudio && isActivePlaying && isAudioPlaying && ayahRef.current) {
-      ayahRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const rect = ayahRef.current.getBoundingClientRect();
+      const isInView = rect.top >= 80 && rect.bottom <= (window.innerHeight - 120);
+      if (!isInView) {
+        ayahRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
   }, [isActivePlaying, isAudioPlaying, autoScrollAudio]);
 
@@ -673,15 +677,22 @@ export default function SurahView({ surahId, targetAyah, onBack }: SurahViewProp
                 <button
                   type="button"
                   onClick={() => { hapticImpact(ImpactStyle.Light); setViewMode('player'); }}
-                  className={`flex items-center gap-1 px-3 py-1 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full transition-all cursor-pointer ${
                     viewMode === 'player'
                       ? 'bg-emerald-600 text-white font-bold shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <Music size={13} className={isThisSurahPlaying ? 'animate-bounce text-amber-300' : ''} />
+                  {isThisSurahPlaying ? (
+                    <span className="flex items-end gap-0.5 h-3 w-3 shrink-0" aria-hidden="true">
+                      <span className="w-0.5 bg-current rounded-full h-full animate-[pulse_0.8s_ease-in-out_infinite]" />
+                      <span className="w-0.5 bg-current rounded-full h-2/3 animate-[pulse_0.5s_ease-in-out_infinite]" />
+                      <span className="w-0.5 bg-current rounded-full h-4/5 animate-[pulse_0.9s_ease-in-out_infinite]" />
+                    </span>
+                  ) : (
+                    <Music size={13} className="shrink-0" />
+                  )}
                   <span>{appLanguage === 'ur' ? 'پلیئر' : 'Player'}</span>
-                  {isThisSurahPlaying && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />}
                 </button>
               </div>
 
@@ -764,9 +775,16 @@ export default function SurahView({ surahId, targetAyah, onBack }: SurahViewProp
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <Music size={13} className={isThisSurahPlaying ? 'animate-bounce text-amber-300' : ''} />
+                {isThisSurahPlaying ? (
+                  <span className="flex items-end gap-0.5 h-3 w-3 shrink-0" aria-hidden="true">
+                    <span className="w-0.5 bg-current rounded-full h-full animate-[pulse_0.8s_ease-in-out_infinite]" />
+                    <span className="w-0.5 bg-current rounded-full h-2/3 animate-[pulse_0.5s_ease-in-out_infinite]" />
+                    <span className="w-0.5 bg-current rounded-full h-4/5 animate-[pulse_0.9s_ease-in-out_infinite]" />
+                  </span>
+                ) : (
+                  <Music size={13} className="shrink-0" />
+                )}
                 <span>{appLanguage === 'ur' ? 'پلیئر' : 'Player'}</span>
-                {isThisSurahPlaying && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />}
               </button>
             </div>
           </div>

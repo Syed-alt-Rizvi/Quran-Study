@@ -69,7 +69,8 @@ export default function AudioPlayer({
     toggleAutoScrollAudio, 
     appLanguage,
     globalAudioSpeed,
-    setGlobalAudioSpeed
+    setGlobalAudioSpeed,
+    mossadSelectedParts
   } = useSettingsStore();
 
   const isUrdu = appLanguage === 'ur';
@@ -82,9 +83,11 @@ export default function AudioPlayer({
   const [fallbackAttempted, setFallbackAttempted] = useState(false);
 
   const currentAyah = playlist[currentIndex];
+  const effectiveSurahNumber = currentAyah?.surahNumber || (surahId && surahId > 0 ? surahId : (currentAyah as any)?.surah?.number || 1);
+  const currentMossadPart = mossadSelectedParts?.[effectiveSurahNumber] || 1;
 
   // Resolve active audio source and mirror fallback via QuranAudioEngine
-  const audioSourceInfo = resolveAyahAudio(currentAyah, surahId, reciter, fallbackAttempted);
+  const audioSourceInfo = resolveAyahAudio(currentAyah, surahId, reciter, fallbackAttempted, currentMossadPart);
   const audioSrc = audioSourceInfo.activeUrl;
 
   // Reset fallback attempt when track index changes
@@ -149,10 +152,12 @@ export default function AudioPlayer({
         audioRef.current.currentTime = 0;
         audioRef.current.play().catch(() => {});
       } catch {}
+    } else if (audioSourceInfo.isMossadDirect) {
+      pause();
     } else {
       next();
     }
-  }, [isLoopingAyah, next]);
+  }, [isLoopingAyah, next, pause, audioSourceInfo.isMossadDirect]);
 
   // Synchronize audio focus & pause when external subsystem requests focus
   useEffect(() => {
@@ -535,7 +540,7 @@ export default function AudioPlayer({
               onSelectMafatihItem(mafatihTrack.id);
             }
           }}
-          className={`fixed ${isOnHome ? 'bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]'} left-1/2 -translate-x-1/2 w-[94%] max-w-lg liquid-glass-dock border border-white/60 dark:border-white/15 shadow-[0_20px_50px_-8px_rgba(0,0,0,0.5)] rounded-3xl sm:rounded-full px-4 py-2.5 sm:px-5 sm:py-3 z-50 flex flex-col gap-1.5 cursor-pointer transition-all hover:border-sky-400/70 group/bar gpu-layer`}
+          className={`fixed ${isOnHome ? 'bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]'} left-1/2 -translate-x-1/2 w-[94%] max-w-lg liquid-glass-dock border border-white/60 dark:border-white/15 shadow-[0_20px_50px_-8px_rgba(0,0,0,0.5)] rounded-3xl sm:rounded-full px-4 py-2.5 sm:px-5 sm:py-3 z-50 flex flex-col gap-1.5 cursor-pointer transition-[box-shadow,border-color,background-color] duration-200 hover:border-sky-400/70 group/bar gpu-layer`}
           title={isUrdu ? "متن پڑھنے کے لیے ٹیپ کریں" : "Tap to read supplication text"}
           dir={isUrdu ? "rtl" : "ltr"}
         >
@@ -555,7 +560,7 @@ export default function AudioPlayer({
         >
           <div className="w-full bg-slate-200/80 dark:bg-slate-800/80 h-1.5 group-hover/scrub:h-2 rounded-full overflow-hidden transition-all relative">
             <div 
-              className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 h-full rounded-full transition-all duration-100"
+              className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 h-full rounded-full transition-[width] duration-200 ease-linear"
               style={{ width: `${mProgress}%` }}
             />
           </div>
@@ -682,7 +687,7 @@ export default function AudioPlayer({
     <div 
       id="bottom-audio-player-bar"
       onClick={handleContainerClick}
-      className={`fixed ${selectedSurah ? 'lg:hidden ' : ''}${isOnHome ? 'bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]'} left-1/2 -translate-x-1/2 w-[94%] max-w-lg liquid-glass-dock border border-white/60 dark:border-white/15 shadow-[0_20px_50px_-8px_rgba(0,0,0,0.5)] rounded-3xl sm:rounded-full px-4 py-2.5 sm:px-5 sm:py-3 z-50 flex flex-col gap-1.5 cursor-pointer transition-all hover:border-emerald-400/70 group/bar gpu-layer`}
+      className={`fixed ${selectedSurah ? 'lg:hidden ' : ''}${isOnHome ? 'bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))]' : 'bottom-[max(1.25rem,env(safe-area-inset-bottom,0px))]'} left-1/2 -translate-x-1/2 w-[94%] max-w-lg liquid-glass-dock border border-white/60 dark:border-white/15 shadow-[0_20px_50px_-8px_rgba(0,0,0,0.5)] rounded-3xl sm:rounded-full px-4 py-2.5 sm:px-5 sm:py-3 z-50 flex flex-col gap-1.5 cursor-pointer transition-[box-shadow,border-color,background-color] duration-200 hover:border-emerald-400/70 group/bar gpu-layer`}
       title="Tap to return to playing verse"
     >
       {/* Interactive Micro-Progress Bar Line across top of player */}
@@ -693,7 +698,7 @@ export default function AudioPlayer({
       >
         <div className="w-full bg-slate-200/80 dark:bg-slate-800/80 h-1.5 group-hover/scrub:h-2 rounded-full overflow-hidden transition-all relative">
           <div 
-            className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 h-full rounded-full transition-all duration-100"
+            className="bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-400 h-full rounded-full transition-[width] duration-200 ease-linear"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -730,11 +735,13 @@ export default function AudioPlayer({
             </div>
             <div className="flex items-center gap-2">
               <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 truncate font-semibold">
-                {isUrdu ? `${t('ayah', appLanguage)} ${toUrduNumerals(currentAyah.numberInSurah)}` : `Ayah ${currentAyah.numberInSurah}`}
+                {audioSourceInfo.isMossadDirect && audioSourceInfo.mossadPartTitle
+                  ? (audioSourceInfo.mossadPartTitle === 'Full Surah' ? 'Full Surah' : audioSourceInfo.mossadPartTitle)
+                  : isUrdu ? `${t('ayah', appLanguage)} ${toUrduNumerals(currentAyah.numberInSurah)}` : `Ayah ${currentAyah.numberInSurah}`}
               </span>
               {duration > 0 && (
-                <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
-                  {Math.floor(currentTime)}s / {Math.floor(duration)}s
+                <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 tabular-nums">
+                  {Math.floor(currentTime / 60)}:{(Math.floor(currentTime % 60)).toString().padStart(2, '0')} / {Math.floor(duration / 60)}:{(Math.floor(duration % 60)).toString().padStart(2, '0')}
                 </span>
               )}
             </div>

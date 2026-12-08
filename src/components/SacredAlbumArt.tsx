@@ -337,12 +337,12 @@ function getMafatihPalette(itemId: string, title: string, category?: string): Sa
 export const SacredAlbumArt: React.FC<SacredAlbumArtProps> = (props) => {
   const { type, isPlaying = false, size = 'lg', className = '' } = props;
 
-  // Dimensional sizes with strict aspect ratio preservation
+  // Dimensional sizes with strict aspect ratio preservation and phone-ratio safety
   const sizeClasses = {
     sm: 'w-10 h-10 rounded-xl text-[9px]',
-    md: 'w-24 h-24 sm:w-28 sm:h-28 aspect-square rounded-2xl text-[10px]',
-    lg: 'w-48 h-48 sm:w-56 sm:h-56 xl:w-60 xl:h-60 aspect-square rounded-3xl text-xs',
-    xl: 'w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 aspect-square rounded-3xl text-sm'
+    md: 'w-20 h-20 xs:w-24 xs:h-24 sm:w-28 sm:h-28 max-w-[35vw] max-h-[16vh] aspect-square rounded-2xl text-[10px]',
+    lg: 'w-40 h-40 xs:w-44 xs:h-44 sm:w-52 sm:h-52 md:w-56 md:h-56 xl:w-60 xl:h-60 max-w-[68vw] max-h-[28vh] aspect-square rounded-3xl text-xs',
+    xl: 'w-48 h-48 xs:w-56 xs:h-56 sm:w-68 sm:h-68 md:w-76 md:h-76 max-w-[78vw] max-h-[34vh] aspect-square rounded-3xl text-sm'
   }[size];
 
   // Dynamic values depending on type
@@ -437,7 +437,9 @@ export const SacredAlbumArt: React.FC<SacredAlbumArtProps> = (props) => {
         </div>
 
         {isPlaying && (
-          <span className="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
+          <span className="absolute bottom-1 right-1 flex items-center justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+          </span>
         )}
       </div>
     );

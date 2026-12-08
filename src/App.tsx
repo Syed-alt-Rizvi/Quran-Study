@@ -167,6 +167,14 @@ export default function App() {
     };
     window.addEventListener('message', handleMessage);
 
+    // Listen for global surah navigation requests
+    const handleOpenSurah = (e: any) => {
+      if (typeof e.detail?.surahId === 'number') {
+        handleSelectSurah(e.detail.surahId, e.detail?.ayahNumber);
+      }
+    };
+    window.addEventListener('open-surah', handleOpenSurah);
+
     // Listen for Android AppWidget quick launch intents
     const handleWidgetTab = (e: any) => {
       const tab = e.detail;

@@ -34,16 +34,17 @@
     overflow-x: hidden;
   }
   body {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, -apple-system, BlinkMacSystemFont, 'Segoe UI', serif;
     transition: background-color 0.25s ease, color 0.25s ease;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-weight: 600;
-    letter-spacing: -0.014em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
   h1, h2, h3, h4, h5, h6 {
-    letter-spacing: -0.024em;
-    font-weight: 800;
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.02em;
+    font-weight: 700;
   }
 }
 
@@ -52,8 +53,10 @@
 }
 
 .font-urdu {
-  font-family: 'Noto Nastaliq Urdu', 'Urdu Typesetting', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', 'Amiri', serif;
-  line-height: 2.1;
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', 'Noto Naskh Arabic', 'Amiri', serif;
+  line-height: 2.3;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "liga" 1, "calt" 1;
 }
 
 .font-quran {
@@ -432,6 +435,43 @@ body.capacitor-android .pb-safe {
   border-top-color: #34d399;
   filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.95));
   transform: translateX(-50%) scale(1.2);
+}
+
+/* ============================================================
+   Hardware GPU Acceleration & Anti-Jitter Composite Rules
+   ============================================================ */
+.gpu-layer {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 36s linear infinite;
+  transform-origin: center center;
+}
+
+/* Prevent layout shift during page font swaps and touch scrolls */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Eliminate tap delay and highlight flicker on mobile touch */
+button, a, input, select {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 

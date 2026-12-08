@@ -69,7 +69,11 @@ const AyahCard = memo(function AyahCard({ ayah, juz, isLast }: { key?: string | 
 
   useEffect(() => {
     if (autoScrollAudio && isActivePlaying && isAudioPlaying && ayahRef.current) {
-      ayahRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const rect = ayahRef.current.getBoundingClientRect();
+      const isInView = rect.top >= 80 && rect.bottom <= (window.innerHeight - 120);
+      if (!isInView) {
+        ayahRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
   }, [isActivePlaying, isAudioPlaying, autoScrollAudio]);
 

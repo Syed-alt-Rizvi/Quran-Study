@@ -1310,6 +1310,7 @@ async function startServer() {
         middlewareMode: true,
         hmr: false,
         allowedHosts: true,
+        ws: false,
       },
       appType: "spa",
     });
@@ -1402,28 +1403,35 @@ async function startServer() {
     });
   }
 
-  const server = app.listen(PORT, HOST, () => {
-    console.log(`\n  ➜  Local:   http://localhost:${PORT}/`);
-    console.log(`  ➜  Network: http://${HOST}:${PORT}/\n`);
-  });
-
-  server.on("error", (err: any) => {
-    if (err.code === "EADDRINUSE") {
-      console.error(`Port ${PORT} is currently in use. Exiting cleanly.`);
-      process.exit(1);
-    } else {
-      console.error("Server error:", err);
-      process.exit(1);
-    }
-  });
-
-  const handleTermination = () => {
-    server.close(() => {
-      process.exit(0);
+  let retries = 0;
+  const maxRetries = 10;
+  function startListening() {
+    const server = app.listen(PORT, HOST, () => {
+      console.log(`\n  ➜  Local:   http://localhost:${PORT}/`);
+      console.log(`  ➜  Network: http://${HOST}:${PORT}/\n`);
     });
-  };
-  process.on("SIGTERM", handleTermination);
-  process.on("SIGINT", handleTermination);
+
+    server.on("error", (err: any) => {
+      if (err.code === "EADDRINUSE" && retries < maxRetries) {
+        retries++;
+        console.warn(`Port ${PORT} is temporarily in use. Retrying in 600ms (attempt ${retries}/${maxRetries})...`);
+        setTimeout(startListening, 600);
+      } else {
+        console.error("Server error:", err);
+        process.exit(1);
+      }
+    });
+
+    const handleTermination = () => {
+      server.close(() => {
+        process.exit(0);
+      });
+    };
+    process.on("SIGTERM", handleTermination);
+    process.on("SIGINT", handleTermination);
+  }
+
+  startListening();
   process.on("unhandledRejection", (reason) => {
     console.warn("Unhandled Promise Rejection:", reason);
   });

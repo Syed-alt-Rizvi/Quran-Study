@@ -246,25 +246,14 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
   };
 
   const reciters = [
+    { name: 'Abdul Rahman Mossad', value: 'ar.mossad', desc: 'Egypt • Soothing & Melodic (36 Surahs)' },
     { name: 'Mishary Rashid Alafasy', value: 'ar.alafasy', desc: 'Kuwait • Clear & Melodic' },
     { name: 'Abdul Basit (Murattal)', value: 'ar.abdulbasitmurattal', desc: 'Egypt • Master Reciter' },
     { name: 'Abdur-Rahman as-Sudais', value: 'ar.abdurrahmaansudais', desc: 'Makkah • Reverent Pace' },
     { name: 'Mohamed Siddiq al-Minshawi', value: 'ar.minshawi', desc: 'Egypt • Emotional & Soulful' }
   ];
 
-  const arabicFonts = [
-    { id: 'Amiri', name: 'Amiri', desc: 'Traditional Classical Naskh', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ' },
-    { id: 'Uthmani', name: 'Uthmani', desc: 'Standard Mushaf Hafs Style', sample: 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ' },
-    { id: 'IndoPak', name: 'IndoPak', desc: 'Subcontinent Nastaliq Nuances', sample: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' },
-    { id: 'Scheherazade New', name: 'Scheherazade', desc: 'Modern Elegant Calligraphy', sample: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' },
-    { id: 'Lateef', name: 'Lateef', desc: 'Light & Fluid Curves', sample: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ' }
-  ];
 
-  const uiFonts = [
-    { id: 'Inter', name: 'Inter', desc: 'Modern Sans-Serif' },
-    { id: 'Playfair Display', name: 'Playfair Display', desc: 'Luxury Serif' },
-    { id: 'Lora', name: 'Lora', desc: 'Editorial Book Serif' }
-  ];
 
   const todayStr = new Date().toISOString().split('T')[0];
   const todayAyahs = habitStats?.dailyAyahsRead?.[todayStr] || 0;
@@ -581,82 +570,6 @@ export default function Sidebar({ isOpen, onClose, onSelectSurah, onSelectMafati
                   </div>
                 </div>
 
-                {/* Arabic Script Selector */}
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                      Arabic Script Style
-                    </span>
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">5 Calligraphies</span>
-                  </div>
-
-                  <div className="space-y-2">
-                    {arabicFonts.map((font) => {
-                      const isSelected = arabicFont === font.id;
-                      return (
-                        <button
-                          key={`arabic-font-${font.id}`}
-                          id={`arabic-font-btn-${font.id}`}
-                          onClick={() => {
-                            hapticSelection();
-                            setArabicFont(font.id);
-                          }}
-                          className={`w-full p-3 rounded-2xl border text-left transition-all flex items-center justify-between ${
-                            isSelected
-                              ? 'liquid-glass border-emerald-500 text-emerald-950 dark:text-emerald-100 shadow-xs ring-1 ring-emerald-500/30'
-                              : 'liquid-glass border-white/30 dark:border-white/10 text-slate-700 dark:text-slate-300 hover:border-emerald-400/40'
-                          }`}
-                        >
-                          <div>
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-bold text-xs text-slate-900 dark:text-slate-100">{font.name}</span>
-                              {isSelected && (
-                                <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30">
-                                  Selected
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">{font.desc}</p>
-                          </div>
-
-                          <div className="text-right pl-3">
-                            <p className="text-base text-emerald-700 dark:text-emerald-300" style={{ fontFamily: font.id }}>
-                              {font.sample}
-                            </p>
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Interface & Translation Typography */}
-                <div className="p-4 rounded-2xl border border-white/40 dark:border-white/10 liquid-glass-card space-y-2.5 shadow-xs">
-                  <div className="flex items-center gap-2">
-                    <Languages size={16} className="text-emerald-600 dark:text-emerald-400" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Interface & Translation Font</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2">
-                    {uiFonts.map((f) => (
-                      <button
-                        key={`ui-font-${f.id}`}
-                        id={`ui-font-btn-${f.id}`}
-                        onClick={() => {
-                          hapticSelection();
-                          setEnglishFont(f.id);
-                        }}
-                        className={`p-2.5 rounded-xl border text-center transition-all ${
-                          englishFont === f.id
-                            ? 'liquid-glass border-emerald-500 text-emerald-700 dark:text-emerald-300 font-bold shadow-xs ring-1 ring-emerald-500/30'
-                            : 'liquid-glass border-white/30 dark:border-white/10 text-slate-600 dark:text-slate-400 hover:border-white/50'
-                        }`}
-                        style={{ fontFamily: f.id }}
-                      >
-                        <span className="text-xs block">{f.name}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
             )}
 
